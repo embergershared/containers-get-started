@@ -70,7 +70,9 @@ Run before every pull request (PowerShell):
 ./scripts/check.ps1
 ```
 
-It creates `.venv` if needed, compiles the sources and runs the unit tests. Then run the apps
+It creates the Python environment if needed (`.venv` on Windows, `.venv-linux` or `.venv-darwin`
+elsewhere, so a folder shared with a dev container keeps both), compiles the sources and runs the
+unit tests. Then run the apps
 (see the README) and the runbook steps the change touches, and say in the pull request what was
 run and what was seen.
 

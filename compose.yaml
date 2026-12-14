@@ -1,0 +1,43 @@
+# The whole sample app on a laptop: the API (a service) and the worker (a job).
+#   docker compose up --build        start both; the worker runs once and exits
+#   docker compose run --rm worker   run the job again
+#   docker compose down              remove everything
+
+services:
+
+  api:
+    # Build the image from the app's folder and name it.
+    build:
+      context: src/api
+      args:
+        APP_VERSION: ${APP_VERSION:-dev}
+    image: readings-api:${APP_VERSION:-dev}
+    # Settings given at run time, not baked into the image.
+    environment:
+      SITE_NAME: compose
+    # Reachable from the laptop only, on http://localhost:8080
+    ports:
+      - "127.0.0.1:8080:8080"
+    # Compose asks the API whether it is ready, as an orchestrator's probe would.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/readyz')"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+  worker:
+    build:
+      context: src/worker
+      args:
+        APP_VERSION: ${APP_VERSION:-dev}
+    image: readings-worker:${APP_VERSION:-dev}
+    environment:
+      # "api" is the service name above: Compose makes it a host name on the app's network.
+      API_URL: http://api:8080
+    # Start only once the API reports ready.
+    depends_on:
+      api:
+        condition: service_healthy
+    # A job: when it exits, it stays stopped.
+    restart: "no"

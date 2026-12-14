@@ -37,6 +37,7 @@ jobs:
       dotnet-target: ${{ steps.stacks.outputs.dotnet-target }}
       python: ${{ steps.stacks.outputs.python }}
       python-lock: ${{ steps.stacks.outputs.python-lock }}
+      python-unittest: ${{ steps.stacks.outputs.python-unittest }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -62,11 +63,18 @@ jobs:
           echo "python=$([ -n "$lock" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
           echo "python-lock=$lock" >> "$GITHUB_OUTPUT"
 
+          # Without a lock file, a standard-library project still gets its unittest tests run
+          # (this repository: the sample app uses no third-party package).
+          unittest=false
+          if [ -z "$lock" ] && [ -n "$(git ls-files -- 'tests/test_*.py')" ]; then unittest=true; fi
+          echo "python-unittest=$unittest" >> "$GITHUB_OUTPUT"
+
           {
             echo "| Stack | Detected from |"
             echo "|---|---|"
             echo "| .NET | ${target:-not detected} |"
             echo "| Python | ${lock:-not detected} |"
+            echo "| Python unittest (no lock) | $unittest |"
           } >> "$GITHUB_STEP_SUMMARY"
 
   workflows:
@@ -230,10 +238,34 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+  python-unittest:
+    name: Python unit tests (standard library)
+    needs: detect
+    if: needs.detect.outputs.python-unittest == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+
+      # The same checks as scripts/check.ps1: compile the sources, then run the tests.
+      - name: Compile
+        run: python -m compileall -q src tests
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
   result:
     name: CI result
     if: always()
-    needs: [detect, workflows, package-age, dotnet, python]
+    needs: [detect, workflows, package-age, dotnet, python, python-unittest]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

@@ -7,6 +7,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## Unreleased
 
 ### Added
+- CI runs the unit tests on every PR and push to `main` (job *Python unit tests (standard library)*), so `CI result` fails when a test fails (#29).
 - Naming: the container registry prefix is `acr` instead of `cr`, as in the starter template. A registry can't be renamed: an existing deployment gets a new registry on its next `azd provision`; copy the images with `az acr import`, then delete the old registry by hand (#31).
 - The Azure resources follow `embergershared/azd-private-starter-template`: its naming (`<type>-<tenant-code>-<location-code>-<subscription-code>-<environment>`), common tags and modules for the registry, the Container Apps environment, the managed identity and monitoring, in one resource group of their own. Demos 4, 6 and 11 were deployed and checked in a subscription; `docs/getting-started.md` has a "Deploy to Azure" section (#27).
 - Demo 11, the sample app on Azure Kubernetes Service: a cluster in Bicep (off by default, pulling from the registry with its identity), manifests for a Deployment, a Service, a Job and a CronJob, `scripts/deploy-kubernetes.ps1`, and a runbook that scales, heals, rolls out and rolls back. (#22).

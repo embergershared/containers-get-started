@@ -18,11 +18,12 @@ are job names (`CI result`, `PR rules`), not workflow names, so renaming a workf
 
 | Job | Runs when | Steps |
 |---|---|---|
-| Detect stacks | always | .NET when a `*.slnx`/`*.sln`/`*.csproj` is tracked; Python when `requirements-dev.lock` or `requirements.lock` is. |
+| Detect stacks | always | .NET when a `*.slnx`/`*.sln`/`*.csproj` is tracked; Python when `requirements-dev.lock` or `requirements.lock` is; Python unittest when neither lock is tracked and `tests/test_*.py` files are. |
 | Workflow lint | always | actionlint (checksum-verified download) with shellcheck on every `run:` script; shellcheck and a self-test of `mask-values` (see [Public logs](#public-logs)). |
 | Package age gate | .NET or Python | `scripts/check_package_age.py`: every locked version at least 7 days old (see [supply-chain.md](supply-chain.md)). |
 | .NET build and test | .NET | `setup-dotnet` from `global.json`, NuGet cache, restore in locked mode, `dotnet format --verify-no-changes`, Release build, tests with `.trx` results uploaded. |
 | Python lint and test | Python | `setup-python` from `.python-version`, `pip install --require-hashes`, `ruff check`, `ruff format --check`, pytest (no tests = warning). |
+| Python unit tests (standard library) | Python unittest | `setup-python` from `.python-version`, `compileall` on `src` and `tests`, then `python -m unittest discover -s tests` with `PYTHONPATH=src`: the checks of `scripts/check.ps1`. This project's sample app uses the standard library only, so it has no lock file and this is the job that tests it. |
 | **CI result** | always | Fails when any job failed or was cancelled; skipped jobs are fine. The check the ruleset requires. |
 
 PR runs cancel the previous run of the same PR; runs on `main` are never cancelled.

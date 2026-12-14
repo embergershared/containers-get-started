@@ -250,6 +250,9 @@ Where a rule below is stricter than the shared rules above, the rule below appli
 - Images are tagged with a version or the 7-character commit hash; never rely on `latest`.
   Every commit hash a person reads is the short one.
 - Small, supported base images; run as a non-root user; one process per container.
+- Each app's `Dockerfile` and `.dockerignore` sit in its folder, which is the build context
+  (`docker build src/api`). The image carries the code and its version; every other setting is
+  given at run time.
 - Files are checked out with LF line endings (`.gitattributes`), so a Linux container reads them
   the same from any workstation; only `*.ps1` keeps CRLF.
 - Linux containers are the default. Windows containers appear only in the Linux vs Windows demo.

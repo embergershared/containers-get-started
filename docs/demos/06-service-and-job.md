@@ -133,7 +133,12 @@ All commands: PowerShell (workstation) from the repository root.
    az containerapp job execution list --name readings-worker-manual --resource-group $rg --query "[].{run:name, status:properties.status, started:properties.startTime, ended:properties.endTime}" --output table
    ```
 
-   - Look at: one execution, `Running` then `Succeeded` a few seconds later. Then nothing runs.
+   ```powershell
+   az containerapp job logs show --name readings-worker-manual --resource-group $rg --container worker
+   ```
+
+   - Look at: one execution, `Running` then `Succeeded` a few seconds later, and the worker's
+     summary line in its log. Then nothing runs.
    - Proves: a job is judged by how it ends. The worker returned `0`, so the run succeeded.
 
 6. **Let the schedule run it.**
@@ -144,7 +149,7 @@ All commands: PowerShell (workstation) from the repository root.
 
    - Look at: one execution every five minutes, started by nobody.
    - Proves: the same image, with a schedule instead of a person. In the Azure portal
-     (Browser), the job's **Execution history** shows each run and its console log.
+     (Browser), the job's **Execution history** shows each run.
 
 7. **Make a run fail.** Start the job with an address where no API answers.
 

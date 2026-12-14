@@ -23,10 +23,15 @@
 
 ## Warnings
 
-- **Not opened in VS Code as part of this change.** The unit tests were run in the dev
-  container's base image (16 passed, Python 3.13); the two added features (container engine,
-  PowerShell) and the "Reopen in Container" step were not exercised. Open it once before a
-  session.
+- **Implemented, not verified in VS Code.** The unit tests were run in the dev container's
+  base image (16 passed, Python 3.13), and the checks script on Linux in a container. The two
+  added features (container engine, PowerShell) and the "Reopen in Container" step were not
+  exercised. Open it once before a session.
+- **On Windows with the container engine inside WSL** (no desktop product), VS Code may fail
+  to mount a Windows folder such as `D:\...` into the container. If "Reopen in Container"
+  fails, open the folder from WSL first (*WSL: Connect to WSL*, then open the checkout under
+  `/mnt/...` or a clone inside WSL) and reopen in the container from there. Neither route has
+  been tried for this repository.
 - **The first start takes a few minutes** (image download and feature install). Do it before
   the session, not in front of the audience.
 - **Container engine inside a container** needs a privileged dev container. That is fine on a

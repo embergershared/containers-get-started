@@ -12,6 +12,7 @@ worker (a **job**). Every command runs in PowerShell, from the repository root.
 | Containers | `docker compose up --build` | The API answers on <http://localhost:8080/>, the worker runs once |
 | API | `python -m api` | The API answers on <http://localhost:8080/> |
 | Worker | `python -m worker` | The worker reads the API once and exits `0` |
+| Azure | `azd provision` | The demos' Azure resources, in their own resource group (see [Deploy to Azure](#deploy-to-azure)) |
 
 ## Findings
 
@@ -74,6 +75,59 @@ $env:PYTHONPATH = "$PWD/src"; $env:API_URL = "http://localhost:8080"; ./.venv/Sc
 ```powershell
 Invoke-RestMethod http://localhost:8080/
 ```
+
+### Deploy to Azure
+
+Only the Azure demos (4, 6 and 11) need this. It creates billable resources in one resource
+group of its own; remove them with `azd down`.
+
+Run in PowerShell (workstation), from the repository folder.
+
+1. Sign in, with the Azure CLI and the Azure Developer CLI, on the same subscription:
+
+   ```powershell
+   az login
+   ```
+
+   ```powershell
+   azd auth login
+   ```
+
+2. Give your tenant its short code for resource names. The file is local and gitignored, because
+   it identifies a real tenant; add one entry keyed by your tenant ID (`az account show --query tenantId`):
+
+   ```powershell
+   Copy-Item infra/core/tenant-codes.example.json infra/core/tenant-codes.json
+   ```
+
+3. Create an azd environment. Keep its name to 6 characters or fewer (container app names are
+   limited to 32):
+
+   ```powershell
+   azd env new <name> --subscription <subscription-id> --location eastus2
+   ```
+
+4. Preview, then deploy:
+
+   ```powershell
+   azd provision --preview
+   ```
+
+   ```powershell
+   azd provision
+   ```
+
+| What | Value |
+|---|---|
+| Names | `<type>-<tenant-code>-<location-code>-<subscription-code>-<environment>`, built in [infra/core/naming.bicep](../infra/core/naming.bicep) |
+| Tags | repository, environment, profile, `managed-by`, creation and last-update time, from [infra/core/tags.bicep](../infra/core/tags.bicep) |
+| Set before each provision | `AZURE_REPOSITORY`, `AZURE_SUBSCRIPTION_CODE`, `AZURE_CREATED_ON`, `AZURE_LAST_UPDATED_ON`, by [scripts/set-deployment-tags.ps1](../scripts/set-deployment-tags.ps1) |
+| Always deployed | Resource group, Log Analytics workspace, Application Insights, the pull identity, the container registry |
+| `azd env set IMAGE_TAG 0.1.0` | Adds the Container Apps environment, the API and the two jobs (demo 6) |
+| `azd env set DEPLOY_AKS true` | Adds the Kubernetes cluster (demo 11) |
+
+The conventions and the shared modules come from
+[embergershared/azd-private-starter-template](https://github.com/embergershared/azd-private-starter-template).
 
 ### Settings
 

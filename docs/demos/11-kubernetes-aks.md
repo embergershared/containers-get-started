@@ -8,7 +8,7 @@
 | Presentation section | Architecture and integration, deployment in Azure platforms, operate and maintain |
 | Runs on | Azure Kubernetes Service, with the images in Azure Container Registry |
 | Needs | Azure CLI, Azure Developer CLI, `kubectl` (`az aks install-cli` installs it), PowerShell 7; the registry of [demo 4](04-tagging-and-registry.md) |
-| Files | [infra/modules/kubernetes.bicep](../../infra/modules/kubernetes.bicep), [infra/kubernetes/api.yaml](../../infra/kubernetes/api.yaml), [infra/kubernetes/worker.yaml](../../infra/kubernetes/worker.yaml), [scripts/deploy-kubernetes.ps1](../../scripts/deploy-kubernetes.ps1) |
+| Files | [infra/modules/kubernetes/main.bicep](../../infra/modules/kubernetes/main.bicep), [infra/kubernetes/api.yaml](../../infra/kubernetes/api.yaml), [infra/kubernetes/worker.yaml](../../infra/kubernetes/worker.yaml), [scripts/deploy-kubernetes.ps1](../../scripts/deploy-kubernetes.ps1) |
 | Time | 25 minutes, plus about 10 minutes to create the cluster (do it before the session) |
 
 | Need | On the laptop (demo 5) | Azure Container Apps (demo 6) | Azure Kubernetes Service (this demo) |
@@ -34,17 +34,25 @@
 
 ## Warnings
 
-- **Implemented, not verified in Azure.** The Bicep compiles without warnings and both images
-  run with the security settings of the manifests (non-root user, read-only file system), but
-  no cluster has been created and the manifests have not been applied to one. They are checked
-  when the subscription for the demos is chosen.
+- **Deployed and checked in a subscription on 2026-12-14:** the cluster pulled both images from
+  the registry with its own identity, the API rolled out, the job completed and logged the
+  summary, the scheduled job was created; scaling to 4 spread the pods over both nodes; an image
+  update and `rollout undo` both rolled without downtime.
+- **Checked through `az aks command invoke`,** which runs `kubectl` inside the cluster: the machine
+  used has no `kubectl`. `az aks get-credentials`, `scripts/deploy-kubernetes.ps1`,
+  `kubectl port-forward` and deleting a pod by name (steps 3, 4, 6 and 8) were not run as written.
+- **Node sizes depend on the subscription.** The default is `Standard_D2s_v6`; when the preview
+  refuses it, it lists the sizes allowed: set `nodeVmSize` in
+  [infra/modules/kubernetes/main.bicep](../../infra/modules/kubernetes/main.bicep).
+- **A first `azd provision` needs `infra/core/tenant-codes.json`:** see
+  [Deploy to Azure](../getting-started.md#deploy-to-azure).
 - **The cluster is billable while it exists:** two virtual machines, their disks and a load
   balancer. It is off by default (`DEPLOY_AKS`); delete it after the session (step 11).
 - **This is a teaching cluster, not a production one.** Its API server is public and sign-in
   uses a cluster certificate. A production cluster signs people in with Microsoft Entra ID,
   is private, and has network policies and an upgrade plan.
 - **The node size may not be available** in every region or subscription; `nodeVmSize` in
-  `infra/modules/kubernetes.bicep` can be changed.
+  `infra/modules/kubernetes/main.bicep` can be changed.
 
 ## Details
 
@@ -68,7 +76,7 @@ All commands: PowerShell (workstation) from the repository root.
    ```
 
    - Look at: the preview adds one Kubernetes cluster and one role assignment.
-   - Proves: the cluster is one short Bicep file, `infra/modules/kubernetes.bicep`; its nodes
+   - Proves: the cluster is one short Bicep file, `infra/modules/kubernetes/main.bicep`; its nodes
      get the right to pull from the registry.
 
 2. **Connect `kubectl` to the cluster.**

@@ -8,10 +8,10 @@
 | Presentation section | Architecture and integration, deployment in Azure platforms |
 | Runs on | Azure Container Apps, with the images in Azure Container Registry |
 | Needs | Azure CLI with the `containerapp` extension, Azure Developer CLI, PowerShell 7; the registry of [demo 4](04-tagging-and-registry.md) |
-| Files | [infra/modules/container-apps.bicep](../../infra/modules/container-apps.bicep), [infra/main.bicep](../../infra/main.bicep) |
+| Files | [infra/modules/container-apps/main.bicep](../../infra/modules/container-apps/main.bicep), [infra/modules/container-apps-environment/main.bicep](../../infra/modules/container-apps-environment/main.bicep), [infra/main.bicep](../../infra/main.bicep) |
 | Time | 20 minutes (the deployment itself takes a few minutes) |
 
-| | Service: `readings-api` | Job: `readings-worker-manual`, `readings-worker-scheduled` |
+| | Service: the API (`ca-...-api`) | Job: the worker, twice (`caj-...-manual`, `caj-...-sched`) |
 |---|---|---|
 | Azure resource | Container app | Container Apps job |
 | Runs | All the time | Until its work is done, then stops |
@@ -36,9 +36,14 @@
 
 ## Warnings
 
-- **Implemented, not verified in Azure.** The Bicep compiles without warnings; nothing has been
-  deployed, so no command below has been seen working. They are checked when the subscription
-  for the demos is chosen.
+- **Deployed and checked in a subscription on 2026-12-14:** the API answered on its public
+  address, a run of the manual job succeeded and its log showed the summary, the scheduled job
+  ran on its own, and a run started with a wrong `API_URL` ended `Failed`.
+- **The `az containerapp` commands below were not run as written:** the machine used for the check
+  has no `containerapp` extension, so the same operations were done through the Azure REST API
+  and the Log Analytics workspace.
+- **A first `azd provision` needs `infra/core/tenant-codes.json`:** see
+  [Deploy to Azure](../getting-started.md#deploy-to-azure).
 - **This creates billable resources:** a container app with one replica always running, two
   jobs, a Log Analytics workspace, and the registry. Remove them after the session
   (`azd down`).
@@ -82,13 +87,18 @@ All commands: PowerShell (workstation) from the repository root.
    ```
 
    ```powershell
-   $rg = azd env get-value AZURE_RESOURCE_GROUP; $api = azd env get-value API_URL
+   $rg = azd env get-value AZURE_RESOURCE_GROUP; $api = azd env get-value API_URL; $apiName = azd env get-value CONTAINER_APP_NAME
    ```
 
-   - Look at: the preview adds an identity and its role, a Log Analytics workspace, an
-     environment, one container app and two jobs.
+   ```powershell
+   $job = azd env get-value CONTAINER_APPS_JOB_MANUAL_NAME; $sched = azd env get-value CONTAINER_APPS_JOB_SCHEDULED_NAME
+   ```
+
+   - Look at: the preview adds an environment, one container app and two jobs; the names follow one
+     pattern (`<type>-<tenant>-<region>-<subscription>-<environment>`), read here from the azd
+     environment so that none is typed.
    - Proves: the platform is described in one Bicep file,
-     `infra/modules/container-apps.bicep`; open it and find the app and the two jobs.
+     `infra/modules/container-apps/main.bicep`; open it and find the app and the two jobs.
 
 3. **Call the service.**
 
@@ -107,15 +117,15 @@ All commands: PowerShell (workstation) from the repository root.
 4. **See what keeps it alive.**
 
    ```powershell
-   az containerapp show --name readings-api --resource-group $rg --query "properties.template.containers[0].probes" --output jsonc
+   az containerapp show --name $apiName --resource-group $rg --query "properties.template.containers[0].probes" --output jsonc
    ```
 
    ```powershell
-   az containerapp replica list --name readings-api --resource-group $rg --query "[].{replica:name, state:properties.runningState}" --output table
+   az containerapp replica list --name $apiName --resource-group $rg --query "[].{replica:name, state:properties.runningState}" --output table
    ```
 
    ```powershell
-   az containerapp logs show --name readings-api --resource-group $rg --tail 20
+   az containerapp logs show --name $apiName --resource-group $rg --tail 20
    ```
 
    - Look at: the liveness and readiness probes on the endpoints of the sample app; one
@@ -126,15 +136,15 @@ All commands: PowerShell (workstation) from the repository root.
 5. **Run the job by hand.**
 
    ```powershell
-   az containerapp job start --name readings-worker-manual --resource-group $rg
+   az containerapp job start --name $job --resource-group $rg
    ```
 
    ```powershell
-   az containerapp job execution list --name readings-worker-manual --resource-group $rg --query "[].{run:name, status:properties.status, started:properties.startTime, ended:properties.endTime}" --output table
+   az containerapp job execution list --name $job --resource-group $rg --query "[].{run:name, status:properties.status, started:properties.startTime, ended:properties.endTime}" --output table
    ```
 
    ```powershell
-   az containerapp job logs show --name readings-worker-manual --resource-group $rg --container worker
+   az containerapp job logs show --name $job --resource-group $rg --container worker
    ```
 
    - Look at: one execution, `Running` then `Succeeded` a few seconds later, and the worker's
@@ -144,7 +154,7 @@ All commands: PowerShell (workstation) from the repository root.
 6. **Let the schedule run it.**
 
    ```powershell
-   az containerapp job execution list --name readings-worker-scheduled --resource-group $rg --query "[].{run:name, status:properties.status, started:properties.startTime}" --output table
+   az containerapp job execution list --name $sched --resource-group $rg --query "[].{run:name, status:properties.status, started:properties.startTime}" --output table
    ```
 
    - Look at: one execution every five minutes, started by nobody.
@@ -154,11 +164,11 @@ All commands: PowerShell (workstation) from the repository root.
 7. **Make a run fail.** Start the job with an address where no API answers.
 
    ```powershell
-   az containerapp job start --name readings-worker-manual --resource-group $rg --image (az containerapp job show --name readings-worker-manual --resource-group $rg --query "properties.template.containers[0].image" --output tsv) --container-name worker --env-vars API_URL=https://localhost:9
+   az containerapp job start --name $job --resource-group $rg --image (az containerapp job show --name $job --resource-group $rg --query "properties.template.containers[0].image" --output tsv) --container-name worker --env-vars API_URL=https://localhost:9
    ```
 
    ```powershell
-   az containerapp job execution list --name readings-worker-manual --resource-group $rg --query "[].{run:name, status:properties.status}" --output table
+   az containerapp job execution list --name $job --resource-group $rg --query "[].{run:name, status:properties.status}" --output table
    ```
 
    - Look at: the new execution ends as `Failed`, after one retry.

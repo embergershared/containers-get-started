@@ -7,6 +7,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## Unreleased
 
 ### Added
+- Demo 4, tagging and registry: `scripts/build-images.ps1` tags each image with a version and the short commit hash, the runbook pushes to a local registry and pulls by digest, and Bicep defines an Azure container registry (not deployed yet) (#6).
 - Demo 3, Dockerfile: a Dockerfile for the API and one for the worker (small base image, non-root user, cached layers), and its runbook (#5).
 - Demo 2, image and container: a runbook that pulls a public image, runs it, looks inside and removes it (#4).
 - Demo 1, a ready workstation in VS Code: a dev container with Python, a container engine and PowerShell, the recommended extensions, and its runbook; the checks keep one Python environment per operating system. Implemented, not verified in VS Code (#3).

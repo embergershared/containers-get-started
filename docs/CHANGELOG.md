@@ -7,6 +7,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## Unreleased
 
 ### Added
+- Demo 4 shows Azure Container Registry: sign in without a password, push, build in the registry (`scripts/build-images.ps1 -CloudRegistry`), list tags and digests, lock a release tag, see who can pull. Not verified in Azure yet (#21).
 - Demo 5, Compose: `compose.yaml` starts the API and runs the worker once the API is healthy, and its runbook (#7).
 - Demo 4, tagging and registry: `scripts/build-images.ps1` tags each image with a version and the short commit hash, the runbook pushes to a local registry and pulls by digest, and Bicep defines an Azure container registry (not deployed yet) (#6).
 - Demo 3, Dockerfile: a Dockerfile for the API and one for the worker (small base image, non-root user, cached layers), and its runbook (#5).

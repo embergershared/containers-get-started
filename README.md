@@ -1,10 +1,10 @@
 # containers-get-started
 
+## Overview
+
 Documentation and demos to get started with the foundational concepts of containerized
 applications and operations. The demos run in Visual Studio Code and in Azure, and support a
 presentation given to enterprise architecture teams.
-
-## Overview
 
 | Part | What it is | Where | Status |
 |---|---|---|---|
@@ -36,65 +36,52 @@ presentation given to enterprise architecture teams.
 
 ## Details
 
-- [Demo map](docs/demo-map.md): every concept, the demo that shows it, and its issue.
-- [Project rules](.github/copilot-instructions.md): structure and conventions.
+### Quick start
 
-### Run the checks
-
-PowerShell, from the repository root. Needs Python 3.12 or later.
+PowerShell, from the repository root (Python 3.13): run the checks, then start the API.
 
 ```powershell
 ./scripts/check.ps1
 ```
 
-### Build the images
-
-PowerShell, from the repository root. Needs Docker Engine or Podman (`-Engine podman`).
-
-```powershell
-./scripts/build-images.ps1 -Version 0.1.0
-```
-
-Each image gets two tags, the version and the 7-character commit hash.
-
-### Run the sample app
-
-PowerShell, first terminal (the API):
-
 ```powershell
 $env:PYTHONPATH = "$PWD/src"; ./.venv/Scripts/python.exe -m api
 ```
 
-PowerShell, second terminal (the worker, then the API's endpoints):
+Then open <http://localhost:8080/>. Running the worker, the settings and the endpoints are in
+[docs/getting-started.md](docs/getting-started.md).
 
-```powershell
-$env:PYTHONPATH = "$PWD/src"; $env:API_URL = "http://localhost:8080"; ./.venv/Scripts/python.exe -m worker
-```
+### Contents
 
-```powershell
-Invoke-RestMethod http://localhost:8080/
-```
+**Use it**
 
-On Linux and macOS the checks create `.venv-linux` or `.venv-darwin` instead (one environment
-per operating system, so a folder shared with a dev container keeps both); the interpreter is
-then `./.venv-linux/bin/python`.
-
-### Settings
-
-| App | Variable | Default | Meaning |
-|---|---|---|---|
-| API | `PORT` | `8080` | Port the API listens on |
-| API | `APP_VERSION` | `dev` | Version shown by `GET /` |
-| API | `SITE_NAME` | `local` | Where this copy runs, shown by `GET /` |
-| Worker | `API_URL` | none (required) | Base address of the API |
-| Worker | `TIMEOUT_SECONDS` | `10` | How long the worker waits for the API |
-| Both | `LOG_LEVEL` | `INFO` | `DEBUG`, `INFO`, `WARNING` or `ERROR` |
-
-### API endpoints
-
-| Endpoint | Returns |
+| Page | What it covers |
 |---|---|
-| `GET /` | Service name, version, site and host name |
-| `GET /api/readings` | All sample meter readings |
-| `GET /healthz` | Liveness: the process is up |
-| `GET /readyz` | Readiness: `200` when accepting traffic, `503` while stopping |
+| [docs/getting-started.md](docs/getting-started.md) | **Start here:** run the checks and the sample app, settings, endpoints |
+| [docs/demo-map.md](docs/demo-map.md) | Every concept, the demo that shows it, and its issue |
+| [docs/SUPPORT.md](docs/SUPPORT.md) | Questions, bugs, and what support to expect |
+| [docs/CHANGELOG.md](docs/CHANGELOG.md) | Changes |
+
+**Contribute**
+
+Every change starts with an issue, gets its own `<type>/<issue>-<slug>` branch, and reaches
+`main` only through a PR that closes the issue.
+
+| Page | What it covers |
+|---|---|
+| [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md), [docs/CODE_OF_CONDUCT.md](docs/CODE_OF_CONDUCT.md) | How to contribute |
+| [.github/copilot-instructions.md](.github/copilot-instructions.md) | The full rules, for people and AI coding assistants |
+| [docs/ci-cd.md](docs/ci-cd.md) | CI/CD workflows, public logs, ruleset, security settings, repository variables |
+| [docs/supply-chain.md](docs/supply-chain.md) | Package feeds, age gate, lock files |
+| [docs/database.md](docs/database.md) | Database migrations, backups, rollback |
+| [docs/decisions/](docs/decisions/) | Decision records |
+| [docs/SECURITY.md](docs/SECURITY.md) | Reporting a vulnerability |
+
+## License
+
+[MIT](LICENSE)
+
+> [!NOTE]
+> This is a personal project, shared as is to help others. It is not an official Microsoft
+> product and is not supported by Microsoft. Review and test it before using any part of it
+> in your environment. See [docs/SUPPORT.md](docs/SUPPORT.md).

@@ -1,6 +1,7 @@
 // The Azure resources of the demos, deployed with the Azure Developer CLI (azd).
-// Today: a resource group and the container registry (demo 4).
-// The Container Apps environment, app and job are added by demo 6.
+// Always: a resource group and the container registry (demo 4).
+// Once IMAGE_TAG names images that are in the registry: the Container Apps environment, the API
+// as a container app and the worker as two jobs (demo 6).
 targetScope = 'subscription'
 
 @minLength(1)
@@ -11,6 +12,9 @@ param environmentName string
 @minLength(1)
 @description('Azure region for all resources.')
 param location string
+
+@description('Tag of the images to run in Azure Container Apps (azd: IMAGE_TAG). Empty: no container app is created, because an app cannot start before its image is in the registry.')
+param imageTag string = ''
 
 var tags = {
   'azd-env-name': environmentName
@@ -35,6 +39,20 @@ module registry 'modules/registry.bicep' = {
   }
 }
 
+module containerApps 'modules/container-apps.bicep' = if (!empty(imageTag)) {
+  name: 'container-apps'
+  scope: resourceGroup
+  params: {
+    resourceToken: resourceToken
+    location: location
+    tags: tags
+    registryName: registry.outputs.name
+    imageTag: imageTag
+  }
+}
+
 output AZURE_RESOURCE_GROUP string = resourceGroup.name
 output AZURE_CONTAINER_REGISTRY_NAME string = registry.outputs.name
 output AZURE_CONTAINER_REGISTRY_ENDPOINT string = registry.outputs.loginServer
+// Empty until the container apps exist.
+output API_URL string = !empty(imageTag) ? containerApps!.outputs.apiUrl : ''

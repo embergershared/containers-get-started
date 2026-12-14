@@ -18,6 +18,7 @@ presentation given to enterprise architecture teams.
 | Demo 5 | Compose | [Runbook](docs/demos/05-compose.md) | Ready |
 | Demo 6 | Service and job on Azure Container Apps | [Runbook](docs/demos/06-service-and-job.md) | Implemented, not verified in Azure |
 | Demos 7 to 10 | Orchestration, Linux and Windows, migration, CI/CD | [Demo map](docs/demo-map.md) | Planned |
+| Demo 11 | The sample app on Azure Kubernetes Service | [Runbook](docs/demos/11-kubernetes-aks.md) | Implemented, not verified in Azure |
 
 ## Findings
 

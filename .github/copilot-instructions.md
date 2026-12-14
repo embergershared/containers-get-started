@@ -222,11 +222,12 @@ Where a rule below is stricter than the shared rules above, the rule below appli
 | `src/api/` | The sample HTTP API (a long-running **service**) |
 | `src/worker/` | The sample batch worker (a run-to-completion **job**) |
 | `tests/` | Unit tests for both |
-| `scripts/` | Tooling (`check.ps1`, `build-images.ps1`) |
+| `scripts/` | Tooling (`check.ps1`, `build-images.ps1`, `deploy-kubernetes.ps1`) |
 | `docs/` | The demo map and one runbook per demo (`docs/demos/NN-topic.md`) |
 | `.devcontainer/`, `.vscode/` | The workstation as a container, and the recommended extensions |
 | `compose.yaml` | The whole sample app on a laptop: API and worker |
 | `infra/`, `azure.yaml` | Azure resources (Bicep, Azure Developer CLI); each Azure demo adds its module |
+| `infra/kubernetes/` | The Kubernetes manifests of the sample app |
 
 - One sample app for every demo. A new demo reuses `src/api` and `src/worker`; it adds a second
   app only when the concept needs one (the "existing app to migrate" demo).
@@ -265,7 +266,8 @@ Where a rule below is stricter than the shared rules above, the rule below appli
   `azd provision --preview`; a real deployment is a deliberate step by the repository owner.
 - Managed identity for registry pulls and service-to-service access; no admin keys or passwords.
 - One Bicep module per Azure service in `infra/modules/`. What is billable or needs an image
-  first is switched on by an azd environment value (`IMAGE_TAG` for the container apps), so
+  first is switched on by an azd environment value (`IMAGE_TAG` for the container apps, `DEPLOY_AKS` for
+  the Kubernetes cluster), so
   an earlier demo never deploys a later one's resources.
 - A demo that has not run in Azure says "Implemented, not verified in Azure" in its runbook,
   the demo map and the README.

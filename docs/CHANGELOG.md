@@ -7,6 +7,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## Unreleased
 
 ### Added
+- Demo 5, Compose: `compose.yaml` starts the API and runs the worker once the API is healthy, and its runbook (#7).
 - Demo 4, tagging and registry: `scripts/build-images.ps1` tags each image with a version and the short commit hash, the runbook pushes to a local registry and pulls by digest, and Bicep defines an Azure container registry (not deployed yet) (#6).
 - Demo 3, Dockerfile: a Dockerfile for the API and one for the worker (small base image, non-root user, cached layers), and its runbook (#5).
 - Demo 2, image and container: a runbook that pulls a public image, runs it, looks inside and removes it (#4).

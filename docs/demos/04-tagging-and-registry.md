@@ -206,8 +206,14 @@ The registry name and address are read from the azd environment, so no name is t
     az acr repository update --name $registryName --image readings-api:0.1.0 --write-enabled false
     ```
 
+    Try to put another image under that tag (here the worker's), then put things back:
+
     ```powershell
-    docker push "$registry/readings-api:0.1.0"
+    docker tag readings-worker:0.1.0 "$registry/readings-api:0.1.0"; docker push "$registry/readings-api:0.1.0"
+    ```
+
+    ```powershell
+    docker tag readings-api:0.1.0 "$registry/readings-api:0.1.0"
     ```
 
     ```powershell
@@ -220,10 +226,11 @@ The registry name and address are read from the azd environment, so no name is t
 13. **See who can pull.**
 
     ```powershell
-    az role assignment list --scope (az acr show --name $registryName --query id --output tsv) --query "[].{role:roleDefinitionName, type:principalType}" --output table
+    az role assignment list --scope (az acr show --name $registryName --query id --output tsv) --include-inherited --query "[].{role:roleDefinitionName, type:principalType, scope:scope}" --output table
     ```
 
-    - Look at: roles, not passwords. Demo 6 adds the identity of the container apps with
+    - Look at: roles, not passwords. Today the list holds people, with rights inherited from
+      the subscription or the resource group. Demo 6 adds the identity of the container apps with
       `AcrPull`; demo 11 adds the identity of the Kubernetes cluster.
     - Proves: every runtime pulls with its own identity and only the right to pull.
 

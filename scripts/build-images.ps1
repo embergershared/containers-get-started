@@ -32,8 +32,8 @@ $apps = @('api', 'worker')
 $imagePrefix = 'readings-'
 $shortHashLength = 7
 
-if ($Push -and -not $Registry) { throw '-Push needs -Registry.' }
 if ($CloudRegistry -and ($Registry -or $Push)) { throw '-CloudRegistry builds and stores in Azure: leave out -Registry and -Push.' }
+if ($Push -and -not $Registry) { throw '-Push needs -Registry.' }
 
 $root = Split-Path -Parent $PSScriptRoot
 Push-Location $root

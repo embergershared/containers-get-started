@@ -34,13 +34,13 @@
 
 ## Warnings
 
-- **Deployed and checked in a subscription on 2026-12-14:** the cluster pulled both images from
-  the registry with its own identity, the API rolled out, the job completed and logged the
-  summary, the scheduled job was created; scaling to 4 spread the pods over both nodes; an image
-  update and `rollout undo` both completed.
-- **Checked through `az aks command invoke`,** which runs `kubectl` inside the cluster: the machine
-  used has no `kubectl`. `az aks get-credentials`, `scripts/deploy-kubernetes.ps1`,
-  `kubectl port-forward` and deleting a pod by name (steps 3, 4, 6 and 8) were not run as written.
+- **Steps 1 to 10 ran in a subscription on 2026-12-14,** with the commands as written (`kubectl`
+  1.37, cluster 1.36): the cluster pulled both images from the registry with its own identity,
+  the API answered through the port-forward, the job logged the summary, scaling to 4 used both
+  nodes, a deleted pod was replaced within seconds, and version `0.2.0` rolled out and back.
+  Step 11 (clean up) was not run.
+- **The port-forward ends when its pod is replaced** ("lost connection to pod"): after the
+  update and after the rollback, start it again before calling the API.
 - **Node sizes depend on the subscription.** The default is `Standard_D2s_v6`; when the preview
   refuses it, it lists the sizes allowed: set `nodeVmSize` in
   [infra/modules/kubernetes/main.bicep](../../infra/modules/kubernetes/main.bicep).
@@ -188,7 +188,8 @@ All commands: PowerShell (workstation) from the repository root.
    kubectl rollout status deployment/readings-api --namespace readings
    ```
 
-   - Look at: pods are replaced a few at a time; `GET /` now answers version `0.2.0`.
+   - Look at: pods are replaced a few at a time. Start the port-forward of step 4 again (it
+     ended with its pod): `GET /` now answers version `0.2.0`.
    - Proves: a rolling update. A new pod receives requests only once its readiness probe
      answers, so the API never stops.
 
@@ -202,7 +203,7 @@ All commands: PowerShell (workstation) from the repository root.
     kubectl rollout history deployment/readings-api --namespace readings
     ```
 
-    - Look at: version `0.1.0` answers again.
+    - Look at: start the port-forward again; version `0.1.0` answers.
     - Proves: the previous version is one command away, because images are never changed, only
       replaced.
 

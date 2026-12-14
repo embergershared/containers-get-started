@@ -16,9 +16,9 @@ presentation given to enterprise architecture teams.
 | Demo 3 | Dockerfile | [Runbook](docs/demos/03-dockerfile.md) | Ready |
 | Demo 4 | Tagging and registry, with Azure Container Registry | [Runbook](docs/demos/04-tagging-and-registry.md) | Ready on the laptop and in Azure |
 | Demo 5 | Compose | [Runbook](docs/demos/05-compose.md) | Ready |
-| Demo 6 | Service and job on Azure Container Apps | [Runbook](docs/demos/06-service-and-job.md) | Ready; checked in Azure, not with the `az containerapp` commands |
+| Demo 6 | Service and job on Azure Container Apps | [Runbook](docs/demos/06-service-and-job.md) | Ready |
 | Demos 7 to 10 | Orchestration, Linux and Windows, migration, CI/CD | [Demo map](docs/demo-map.md) | Planned |
-| Demo 11 | The sample app on Azure Kubernetes Service | [Runbook](docs/demos/11-kubernetes-aks.md) | Ready; checked in Azure, not with a local `kubectl` |
+| Demo 11 | The sample app on Azure Kubernetes Service | [Runbook](docs/demos/11-kubernetes-aks.md) | Ready |
 
 ## Findings
 

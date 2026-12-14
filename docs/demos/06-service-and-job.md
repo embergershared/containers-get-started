@@ -36,12 +36,10 @@
 
 ## Warnings
 
-- **Deployed and checked in a subscription on 2026-12-14:** the API answered on its public
-  address, a run of the manual job succeeded and its log showed the summary, the scheduled job
-  ran on its own, and a run started with a wrong `API_URL` ended `Failed`.
-- **The `az containerapp` commands below were not run as written:** the machine used for the check
-  has no `containerapp` extension, so the same operations were done through the Azure REST API
-  and the Log Analytics workspace.
+- **Every step ran in a subscription on 2026-12-14,** with the commands as written (Azure CLI
+  `containerapp` extension 1.3.0b6): the API answered on its public address, a manual job run
+  succeeded and its log showed the summary, the scheduled job ran every five minutes, and a run
+  started with a wrong `API_URL` ended `Failed`. The portal view and `azd down` were not run.
 - **A first `azd provision` needs `infra/core/tenant-codes.json`:** see
   [Deploy to Azure](../getting-started.md#deploy-to-azure).
 - **This creates billable resources:** a container app with one replica always running, two

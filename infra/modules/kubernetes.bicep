@@ -37,6 +37,11 @@ resource cluster 'Microsoft.ContainerService/managedClusters@2024-09-01' = {
   }
   properties: {
     dnsPrefix: 'aks-${resourceToken}'
+    // Pods get addresses from their own range, separate from the virtual network's.
+    networkProfile: {
+      networkPlugin: 'azure'
+      networkPluginMode: 'overlay'
+    }
     agentPoolProfiles: [
       {
         name: 'system'

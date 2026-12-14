@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Azure Developer CLI local environment (subscription ids, settings)
+.azure/

@@ -7,6 +7,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## Unreleased
 
 ### Added
+- CI runs the unit tests on every PR and push to `main` (job *Python unit tests (standard library)*), so `CI result` fails when a test fails (#29).
 - Demo 5, Compose: `compose.yaml` starts the API and runs the worker once the API is healthy, and its runbook (#7).
 - Demo 4, tagging and registry: `scripts/build-images.ps1` tags each image with a version and the short commit hash, the runbook pushes to a local registry and pulls by digest, and Bicep defines an Azure container registry (not deployed yet) (#6).
 - Demo 3, Dockerfile: a Dockerfile for the API and one for the worker (small base image, non-root user, cached layers), and its runbook (#5).

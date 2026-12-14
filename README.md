@@ -14,7 +14,8 @@ presentation given to enterprise architecture teams.
 | Demo 1 | A ready workstation in VS Code | [Runbook](docs/demos/01-workstation-vscode.md) | Ready |
 | Demo 2 | Image and container | [Runbook](docs/demos/02-image-and-container.md) | Ready |
 | Demo 3 | Dockerfile | [Runbook](docs/demos/03-dockerfile.md) | Ready |
-| Demos 4 and 5 | Tagging and registry, Compose | [Demo map](docs/demo-map.md) | Planned |
+| Demo 4 | Tagging and registry | [Runbook](docs/demos/04-tagging-and-registry.md) | Ready on the laptop; Azure steps not verified |
+| Demo 5 | Compose | [Demo map](docs/demo-map.md) | Planned |
 | Demos 6 to 10 | Service and job, orchestration, Linux and Windows, migration, CI/CD | [Demo map](docs/demo-map.md) | Planned |
 
 ## Findings
@@ -45,6 +46,16 @@ PowerShell, from the repository root. Needs Python 3.12 or later.
 ```powershell
 ./scripts/check.ps1
 ```
+
+### Build the images
+
+PowerShell, from the repository root. Needs Docker Engine or Podman (`-Engine podman`).
+
+```powershell
+./scripts/build-images.ps1 -Version 0.1.0
+```
+
+Each image gets two tags, the version and the 7-character commit hash.
 
 ### Run the sample app
 

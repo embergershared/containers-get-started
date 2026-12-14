@@ -9,7 +9,7 @@ Each concept of the presentation has one demo. All demos reuse the same sample a
 | 1 | [A ready workstation in VS Code](demos/01-workstation-vscode.md) | Dev Container, Container Tools | Developer start | Laptop | [#3](https://github.com/embergershared/containers-get-started/issues/3) | Ready |
 | 2 | [Image and container](demos/02-image-and-container.md) | Image, container, layers, isolated process | Container basics | Laptop | [#4](https://github.com/embergershared/containers-get-started/issues/4) | Ready |
 | 3 | [Dockerfile](demos/03-dockerfile.md) | Dockerfile, build cache, base image, non-root | Container basics | Laptop | [#5](https://github.com/embergershared/containers-get-started/issues/5) | Ready |
-| 4 | Tagging and registry | Tags, digests, registry | Container basics | Laptop, Azure | [#6](https://github.com/embergershared/containers-get-started/issues/6) | Planned |
+| 4 | [Tagging and registry](demos/04-tagging-and-registry.md) | Tags, digests, registry | Container basics | Laptop, Azure | [#6](https://github.com/embergershared/containers-get-started/issues/6) | Ready on the laptop; Azure steps not verified |
 | 5 | Compose | Multi-container app on a laptop | Container basics | Laptop | [#7](https://github.com/embergershared/containers-get-started/issues/7) | Planned |
 | 6 | Service and job | Service vs job, ingress, probes, schedules | Architecture, deployment | Azure | [#8](https://github.com/embergershared/containers-get-started/issues/8) | Planned |
 | 7 | Orchestration | Scale, heal, revisions, traffic split, rollback | Container basics, operations | Azure | [#9](https://github.com/embergershared/containers-get-started/issues/9) | Planned |

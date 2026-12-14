@@ -19,10 +19,10 @@ The demos must stay small, readable on a projector, and runnable by someone new 
 | `src/api/` | The sample HTTP API (a long-running **service**) |
 | `src/worker/` | The sample batch worker (a run-to-completion **job**) |
 | `tests/` | Unit tests for both |
-| `scripts/` | Tooling (`check.ps1`) |
+| `scripts/` | Tooling (`check.ps1`, `build-images.ps1`) |
 | `docs/` | The demo map and one runbook per demo (`docs/demos/NN-topic.md`) |
 | `.devcontainer/`, `.vscode/` | The workstation as a container, and the recommended extensions |
-| `infra/`, `azure.yaml` | Azure resources (Bicep, Azure Developer CLI), added by the Azure demos |
+| `infra/`, `azure.yaml` | Azure resources (Bicep, Azure Developer CLI); each Azure demo adds its module |
 
 - One sample app for every demo. A new demo reuses `src/api` and `src/worker`; it adds a second
   app only when the concept needs one (the "existing app to migrate" demo).
@@ -44,8 +44,9 @@ The demos must stay small, readable on a projector, and runnable by someone new 
 ## Containers
 
 - Runbooks say "Docker Engine or Podman", never a specific desktop product.
-- Images are tagged with a version or the 7-character commit hash; never rely on `latest`.
-  Every commit hash a person reads is the short one.
+- Images are tagged with a version and the 7-character commit hash (`scripts/build-images.ps1`);
+  never rely on `latest`. Every commit hash a person reads is the short one; the full hash goes
+  only in the image label `org.opencontainers.image.revision`.
 - Small, supported base images; run as a non-root user; one process per container.
 - Each app's `Dockerfile` and `.dockerignore` sit in its folder, which is the build context
   (`docker build src/api`). The image carries the code and its version; every other setting is

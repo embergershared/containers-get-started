@@ -21,6 +21,7 @@ The demos must stay small, readable on a projector, and runnable by someone new 
 | `tests/` | Unit tests for both |
 | `scripts/` | Tooling (`check.ps1`) |
 | `docs/` | The demo map and one runbook per demo (`docs/demos/NN-topic.md`) |
+| `.devcontainer/`, `.vscode/` | The workstation as a container, and the recommended extensions |
 | `infra/`, `azure.yaml` | Azure resources (Bicep, Azure Developer CLI), added by the Azure demos |
 
 - One sample app for every demo. A new demo reuses `src/api` and `src/worker`; it adds a second

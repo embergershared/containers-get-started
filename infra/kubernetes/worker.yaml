@@ -1,0 +1,66 @@
+# The worker on Kubernetes: a Job (run once, to completion) and a CronJob (the same, on a
+# schedule). __REGISTRY__ and __VERSION__ are filled in by scripts/deploy-kubernetes.ps1.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: readings-worker
+spec:
+  # A failed run is tried again once; the Job is then marked Failed.
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+      containers:
+        - name: worker
+          image: __REGISTRY__/readings-worker:__VERSION__
+          env:
+            - name: API_URL
+              value: http://readings-api:8080
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: readings-worker-scheduled
+spec:
+  # Every five minutes.
+  schedule: "*/5 * * * *"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        spec:
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+          containers:
+            - name: worker
+              image: __REGISTRY__/readings-worker:__VERSION__
+              env:
+                - name: API_URL
+                  value: http://readings-api:8080
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 64Mi
+                limits:
+                  cpu: 250m
+                  memory: 128Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true

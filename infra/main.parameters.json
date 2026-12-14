@@ -7,6 +7,24 @@
     },
     "location": {
       "value": "${AZURE_LOCATION}"
+    },
+    "subscriptionCode": {
+      "value": "${AZURE_SUBSCRIPTION_CODE}"
+    },
+    "repository": {
+      "value": "${AZURE_REPOSITORY}"
+    },
+    "createdOn": {
+      "value": "${AZURE_CREATED_ON}"
+    },
+    "lastUpdatedOn": {
+      "value": "${AZURE_LAST_UPDATED_ON}"
+    },
+    "imageTag": {
+      "value": "${IMAGE_TAG=}"
+    },
+    "deployKubernetes": {
+      "value": "${DEPLOY_AKS=false}"
     }
   }
 }

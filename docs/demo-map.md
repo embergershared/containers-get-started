@@ -9,13 +9,14 @@ Each concept of the presentation has one demo. All demos reuse the same sample a
 | 1 | [A ready workstation in VS Code](demos/01-workstation-vscode.md) | Dev Container, Container Tools | Developer start | Laptop | [#3](https://github.com/embergershared/containers-get-started/issues/3) | Implemented, not verified in VS Code |
 | 2 | [Image and container](demos/02-image-and-container.md) | Image, container, layers, isolated process | Container basics | Laptop | [#4](https://github.com/embergershared/containers-get-started/issues/4) | Ready |
 | 3 | [Dockerfile](demos/03-dockerfile.md) | Dockerfile, build cache, base image, non-root | Container basics | Laptop | [#5](https://github.com/embergershared/containers-get-started/issues/5) | Ready |
-| 4 | [Tagging and registry](demos/04-tagging-and-registry.md) | Tags, digests, registry | Container basics | Laptop, Azure | [#6](https://github.com/embergershared/containers-get-started/issues/6) | Ready on the laptop; Azure steps not verified |
+| 4 | [Tagging and registry](demos/04-tagging-and-registry.md) | Tags, digests, registry, Azure Container Registry (push, build in the cloud, lock, roles) | Container basics | Laptop, Azure | [#6](https://github.com/embergershared/containers-get-started/issues/6), [#21](https://github.com/embergershared/containers-get-started/issues/21) | Ready on the laptop and in Azure |
 | 5 | [Compose](demos/05-compose.md) | Multi-container app on a laptop | Container basics | Laptop | [#7](https://github.com/embergershared/containers-get-started/issues/7) | Ready |
-| 6 | Service and job | Service vs job, ingress, probes, schedules | Architecture, deployment | Azure | [#8](https://github.com/embergershared/containers-get-started/issues/8) | Planned |
+| 6 | [Service and job on Azure Container Apps](demos/06-service-and-job.md) | Service vs job, ingress, probes, schedules, managed identity | Architecture, deployment | Azure | [#8](https://github.com/embergershared/containers-get-started/issues/8) | Ready |
 | 7 | Orchestration | Scale, heal, revisions, traffic split, rollback | Container basics, operations | Azure | [#9](https://github.com/embergershared/containers-get-started/issues/9) | Planned |
 | 8 | Linux and Windows containers | Base OS choice, where each runs | Deployment | Azure | [#10](https://github.com/embergershared/containers-get-started/issues/10) | Planned |
 | 9 | Containerize an existing app | Migration steps and checklist | Developer start, deployment | Laptop | [#11](https://github.com/embergershared/containers-get-started/issues/11) | Planned |
 | 10 | CI/CD for containers | Build once, tag, scan, push, deploy, promote | Deployment, operations | GitHub, Azure | [#12](https://github.com/embergershared/containers-get-started/issues/12) | Planned |
+| 11 | [The sample app on Azure Kubernetes Service](demos/11-kubernetes-aks.md) | Deployment, Service, Job, CronJob, scale, self-healing, rolling update, rollback | Architecture, deployment, operations | Azure | [#22](https://github.com/embergershared/containers-get-started/issues/22) | Ready |
 
 ## Findings
 
@@ -24,7 +25,7 @@ Each concept of the presentation has one demo. All demos reuse the same sample a
 - **The laptop comes first.** Demos 1 to 5 need only VS Code and a container engine, so the
   vocabulary is in place before any cloud resource appears.
 - **When containers are a good fit** is answered across the demos rather than in one: portable
-  and repeatable (2 to 4), several parts that run together (5), scaling and healing (6, 7), an
+  and repeatable (2 to 4), several parts that run together (5), scaling and healing (6, 7, 11), an
   existing app that must move without a rewrite (9).
 
 ## Warnings
@@ -34,6 +35,8 @@ Each concept of the presentation has one demo. All demos reuse the same sample a
   confirmed against Microsoft Learn in that demo, not here.
 - **Azure demos create billable resources.** Preview first (`azd provision --preview`), deploy
   on purpose, and remove the resources after the session (`azd down`).
+- **Demo 11 is numbered last but fits after demo 7:** it shows the same app on Kubernetes once
+  Container Apps has been seen.
 - **Status is "Planned" until a demo's pull request merges.**
 
 ## Details
@@ -52,8 +55,11 @@ Each concept of the presentation has one demo. All demos reuse the same sample a
 | Dockerfile | 3 |
 | Compose | 5 |
 | Registry | 4 |
+| Azure Container Registry | 4, then used by 6 and 11 |
+| Azure Container Apps | 6, 7 |
+| Azure Kubernetes Service | 11 |
 | Tagging | 4, 10 |
-| Orchestration | 6, 7 |
+| Orchestration | 6, 7, 11 |
 | Service vs job | 6 |
 | Linux vs Windows containers | 8 |
 | Developing with containers | 1, 3, 5 |

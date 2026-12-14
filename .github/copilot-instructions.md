@@ -222,11 +222,13 @@ Where a rule below is stricter than the shared rules above, the rule below appli
 | `src/api/` | The sample HTTP API (a long-running **service**) |
 | `src/worker/` | The sample batch worker (a run-to-completion **job**) |
 | `tests/` | Unit tests for both |
-| `scripts/` | Tooling (`check.ps1`, `build-images.ps1`) |
+| `scripts/` | Tooling (`check.ps1`, `build-images.ps1`, `deploy-kubernetes.ps1`), and the azd hook `set-deployment-tags.ps1` with its `naming.ps1` |
 | `docs/` | The demo map and one runbook per demo (`docs/demos/NN-topic.md`) |
 | `.devcontainer/`, `.vscode/` | The workstation as a container, and the recommended extensions |
 | `compose.yaml` | The whole sample app on a laptop: API and worker |
 | `infra/`, `azure.yaml` | Azure resources (Bicep, Azure Developer CLI); each Azure demo adds its module |
+| `infra/core/` | Naming functions, common tags and their catalogs, from `embergershared/azd-private-starter-template` |
+| `infra/kubernetes/` | The Kubernetes manifests of the sample app |
 
 - One sample app for every demo. A new demo reuses `src/api` and `src/worker`; it adds a second
   app only when the concept needs one (the "existing app to migrate" demo).
@@ -264,6 +266,30 @@ Where a rule below is stricter than the shared rules above, the rule below appli
 - Infrastructure is Bicep, deployed with the Azure Developer CLI. Validate with
   `azd provision --preview`; a real deployment is a deliberate step by the repository owner.
 - Managed identity for registry pulls and service-to-service access; no admin keys or passwords.
+- Names, tags and shared modules follow `embergershared/azd-private-starter-template`, in its
+  public `core` shape (no virtual network, no private endpoints):
+  - Every name comes from `azName` or `globalName` in `infra/core/naming.bicep`
+    (`<type>-<tenant-code>-<location-code>-<subscription-code>-<environment>`), every tag from
+    `commonTags` in `infra/core/tags.bicep`. Never compose a name by hand; a new resource type
+    gets its abbreviation in `infra/core/abbreviations.json`.
+  - `infra/core/` (but `abbreviations.json`), `scripts/naming.ps1` and the modules
+    `container-registry`, `container-apps-environment`, `managed-identity` and `monitoring` are
+    copies of the template's (commit `8c5a57f`; only the pointer to the tenant file's setup step
+    differs, and the registry prefix `acr`, which is embergershared/azd-private-starter-template#50): change them
+    there first, then copy.
+  - A resource group that a service creates for itself is named with
+    `managedResourceGroupName(...)`.
+  - `infra/core/tenant-codes.json` identifies real tenants: it is local and gitignored;
+    `tenant-codes.example.json` is its committed example.
+  - Runbooks read every resource name from the azd environment (`azd env get-value ...`);
+    none is typed, and no real name is written in the repository.
+- One Bicep module per Azure service, in `infra/modules/<service>/main.bicep`, with the params
+  `name`, `location`, `tags` and the outputs `id`, `name`. What is billable or needs an image
+  first is switched on by an azd environment value (`IMAGE_TAG` for the container apps, `DEPLOY_AKS` for
+  the Kubernetes cluster), so
+  an earlier demo never deploys a later one's resources.
+- A demo that has not run in Azure says "Implemented, not verified in Azure" in its runbook,
+  the demo map and the README.
 - Check Microsoft Learn before stating what an Azure service supports, and link the page.
 
 ### Checks

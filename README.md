@@ -14,9 +14,11 @@ presentation given to enterprise architecture teams.
 | Demo 1 | A ready workstation in VS Code | [Runbook](docs/demos/01-workstation-vscode.md) | Implemented, not verified in VS Code |
 | Demo 2 | Image and container | [Runbook](docs/demos/02-image-and-container.md) | Ready |
 | Demo 3 | Dockerfile | [Runbook](docs/demos/03-dockerfile.md) | Ready |
-| Demo 4 | Tagging and registry | [Runbook](docs/demos/04-tagging-and-registry.md) | Ready on the laptop; Azure steps not verified |
+| Demo 4 | Tagging and registry, with Azure Container Registry | [Runbook](docs/demos/04-tagging-and-registry.md) | Ready on the laptop and in Azure |
 | Demo 5 | Compose | [Runbook](docs/demos/05-compose.md) | Ready |
-| Demos 6 to 10 | Service and job, orchestration, Linux and Windows, migration, CI/CD | [Demo map](docs/demo-map.md) | Planned |
+| Demo 6 | Service and job on Azure Container Apps | [Runbook](docs/demos/06-service-and-job.md) | Ready |
+| Demos 7 to 10 | Orchestration, Linux and Windows, migration, CI/CD | [Demo map](docs/demo-map.md) | Planned |
+| Demo 11 | The sample app on Azure Kubernetes Service | [Runbook](docs/demos/11-kubernetes-aks.md) | Ready |
 
 ## Findings
 

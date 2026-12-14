@@ -6,7 +6,7 @@ Each concept of the presentation has one demo. All demos reuse the same sample a
 
 | # | Demo | Concepts | Presentation section | Runs on | Issue | Status |
 |---|---|---|---|---|---|---|
-| 1 | [A ready workstation in VS Code](demos/01-workstation-vscode.md) | Dev Container, Container Tools | Developer start | Laptop | [#3](https://github.com/embergershared/containers-get-started/issues/3) | Ready |
+| 1 | [A ready workstation in VS Code](demos/01-workstation-vscode.md) | Dev Container, Container Tools | Developer start | Laptop | [#3](https://github.com/embergershared/containers-get-started/issues/3) | Implemented, not verified in VS Code |
 | 2 | [Image and container](demos/02-image-and-container.md) | Image, container, layers, isolated process | Container basics | Laptop | [#4](https://github.com/embergershared/containers-get-started/issues/4) | Ready |
 | 3 | Dockerfile | Dockerfile, build cache, base image, non-root | Container basics | Laptop | [#5](https://github.com/embergershared/containers-get-started/issues/5) | Planned |
 | 4 | Tagging and registry | Tags, digests, registry | Container basics | Laptop, Azure | [#6](https://github.com/embergershared/containers-get-started/issues/6) | Planned |

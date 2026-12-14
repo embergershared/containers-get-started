@@ -59,7 +59,7 @@ All commands: PowerShell (workstation) from the repository root.
    ```
 
    - Look at: two lines, `0.1.0` and a 7-character commit, with the same image id.
-   - Proves: tags are names pointing at one image. The script is twenty lines around
+   - Proves: tags are names pointing at one image. The script is a short wrapper around
      `docker build --tag ... --tag ...`; open it.
 
 2. **Ask the image where it comes from.**

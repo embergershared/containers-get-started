@@ -7,5 +7,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## Unreleased
 
 ### Added
+- Demo 2, image and container: a runbook that pulls a public image, runs it, looks inside and removes it (#4).
 - Demo 1, a ready workstation in VS Code: a dev container with Python, a container engine and PowerShell, the recommended extensions, and its runbook; the checks keep one Python environment per operating system. Implemented, not verified in VS Code (#3).
 - Repository brought in line with [embergershared/repo-template](https://github.com/embergershared/repo-template): shared rules, CI, PR rules, issue forms and docs; workflows named after the project (#14).

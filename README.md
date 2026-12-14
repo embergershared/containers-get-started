@@ -1,2 +1,84 @@
 # containers-get-started
-A Little get started set of documentation and demos to get started with the foudnational concepts of containerized applications and operations.
+
+Documentation and demos to get started with the foundational concepts of containerized
+applications and operations. The demos run in Visual Studio Code and in Azure, and support a
+presentation given to enterprise architecture teams.
+
+## Overview
+
+| Part | What it is | Where | Status |
+|---|---|---|---|
+| Sample API | A small HTTP API: a long-running **service** | [src/api](src/api) | Ready |
+| Sample worker | A batch task that reads the API and exits: a **job** | [src/worker](src/worker) | Ready |
+| Checks | Compile and unit tests, one command | [scripts/check.ps1](scripts/check.ps1) | Ready |
+| Demos 1 to 5 | Workstation, image and container, Dockerfile, tagging and registry, Compose | [Demo map](docs/demo-map.md) | Planned |
+| Demos 6 to 10 | Service and job, orchestration, Linux and Windows, migration, CI/CD | [Demo map](docs/demo-map.md) | Planned |
+
+## Findings
+
+- **One small app carries every demo.** The API and the worker show the two shapes of
+  containerized work: a service that keeps answering, and a job that runs to completion.
+- **The app has no dependencies.** It uses the Python standard library only, so builds are
+  fast and need no package feed.
+- **The app already behaves like a container app.** Settings from environment variables, logs
+  to stdout, health and readiness endpoints, clean shutdown, exit codes that mean something.
+
+## Warnings
+
+- **The demos are not written yet.** This repository holds the sample app and the plan; each
+  demo arrives through its own issue and pull request.
+- **This is teaching material, not a production template.** The API serves fixed sample data
+  and has no authentication.
+
+## Details
+
+- [Demo map](docs/demo-map.md): every concept, the demo that shows it, and its issue.
+- [Project rules](.github/copilot-instructions.md): structure and conventions.
+
+### Run the checks
+
+PowerShell, from the repository root. Needs Python 3.12 or later.
+
+```powershell
+./scripts/check.ps1
+```
+
+### Run the sample app
+
+PowerShell, first terminal (the API):
+
+```powershell
+$env:PYTHONPATH = "$PWD/src"; ./.venv/Scripts/python.exe -m api
+```
+
+PowerShell, second terminal (the worker, then the API's endpoints):
+
+```powershell
+$env:PYTHONPATH = "$PWD/src"; $env:API_URL = "http://localhost:8080"; ./.venv/Scripts/python.exe -m worker
+```
+
+```powershell
+Invoke-RestMethod http://localhost:8080/
+```
+
+On Linux and macOS the interpreter is `./.venv/bin/python`.
+
+### Settings
+
+| App | Variable | Default | Meaning |
+|---|---|---|---|
+| API | `PORT` | `8080` | Port the API listens on |
+| API | `APP_VERSION` | `dev` | Version shown by `GET /` |
+| API | `SITE_NAME` | `local` | Where this copy runs, shown by `GET /` |
+| Worker | `API_URL` | none (required) | Base address of the API |
+| Worker | `TIMEOUT_SECONDS` | `10` | How long the worker waits for the API |
+| Both | `LOG_LEVEL` | `INFO` | `DEBUG`, `INFO`, `WARNING` or `ERROR` |
+
+### API endpoints
+
+| Endpoint | Returns |
+|---|---|
+| `GET /` | Service name, version, site and host name |
+| `GET /api/readings` | All sample meter readings |
+| `GET /healthz` | Liveness: the process is up |
+| `GET /readyz` | Readiness: `200` when accepting traffic, `503` while stopping |

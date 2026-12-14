@@ -11,7 +11,8 @@ presentation given to enterprise architecture teams.
 | Sample API | A small HTTP API: a long-running **service** | [src/api](src/api) | Ready |
 | Sample worker | A batch task that reads the API and exits: a **job** | [src/worker](src/worker) | Ready |
 | Checks | Compile and unit tests, one command | [scripts/check.ps1](scripts/check.ps1) | Ready |
-| Demos 1 to 5 | Workstation, image and container, Dockerfile, tagging and registry, Compose | [Demo map](docs/demo-map.md) | Planned |
+| Demo 1 | A ready workstation in VS Code | [Runbook](docs/demos/01-workstation-vscode.md) | Implemented, not verified in VS Code |
+| Demos 2 to 5 | Image and container, Dockerfile, tagging and registry, Compose | [Demo map](docs/demo-map.md) | Planned |
 | Demos 6 to 10 | Service and job, orchestration, Linux and Windows, migration, CI/CD | [Demo map](docs/demo-map.md) | Planned |
 
 ## Findings
@@ -25,8 +26,8 @@ presentation given to enterprise architecture teams.
 
 ## Warnings
 
-- **The demos are not written yet.** This repository holds the sample app and the plan; each
-  demo arrives through its own issue and pull request.
+- **Not every demo is written yet.** Each demo arrives through its own issue and pull request;
+  the table above shows which are ready.
 - **This is teaching material, not a production template.** The API serves fixed sample data
   and has no authentication.
 

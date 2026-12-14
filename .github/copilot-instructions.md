@@ -224,6 +224,7 @@ Where a rule below is stricter than the shared rules above, the rule below appli
 | `tests/` | Unit tests for both |
 | `scripts/` | Tooling (`check.ps1`) |
 | `docs/` | The demo map and one runbook per demo (`docs/demos/NN-topic.md`) |
+| `.devcontainer/`, `.vscode/` | The workstation as a container, and the recommended extensions |
 | `infra/`, `azure.yaml` | Azure resources (Bicep, Azure Developer CLI), added by the Azure demos |
 
 - One sample app for every demo. A new demo reuses `src/api` and `src/worker`; it adds a second
@@ -268,7 +269,9 @@ Run before every pull request (PowerShell):
 ./scripts/check.ps1
 ```
 
-It creates `.venv` if needed, compiles the sources and runs the unit tests. Then run the apps
+It creates the Python environment if needed (`.venv` on Windows, `.venv-linux` or `.venv-darwin`
+elsewhere, so a folder shared with a dev container keeps both), compiles the sources and runs the
+unit tests. Then run the apps
 (see [docs/getting-started.md](../docs/getting-started.md)) and the runbook steps the change
 touches, and say in the pull request what was run and what was seen.
 

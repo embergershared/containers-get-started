@@ -6,7 +6,7 @@ Each concept of the presentation has one demo. All demos reuse the same sample a
 
 | # | Demo | Concepts | Presentation section | Runs on | Issue | Status |
 |---|---|---|---|---|---|---|
-| 1 | A ready workstation in VS Code | Dev Container, Container Tools | Developer start | Laptop | [#3](https://github.com/embergershared/containers-get-started/issues/3) | Planned |
+| 1 | [A ready workstation in VS Code](demos/01-workstation-vscode.md) | Dev Container, Container Tools | Developer start | Laptop | [#3](https://github.com/embergershared/containers-get-started/issues/3) | Implemented, not verified in VS Code |
 | 2 | Image and container | Image, container, layers, isolated process | Container basics | Laptop | [#4](https://github.com/embergershared/containers-get-started/issues/4) | Planned |
 | 3 | Dockerfile | Dockerfile, build cache, base image, non-root | Container basics | Laptop | [#5](https://github.com/embergershared/containers-get-started/issues/5) | Planned |
 | 4 | Tagging and registry | Tags, digests, registry | Container basics | Laptop, Azure | [#6](https://github.com/embergershared/containers-get-started/issues/6) | Planned |
@@ -34,14 +34,13 @@ Each concept of the presentation has one demo. All demos reuse the same sample a
   confirmed against Microsoft Learn in that demo, not here.
 - **Azure demos create billable resources.** Preview first (`azd provision --preview`), deploy
   on purpose, and remove the resources after the session (`azd down`).
-- **Status is "Planned" until a demo's pull request merges.** Only the sample app and its
-  checks exist today.
+- **Status is "Planned" until a demo's pull request merges.**
 
 ## Details
 
 - The sample app: [src/api](../src/api) and [src/worker](../src/worker); how to run it is in
-  the [README](../README.md).
-- Runbooks: one per demo in `docs/demos/`, added by each demo's pull request.
+  [getting-started.md](getting-started.md).
+- Runbooks: one per demo in [docs/demos](demos), added by each demo's pull request.
 - The plan as issues: [umbrella #2](https://github.com/embergershared/containers-get-started/issues/2).
 
 ### Concept to demo

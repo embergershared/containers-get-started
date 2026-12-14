@@ -1,0 +1,28 @@
+{
+  // The workstation for every demo, as a container: Python, a container engine,
+  // PowerShell for the checks, and the VS Code extensions the demos use.
+  "name": "containers-get-started",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "features": {
+    // A container engine inside the dev container, so the demos can build and run images.
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    // scripts/check.ps1 is a PowerShell script.
+    "ghcr.io/devcontainers/features/powershell:1": {}
+  },
+  // The sample API; VS Code forwards it to the same port on the workstation.
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": { "label": "Sample API" }
+  },
+  "containerEnv": {
+    "PYTHONPATH": "${containerWorkspaceFolder}/src"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-azuretools.vscode-containers",
+        "ms-python.python"
+      ]
+    }
+  }
+}

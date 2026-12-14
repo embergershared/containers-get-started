@@ -8,6 +8,7 @@ worker (a **job**). Every command runs in PowerShell, from the repository root.
 | Step | Command | Result |
 |---|---|---|
 | Checks | `./scripts/check.ps1` | Python environment created if needed, sources compiled, unit tests passed |
+| Images | `./scripts/build-images.ps1 -Version 0.1.0` | Both images built, each tagged with the version and the commit |
 | API | `python -m api` | The API answers on <http://localhost:8080/> |
 | Worker | `python -m worker` | The worker reads the API once and exits `0` |
 
@@ -35,6 +36,16 @@ PowerShell, from the repository root:
 ```powershell
 ./scripts/check.ps1
 ```
+
+### Build the images
+
+PowerShell, from the repository root. Needs Docker Engine or Podman (`-Engine podman`).
+
+```powershell
+./scripts/build-images.ps1 -Version 0.1.0
+```
+
+Each image gets two tags, the version and the 7-character commit hash.
 
 ### Run the sample app
 

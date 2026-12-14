@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+
+# Azure Developer CLI project: `azd provision --preview` shows what infra/ would create,
+# `azd provision` creates it, `azd down` removes it.
+name: containers-get-started

@@ -15,5 +15,10 @@ ENV PYTHONUNBUFFERED=1 \
 WORKDIR /app
 COPY . worker/
 
+ARG APP_VERSION=dev
+ARG GIT_COMMIT=unknown
+LABEL org.opencontainers.image.version=${APP_VERSION} \
+      org.opencontainers.image.revision=${GIT_COMMIT}
+
 USER app
 CMD ["python", "-m", "worker"]

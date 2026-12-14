@@ -21,14 +21,24 @@ from .data import SAMPLE_READINGS
 
 SERVICE_NAME = "readings-api"
 BIND_ADDRESS = "0.0.0.0"
+# A connection that sends nothing is dropped after this long, so it cannot hold up a shutdown.
+IDLE_CONNECTION_TIMEOUT_SECONDS = 5
 
 logger = logging.getLogger(SERVICE_NAME)
+
+
+class GracefulHTTPServer(ThreadingHTTPServer):
+    """Waits for the requests in flight when it closes, instead of dropping them."""
+
+    daemon_threads = False
 
 
 def create_server(settings: config.Settings, ready: threading.Event) -> ThreadingHTTPServer:
     """Create the HTTP server. `ready` drives the readiness endpoint."""
 
     class Handler(BaseHTTPRequestHandler):
+        timeout = IDLE_CONNECTION_TIMEOUT_SECONDS
+
         def do_GET(self) -> None:
             if self.path == "/":
                 self._send(HTTPStatus.OK, {
@@ -61,7 +71,7 @@ def create_server(settings: config.Settings, ready: threading.Event) -> Threadin
             # Route the access log through logging (stdout), not the default stderr writer.
             logger.info("%s %s", self.address_string(), format % args)
 
-    return ThreadingHTTPServer((BIND_ADDRESS, settings.port), Handler)
+    return GracefulHTTPServer((BIND_ADDRESS, settings.port), Handler)
 
 
 def main() -> None:

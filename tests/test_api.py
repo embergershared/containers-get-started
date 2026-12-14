@@ -1,5 +1,7 @@
 import json
+import socket
 import threading
+import time
 import unittest
 import urllib.error
 import urllib.request
@@ -9,6 +11,8 @@ from api.app import create_server
 from api.data import SAMPLE_READINGS
 
 ANY_FREE_PORT = 0
+HANDLER_START_SECONDS = 0.3
+RECEIVE_BYTES = 200
 
 
 class ApiTests(unittest.TestCase):
@@ -56,6 +60,35 @@ class ApiTests(unittest.TestCase):
     def test_unknown_path_is_not_found(self) -> None:
         status, _ = self.get("/nope")
         self.assertEqual(status, 404)
+
+
+class ApiShutdownTests(unittest.TestCase):
+    def test_a_request_in_flight_is_answered_before_the_server_closes(self) -> None:
+        ready = threading.Event()
+        ready.set()
+        server = create_server(config.load({"PORT": str(ANY_FREE_PORT)}), ready)
+        serving = threading.Thread(target=server.serve_forever, daemon=True)
+        serving.start()
+
+        with socket.create_connection(("127.0.0.1", server.server_address[1])) as client:
+            client.sendall(b"GET /healthz HTTP/1.1\r\nHost: test\r\n")  # headers not finished yet
+            time.sleep(HANDLER_START_SECONDS)
+
+            def stop() -> None:
+                server.shutdown()
+                server.server_close()
+
+            stopping = threading.Thread(target=stop)
+            stopping.start()
+            time.sleep(HANDLER_START_SECONDS)
+            still_waiting_for_the_request = stopping.is_alive()
+            client.sendall(b"\r\n")
+            status_line = client.recv(RECEIVE_BYTES).split(b"\r\n")[0]
+
+        stopping.join()
+        serving.join()
+        self.assertTrue(still_waiting_for_the_request, "the server closed without waiting for the request")
+        self.assertIn(b"200", status_line)
 
 
 class ApiConfigTests(unittest.TestCase):

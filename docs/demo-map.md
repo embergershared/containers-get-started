@@ -1,0 +1,61 @@
+# Demo map
+
+## Overview
+
+Each concept of the presentation has one demo. All demos reuse the same sample app.
+
+| # | Demo | Concepts | Presentation section | Runs on | Issue | Status |
+|---|---|---|---|---|---|---|
+| 1 | A ready workstation in VS Code | Dev Container, Container Tools | Developer start | Laptop | [#3](https://github.com/embergershared/containers-get-started/issues/3) | Planned |
+| 2 | Image and container | Image, container, layers, isolated process | Container basics | Laptop | [#4](https://github.com/embergershared/containers-get-started/issues/4) | Planned |
+| 3 | Dockerfile | Dockerfile, build cache, base image, non-root | Container basics | Laptop | [#5](https://github.com/embergershared/containers-get-started/issues/5) | Planned |
+| 4 | Tagging and registry | Tags, digests, registry | Container basics | Laptop, Azure | [#6](https://github.com/embergershared/containers-get-started/issues/6) | Planned |
+| 5 | Compose | Multi-container app on a laptop | Container basics | Laptop | [#7](https://github.com/embergershared/containers-get-started/issues/7) | Planned |
+| 6 | Service and job | Service vs job, ingress, probes, schedules | Architecture, deployment | Azure | [#8](https://github.com/embergershared/containers-get-started/issues/8) | Planned |
+| 7 | Orchestration | Scale, heal, revisions, traffic split, rollback | Container basics, operations | Azure | [#9](https://github.com/embergershared/containers-get-started/issues/9) | Planned |
+| 8 | Linux and Windows containers | Base OS choice, where each runs | Deployment | Azure | [#10](https://github.com/embergershared/containers-get-started/issues/10) | Planned |
+| 9 | Containerize an existing app | Migration steps and checklist | Developer start, deployment | Laptop | [#11](https://github.com/embergershared/containers-get-started/issues/11) | Planned |
+| 10 | CI/CD for containers | Build once, tag, scan, push, deploy, promote | Deployment, operations | GitHub, Azure | [#12](https://github.com/embergershared/containers-get-started/issues/12) | Planned |
+
+## Findings
+
+- **One app is enough.** An API (a service that keeps answering) and a worker (a job that runs
+  and exits) cover every concept; the audience learns the app once.
+- **The laptop comes first.** Demos 1 to 5 need only VS Code and a container engine, so the
+  vocabulary is in place before any cloud resource appears.
+- **When containers are a good fit** is answered across the demos rather than in one: portable
+  and repeatable (2 to 4), several parts that run together (5), scaling and healing (6, 7), an
+  existing app that must move without a rewrite (9).
+
+## Warnings
+
+- **Windows containers are cloud-only here.** A Linux container engine cannot run them, so
+  demo 8 builds and runs its Windows image in Azure.
+- **Azure demos create billable resources.** Preview first (`azd provision --preview`), deploy
+  on purpose, and remove the resources after the session (`azd down`).
+- **Status is "Planned" until a demo's pull request merges.** Only the sample app and its
+  checks exist today.
+
+## Details
+
+- The sample app: [src/api](../src/api) and [src/worker](../src/worker); how to run it is in
+  the [README](../README.md).
+- Runbooks: one per demo in `docs/demos/`, added by each demo's pull request.
+- The plan as issues: [umbrella #2](https://github.com/embergershared/containers-get-started/issues/2).
+
+### Concept to demo
+
+| Concept | Demo |
+|---|---|
+| Image | 2, 3 |
+| Container | 2 |
+| Dockerfile | 3 |
+| Compose | 5 |
+| Registry | 4 |
+| Tagging | 4, 10 |
+| Orchestration | 6, 7 |
+| Service vs job | 6 |
+| Linux vs Windows containers | 8 |
+| Developing with containers | 1, 3, 5 |
+| Migrating an existing app | 9 |
+| CI/CD specifics | 10 |

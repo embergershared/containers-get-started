@@ -7,7 +7,7 @@ worker (a **job**). Every command runs in PowerShell, from the repository root.
 
 | Step | Command | Result |
 |---|---|---|
-| Checks | `./scripts/check.ps1` | `.venv` created if needed, sources compiled, unit tests passed |
+| Checks | `./scripts/check.ps1` | Python environment created if needed, sources compiled, unit tests passed |
 | API | `python -m api` | The API answers on <http://localhost:8080/> |
 | Worker | `python -m worker` | The worker reads the API once and exits `0` |
 
@@ -21,9 +21,10 @@ worker (a **job**). Every command runs in PowerShell, from the repository root.
 ## Warnings
 
 - **Python 3.13** (the version in [.python-version](../.python-version)) is the tested version;
-  `check.ps1` creates `.venv` with the `python` on the `PATH`.
-- On Linux and macOS the interpreter is `./.venv/bin/python` instead of
-  `./.venv/Scripts/python.exe`.
+  `check.ps1` creates the Python environment with the `python` on the `PATH`.
+- **One Python environment per operating system:** `.venv` on Windows, `.venv-linux` or
+  `.venv-darwin` elsewhere, so a folder shared with a dev container keeps both. On Linux the
+  interpreter is `./.venv-linux/bin/python` instead of `./.venv/Scripts/python.exe`.
 
 ## Details
 

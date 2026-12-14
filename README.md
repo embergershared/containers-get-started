@@ -12,7 +12,8 @@ presentation given to enterprise architecture teams.
 | Sample worker | A batch task that reads the API and exits: a **job** | [src/worker](src/worker) | Ready |
 | Checks | Compile and unit tests, one command | [scripts/check.ps1](scripts/check.ps1) | Ready |
 | Demo 1 | A ready workstation in VS Code | [Runbook](docs/demos/01-workstation-vscode.md) | Ready |
-| Demos 2 to 5 | Image and container, Dockerfile, tagging and registry, Compose | [Demo map](docs/demo-map.md) | Planned |
+| Demo 2 | Image and container | [Runbook](docs/demos/02-image-and-container.md) | Ready |
+| Demos 3 to 5 | Dockerfile, tagging and registry, Compose | [Demo map](docs/demo-map.md) | Planned |
 | Demos 6 to 10 | Service and job, orchestration, Linux and Windows, migration, CI/CD | [Demo map](docs/demo-map.md) | Planned |
 
 ## Findings

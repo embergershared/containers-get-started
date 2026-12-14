@@ -30,7 +30,8 @@ Each concept of the presentation has one demo. All demos reuse the same sample a
 ## Warnings
 
 - **Windows containers are cloud-only here.** A Linux container engine cannot run them, so
-  demo 8 builds and runs its Windows image in Azure.
+  demo 8 builds and runs its Windows image in Azure. Which Azure services run Windows containers is
+  confirmed against Microsoft Learn in that demo, not here.
 - **Azure demos create billable resources.** Preview first (`azd provision --preview`), deploy
   on purpose, and remove the resources after the session (`azd down`).
 - **Status is "Planned" until a demo's pull request merges.** Only the sample app and its

@@ -46,6 +46,8 @@ The demos must stay small, readable on a projector, and runnable by someone new 
 - Images are tagged with a version or the 7-character commit hash; never rely on `latest`.
   Every commit hash a person reads is the short one.
 - Small, supported base images; run as a non-root user; one process per container.
+- Files are checked out with LF line endings (`.gitattributes`), so a Linux container reads them
+  the same from any workstation; only `*.ps1` keeps CRLF.
 - Linux containers are the default. Windows containers appear only in the Linux vs Windows demo.
 
 ## Azure

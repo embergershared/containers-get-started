@@ -264,6 +264,11 @@ Where a rule below is stricter than the shared rules above, the rule below appli
 - Infrastructure is Bicep, deployed with the Azure Developer CLI. Validate with
   `azd provision --preview`; a real deployment is a deliberate step by the repository owner.
 - Managed identity for registry pulls and service-to-service access; no admin keys or passwords.
+- One Bicep module per Azure service in `infra/modules/`. What is billable or needs an image
+  first is switched on by an azd environment value (`IMAGE_TAG` for the container apps), so
+  an earlier demo never deploys a later one's resources.
+- A demo that has not run in Azure says "Implemented, not verified in Azure" in its runbook,
+  the demo map and the README.
 - Check Microsoft Learn before stating what an Azure service supports, and link the page.
 
 ### Checks

@@ -11,7 +11,7 @@ Each concept of the presentation has one demo. All demos reuse the same sample a
 | 3 | [Dockerfile](demos/03-dockerfile.md) | Dockerfile, build cache, base image, non-root | Container basics | Laptop | [#5](https://github.com/embergershared/containers-get-started/issues/5) | Ready |
 | 4 | [Tagging and registry](demos/04-tagging-and-registry.md) | Tags, digests, registry, Azure Container Registry (push, build in the cloud, lock, roles) | Container basics | Laptop, Azure | [#6](https://github.com/embergershared/containers-get-started/issues/6), [#21](https://github.com/embergershared/containers-get-started/issues/21) | Ready on the laptop; Azure steps not verified |
 | 5 | [Compose](demos/05-compose.md) | Multi-container app on a laptop | Container basics | Laptop | [#7](https://github.com/embergershared/containers-get-started/issues/7) | Ready |
-| 6 | Service and job | Service vs job, ingress, probes, schedules | Architecture, deployment | Azure | [#8](https://github.com/embergershared/containers-get-started/issues/8) | Planned |
+| 6 | [Service and job on Azure Container Apps](demos/06-service-and-job.md) | Service vs job, ingress, probes, schedules, managed identity | Architecture, deployment | Azure | [#8](https://github.com/embergershared/containers-get-started/issues/8) | Implemented, not verified in Azure |
 | 7 | Orchestration | Scale, heal, revisions, traffic split, rollback | Container basics, operations | Azure | [#9](https://github.com/embergershared/containers-get-started/issues/9) | Planned |
 | 8 | Linux and Windows containers | Base OS choice, where each runs | Deployment | Azure | [#10](https://github.com/embergershared/containers-get-started/issues/10) | Planned |
 | 9 | Containerize an existing app | Migration steps and checklist | Developer start, deployment | Laptop | [#11](https://github.com/embergershared/containers-get-started/issues/11) | Planned |
@@ -53,6 +53,7 @@ Each concept of the presentation has one demo. All demos reuse the same sample a
 | Compose | 5 |
 | Registry | 4 |
 | Azure Container Registry | 4, then used by 6 and 11 |
+| Azure Container Apps | 6, 7 |
 | Tagging | 4, 10 |
 | Orchestration | 6, 7 |
 | Service vs job | 6 |

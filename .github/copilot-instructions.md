@@ -275,7 +275,7 @@ Where a rule below is stricter than the shared rules above, the rule below appli
   - `infra/core/` (but `abbreviations.json`), `scripts/naming.ps1` and the modules
     `container-registry`, `container-apps-environment`, `managed-identity` and `monitoring` are
     copies of the template's (commit `8c5a57f`; only the pointer to the tenant file's setup step
-    differs, and the registry prefix `acr`, which is the template's own change #50): change them
+    differs, and the registry prefix `acr`, which is embergershared/azd-private-starter-template#50): change them
     there first, then copy.
   - A resource group that a service creates for itself is named with
     `managedResourceGroupName(...)`.

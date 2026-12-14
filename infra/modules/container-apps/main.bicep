@@ -32,7 +32,7 @@ param environmentId string
 @description('Resource ID of the user-assigned identity that has AcrPull on the registry.')
 param pullIdentityId string
 
-@description('Address of the registry that holds the images, for example cruse2s3dev123.azurecr.io.')
+@description('Address of the registry that holds the images, for example acruse2s3dev123.azurecr.io.')
 param registryLoginServer string
 
 @description('Tag of the images to run, for example 0.1.0. Both images must already be in the registry.')

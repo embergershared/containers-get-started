@@ -10,6 +10,9 @@
     },
     "imageTag": {
       "value": "${IMAGE_TAG=}"
+    },
+    "deployKubernetes": {
+      "value": "${DEPLOY_AKS=false}"
     }
   }
 }

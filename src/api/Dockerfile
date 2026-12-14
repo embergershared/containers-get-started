@@ -17,10 +17,14 @@ ENV PYTHONUNBUFFERED=1 \
 WORKDIR /app
 COPY . api/
 
-# 5. Stamp the image with its version (shown by GET /). Settings such as PORT and
+# 5. Stamp the image with its version (shown by GET /) and the commit it was built
+#    from (a label, read with docker image inspect). Settings such as PORT and
 #    SITE_NAME are not set here: they are given when the container starts.
 ARG APP_VERSION=dev
+ARG GIT_COMMIT=unknown
 ENV APP_VERSION=${APP_VERSION}
+LABEL org.opencontainers.image.version=${APP_VERSION} \
+      org.opencontainers.image.revision=${GIT_COMMIT}
 
 # 6. Run as the unprivileged user, document the port, and say how to start.
 USER app

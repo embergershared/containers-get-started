@@ -3,3 +3,14 @@
 # Azure Developer CLI project: `azd provision --preview` shows what infra/ would create,
 # `azd provision` creates it, `azd down` removes it.
 name: containers-get-started
+
+infra:
+  provider: bicep
+  path: infra
+  module: main
+
+hooks:
+  # Sets what the names and tags need: repository, subscription code, timestamps.
+  preprovision:
+    shell: pwsh
+    run: ./scripts/set-deployment-tags.ps1

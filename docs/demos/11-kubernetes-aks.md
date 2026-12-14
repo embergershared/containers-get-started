@@ -8,7 +8,7 @@
 | Presentation section | Architecture and integration, deployment in Azure platforms, operate and maintain |
 | Runs on | Azure Kubernetes Service, with the images in Azure Container Registry |
 | Needs | Azure CLI, Azure Developer CLI, `kubectl` (`az aks install-cli` installs it), PowerShell 7; the registry of [demo 4](04-tagging-and-registry.md) |
-| Files | [infra/modules/kubernetes.bicep](../../infra/modules/kubernetes.bicep), [infra/kubernetes/api.yaml](../../infra/kubernetes/api.yaml), [infra/kubernetes/worker.yaml](../../infra/kubernetes/worker.yaml), [scripts/deploy-kubernetes.ps1](../../scripts/deploy-kubernetes.ps1) |
+| Files | [infra/modules/kubernetes/main.bicep](../../infra/modules/kubernetes/main.bicep), [infra/kubernetes/api.yaml](../../infra/kubernetes/api.yaml), [infra/kubernetes/worker.yaml](../../infra/kubernetes/worker.yaml), [scripts/deploy-kubernetes.ps1](../../scripts/deploy-kubernetes.ps1) |
 | Time | 25 minutes, plus about 10 minutes to create the cluster (do it before the session) |
 
 | Need | On the laptop (demo 5) | Azure Container Apps (demo 6) | Azure Kubernetes Service (this demo) |
@@ -34,17 +34,25 @@
 
 ## Warnings
 
-- **Implemented, not verified in Azure.** The Bicep compiles without warnings and both images
-  run with the security settings of the manifests (non-root user, read-only file system), but
-  no cluster has been created and the manifests have not been applied to one. They are checked
-  when the subscription for the demos is chosen.
+- **Steps 1 to 10 ran in a subscription on 2026-12-14,** with the commands as written (`kubectl`
+  1.37, cluster 1.36): the cluster pulled both images from the registry with its own identity,
+  the API answered through the port-forward, the job logged the summary, scaling to 4 used both
+  nodes, a deleted pod was replaced within seconds, and version `0.2.0` rolled out and back.
+  Step 11 (clean up) was not run.
+- **The port-forward ends when its pod is replaced** ("lost connection to pod"): after the
+  update and after the rollback, start it again before calling the API.
+- **Node sizes depend on the subscription.** The default is `Standard_D2s_v6`; when the preview
+  refuses it, it lists the sizes allowed: set `nodeVmSize` in
+  [infra/modules/kubernetes/main.bicep](../../infra/modules/kubernetes/main.bicep).
+- **A first `azd provision` needs `infra/core/tenant-codes.json`:** see
+  [Deploy to Azure](../getting-started.md#deploy-to-azure).
 - **The cluster is billable while it exists:** two virtual machines, their disks and a load
   balancer. It is off by default (`DEPLOY_AKS`); delete it after the session (step 11).
 - **This is a teaching cluster, not a production one.** Its API server is public and sign-in
   uses a cluster certificate. A production cluster signs people in with Microsoft Entra ID,
   is private, and has network policies and an upgrade plan.
 - **The node size may not be available** in every region or subscription; `nodeVmSize` in
-  `infra/modules/kubernetes.bicep` can be changed.
+  `infra/modules/kubernetes/main.bicep` can be changed.
 
 ## Details
 
@@ -68,7 +76,7 @@ All commands: PowerShell (workstation) from the repository root.
    ```
 
    - Look at: the preview adds one Kubernetes cluster and one role assignment.
-   - Proves: the cluster is one short Bicep file, `infra/modules/kubernetes.bicep`; its nodes
+   - Proves: the cluster is one short Bicep file, `infra/modules/kubernetes/main.bicep`; its nodes
      get the right to pull from the registry.
 
 2. **Connect `kubectl` to the cluster.**
@@ -180,7 +188,8 @@ All commands: PowerShell (workstation) from the repository root.
    kubectl rollout status deployment/readings-api --namespace readings
    ```
 
-   - Look at: pods are replaced a few at a time; `GET /` now answers version `0.2.0`.
+   - Look at: pods are replaced a few at a time. Start the port-forward of step 4 again (it
+     ended with its pod): `GET /` now answers version `0.2.0`.
    - Proves: a rolling update. A new pod receives requests only once its readiness probe
      answers, so the API never stops.
 
@@ -194,7 +203,7 @@ All commands: PowerShell (workstation) from the repository root.
     kubectl rollout history deployment/readings-api --namespace readings
     ```
 
-    - Look at: version `0.1.0` answers again.
+    - Look at: start the port-forward again; version `0.1.0` answers.
     - Proves: the previous version is one command away, because images are never changed, only
       replaced.
 

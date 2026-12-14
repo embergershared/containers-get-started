@@ -8,7 +8,7 @@
 | Presentation section | Container basics |
 | Runs on | Laptop (steps 1 to 7), Azure Container Registry (steps 8 to 14) |
 | Needs | Docker Engine or Podman, PowerShell 7; for Azure: Azure CLI, Azure Developer CLI |
-| Files | [scripts/build-images.ps1](../../scripts/build-images.ps1), [infra/main.bicep](../../infra/main.bicep), [infra/modules/registry.bicep](../../infra/modules/registry.bicep), [azure.yaml](../../azure.yaml) |
+| Files | [scripts/build-images.ps1](../../scripts/build-images.ps1), [infra/main.bicep](../../infra/main.bicep), [infra/modules/container-registry/main.bicep](../../infra/modules/container-registry/main.bicep), [azure.yaml](../../azure.yaml) |
 | Time | 25 minutes |
 
 | Name of an image | Example | Who moves it | Use it for |
@@ -34,9 +34,12 @@
 
 ## Warnings
 
-- **The Azure steps (8 to 14) are not verified.** The Bicep compiles without warnings; the
-  registry has not been deployed and nothing has been pushed to it or built in it. They are
-  checked when the subscription for the demos is chosen.
+- **The Azure steps (8 to 13) ran in a subscription on 2026-12-14:** push from the laptop, build
+  in the registry, list, lock (the push of another image under the locked tag was refused) and
+  roles. Step 14 (the portal) was not walked.
+- **A first `azd provision` needs `infra/core/tenant-codes.json`,** a local file that gives your
+  tenant its short code for resource names: see
+  [Deploy to Azure](../getting-started.md#deploy-to-azure).
 - **Building in the registry needs ACR Tasks,** which some subscription types (free and some
   sponsored ones) do not allow. Step 9 then stays the way to get the images there.
 - **The local registry is for the demo only:** no sign-in, no TLS, and its content is gone
@@ -132,7 +135,7 @@ All commands: PowerShell (workstation) from the repository root.
    - Proves: a digest always returns the same image. Deploying by digest, or by a tag
      nobody moves, is what makes a release repeatable.
 
-### Steps in Azure Container Registry (not verified yet)
+### Steps in Azure Container Registry
 
 The registry name and address are read from the azd environment, so no name is typed.
 
@@ -140,6 +143,13 @@ The registry name and address are read from the azd environment, so no name is t
 
    ```powershell
    azd auth login
+   ```
+
+   On a new azd environment, set what the names and tags need first (`azd provision` does it
+   on its own, the preview does not):
+
+   ```powershell
+   ./scripts/set-deployment-tags.ps1
    ```
 
    ```powershell
@@ -154,8 +164,9 @@ The registry name and address are read from the azd environment, so no name is t
    $registryName = azd env get-value AZURE_CONTAINER_REGISTRY_NAME; $registry = azd env get-value AZURE_CONTAINER_REGISTRY_ENDPOINT
    ```
 
-   - Look at: the preview lists one resource group and one container registry.
-   - Proves: the registry is defined as code (`infra/modules/registry.bicep`, about thirty
+   - Look at: the preview lists one resource group, the container registry, the identity the
+     runtimes will pull with, and monitoring (a Log Analytics workspace and Application Insights).
+   - Proves: the registry is defined as code (`infra/modules/container-registry/main.bicep`, about thirty
      lines), with the admin password switched off.
 
 9. **Sign in and push from the laptop.** No password: the sign-in uses your Microsoft Entra ID
@@ -229,9 +240,9 @@ The registry name and address are read from the azd environment, so no name is t
     az role assignment list --scope (az acr show --name $registryName --query id --output tsv) --include-inherited --query "[].{role:roleDefinitionName, type:principalType, scope:scope}" --output table
     ```
 
-    - Look at: roles, not passwords. Today the list holds people, with rights inherited from
-      the subscription or the resource group. Demo 6 adds the identity of the container apps with
-      `AcrPull`; demo 11 adds the identity of the Kubernetes cluster.
+    - Look at: roles, not passwords. People have rights inherited from the subscription or the
+      resource group; one `AcrPull` belongs to the identity the container apps of demo 6 pull
+      with, created with the registry. Demo 11 adds the identity of the Kubernetes cluster.
     - Proves: every runtime pulls with its own identity and only the right to pull.
 
 14. **Look at it in the Azure portal** (Browser): the registry, then **Repositories**, a tag, its

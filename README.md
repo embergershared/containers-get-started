@@ -11,7 +11,7 @@ presentation given to enterprise architecture teams.
 | Sample API | A small HTTP API: a long-running **service** | [src/api](src/api) | Ready |
 | Sample worker | A batch task that reads the API and exits: a **job** | [src/worker](src/worker) | Ready |
 | Checks | Compile and unit tests, one command | [scripts/check.ps1](scripts/check.ps1) | Ready |
-| Demo 1 | A ready workstation in VS Code | [Runbook](docs/demos/01-workstation-vscode.md) | Ready |
+| Demo 1 | A ready workstation in VS Code | [Runbook](docs/demos/01-workstation-vscode.md) | Implemented, not verified in VS Code |
 | Demos 2 to 5 | Image and container, Dockerfile, tagging and registry, Compose | [Demo map](docs/demo-map.md) | Planned |
 | Demos 6 to 10 | Service and job, orchestration, Linux and Windows, migration, CI/CD | [Demo map](docs/demo-map.md) | Planned |
 
@@ -62,7 +62,9 @@ $env:PYTHONPATH = "$PWD/src"; $env:API_URL = "http://localhost:8080"; ./.venv/Sc
 Invoke-RestMethod http://localhost:8080/
 ```
 
-On Linux and macOS the interpreter is `./.venv/bin/python`.
+On Linux and macOS the checks create `.venv-linux` or `.venv-darwin` instead (one environment
+per operating system, so a folder shared with a dev container keeps both); the interpreter is
+then `./.venv-linux/bin/python`.
 
 ### Settings
 

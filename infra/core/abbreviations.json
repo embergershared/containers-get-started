@@ -6,7 +6,7 @@
   "containerApp": "ca",
   "containerAppsEnvironment": "cae",
   "containerAppsJob": "caj",
-  "containerRegistry": "cr",
+  "containerRegistry": "acr",
   "keyVault": "kv",
   "kubernetesCluster": "aks",
   "linuxVirtualMachine": "vm-lin",

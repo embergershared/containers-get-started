@@ -10,6 +10,10 @@ config.env
 *.key
 secrets.json
 
+# The tenants a clone deploys to identify real tenants, so the file stays local;
+# copy infra/core/tenant-codes.example.json to create it.
+infra/core/tenant-codes.json
+
 # ---- Local data: databases, their WAL files and backups ----
 *.db
 *.db-wal

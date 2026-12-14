@@ -107,7 +107,12 @@ Run in PowerShell (workstation), from the repository folder.
    azd env new <name> --subscription <subscription-id> --location eastus2
    ```
 
-4. Preview, then deploy:
+4. Set what the names and tags need (`azd provision` does it on its own before each run, the
+   preview does not), then preview and deploy:
+
+   ```powershell
+   ./scripts/set-deployment-tags.ps1
+   ```
 
    ```powershell
    azd provision --preview

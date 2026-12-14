@@ -37,7 +37,7 @@
 - **Deployed and checked in a subscription on 2026-12-14:** the cluster pulled both images from
   the registry with its own identity, the API rolled out, the job completed and logged the
   summary, the scheduled job was created; scaling to 4 spread the pods over both nodes; an image
-  update and `rollout undo` both rolled without downtime.
+  update and `rollout undo` both completed.
 - **Checked through `az aks command invoke`,** which runs `kubectl` inside the cluster: the machine
   used has no `kubectl`. `az aks get-credentials`, `scripts/deploy-kubernetes.ps1`,
   `kubectl port-forward` and deleting a pod by name (steps 3, 4, 6 and 8) were not run as written.

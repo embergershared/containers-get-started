@@ -274,7 +274,8 @@ Where a rule below is stricter than the shared rules above, the rule below appli
     gets its abbreviation in `infra/core/abbreviations.json`.
   - `infra/core/` (but `abbreviations.json`), `scripts/naming.ps1` and the modules
     `container-registry`, `container-apps-environment`, `managed-identity` and `monitoring` are
-    copies of the template's: change them there first, then copy.
+    copies of the template's (commit `8c5a57f`; only the pointer to the tenant file's setup step
+    differs): change them there first, then copy.
   - A resource group that a service creates for itself is named with
     `managedResourceGroupName(...)`.
   - `infra/core/tenant-codes.json` identifies real tenants: it is local and gitignored;

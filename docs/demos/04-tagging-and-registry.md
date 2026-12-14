@@ -145,6 +145,13 @@ The registry name and address are read from the azd environment, so no name is t
    azd auth login
    ```
 
+   On a new azd environment, set what the names and tags need first (`azd provision` does it
+   on its own, the preview does not):
+
+   ```powershell
+   ./scripts/set-deployment-tags.ps1
+   ```
+
    ```powershell
    azd provision --preview
    ```
@@ -233,9 +240,9 @@ The registry name and address are read from the azd environment, so no name is t
     az role assignment list --scope (az acr show --name $registryName --query id --output tsv) --include-inherited --query "[].{role:roleDefinitionName, type:principalType, scope:scope}" --output table
     ```
 
-    - Look at: roles, not passwords. Today the list holds people, with rights inherited from
-      the subscription or the resource group. Demo 6 adds the identity of the container apps with
-      `AcrPull`; demo 11 adds the identity of the Kubernetes cluster.
+    - Look at: roles, not passwords. People have rights inherited from the subscription or the
+      resource group; one `AcrPull` belongs to the identity the container apps of demo 6 pull
+      with, created with the registry. Demo 11 adds the identity of the Kubernetes cluster.
     - Proves: every runtime pulls with its own identity and only the right to pull.
 
 14. **Look at it in the Azure portal** (Browser): the registry, then **Repositories**, a tag, its

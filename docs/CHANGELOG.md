@@ -1,0 +1,11 @@
+# Changelog
+
+What changed for users of containers-get-started, newest first. Each merged PR adds its line under
+**Unreleased** (with its issue number); a release moves them under a dated version.
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## Unreleased
+
+### Added
+- Demo 1, a ready workstation in VS Code: a dev container with Python, a container engine and PowerShell, the recommended extensions, and its runbook; the checks keep one Python environment per operating system. Implemented, not verified in VS Code (#3).
+- Repository brought in line with [embergershared/repo-template](https://github.com/embergershared/repo-template): shared rules, CI, PR rules, issue forms and docs; workflows named after the project (#14).

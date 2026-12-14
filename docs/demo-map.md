@@ -39,7 +39,7 @@ Each concept of the presentation has one demo. All demos reuse the same sample a
 ## Details
 
 - The sample app: [src/api](../src/api) and [src/worker](../src/worker); how to run it is in
-  the [README](../README.md).
+  [getting-started.md](getting-started.md).
 - Runbooks: one per demo in [docs/demos](demos), added by each demo's pull request.
 - The plan as issues: [umbrella #2](https://github.com/embergershared/containers-get-started/issues/2).
 

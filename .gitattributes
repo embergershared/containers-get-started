@@ -1,3 +1,16 @@
 # Linux containers read these files: keep LF line endings on every workstation.
 * text=auto eol=lf
 *.ps1 text eol=crlf
+
+# Binary files: never diffed or converted.
+*.db binary
+*.sqlite binary
+*.sqlite3 binary
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.xlsx binary
+*.docx binary

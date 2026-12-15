@@ -78,7 +78,7 @@ Invoke-RestMethod http://localhost:8080/
 
 ### Deploy to Azure
 
-Only the Azure demos (4, 6, 7, 8 and 11) need this. It creates billable resources in one resource
+Only the Azure demos (4, 6, 7, 8, 10 and 11) need this. It creates billable resources in one resource
 group of its own; remove them with `azd down`.
 
 Run in PowerShell (workstation), from the repository folder.
@@ -132,6 +132,7 @@ Run in PowerShell (workstation), from the repository folder.
 | `azd env set DEPLOY_AKS true` | Adds the Kubernetes cluster (demo 11) |
 | `azd env set WINDOWS_IMAGE_TAG <tag>` | Adds an App Service plan and the API as a Windows container (demo 8) |
 | `azd env set WINDOWS_LOCATION <region>` | Puts that plan in another region, when yours has no quota for it |
+| `azd env set GITHUB_SUBJECT_PREFIX <prefix>` | Adds the identity the GitHub workflow deploys with (demo 10) |
 
 The conventions and the shared modules come from
 [embergershared/azd-private-starter-template](https://github.com/embergershared/azd-private-starter-template).

@@ -16,7 +16,7 @@ demo 9, which needs an older one to change.
 | 7 | [Orchestration](demos/07-orchestration.md) | Scale, heal, revisions, traffic split, rollback | Container basics, operations | Azure | [#9](https://github.com/embergershared/containers-get-started/issues/9) | Implemented, not verified in Azure |
 | 8 | [Linux and Windows containers](demos/08-linux-and-windows.md) | Base OS choice, where each runs | Deployment | Azure | [#10](https://github.com/embergershared/containers-get-started/issues/10) | Implemented, not verified in Azure |
 | 9 | [Containerize an existing app](demos/09-containerize-existing-app.md) | Settings, logs, data, health and stop; a reusable checklist | Developer start, deployment | Laptop | [#11](https://github.com/embergershared/containers-get-started/issues/11) | Ready |
-| 10 | CI/CD for containers | Build once, tag, scan, push, deploy, promote | Deployment, operations | GitHub, Azure | [#12](https://github.com/embergershared/containers-get-started/issues/12) | Planned |
+| 10 | [CI/CD for containers](demos/10-cicd.md) | Build once, tag, scan, push, deploy, promote | Deployment, operations | GitHub, Azure | [#12](https://github.com/embergershared/containers-get-started/issues/12) | Implemented, not verified in Azure |
 | 11 | [The sample app on Azure Kubernetes Service](demos/11-kubernetes-aks.md) | Deployment, Service, Job, CronJob, scale, self-healing, rolling update, rollback | Architecture, deployment, operations | Azure | [#22](https://github.com/embergershared/containers-get-started/issues/22) | Ready |
 
 ## Findings

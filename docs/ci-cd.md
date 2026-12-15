@@ -11,6 +11,7 @@ are job names (`CI result`, `PR rules`), not workflow names, so renaming a workf
 | Workflow | When | What |
 |---|---|---|
 | **`<project>: 1.CI (lint and test)`** (`ci.yml`) | push to `main`, every PR, by hand | Detects the stacks, then runs the jobs below; **`CI result`** sums them up. |
+| **`<project>: 2.Containers (build, scan, deploy)`** (`containers.yml`) | push to `main`, every PR, by hand | Builds, tests and scans the images; on `main`, deploys them once `CONTAINERS_DEPLOY_ENABLED` is `true` ([demo 10](demos/10-cicd.md)). Not a required check. |
 | **`<project>: PR rules (branch, issue, commits)`** (`pr-rules.yml`) | PR opened, edited, updated | Branch name, base branch, linked issue, no AI attribution, commit style (warnings). |
 | **CodeQL** (default setup, no file) | push to `main`, every PR, weekly | Code scanning of the languages GitHub detects; results in **Security → Code scanning**. |
 
@@ -19,7 +20,7 @@ are job names (`CI result`, `PR rules`), not workflow names, so renaming a workf
 | Job | Runs when | Steps |
 |---|---|---|
 | Detect stacks | always | .NET when a `*.slnx`/`*.sln`/`*.csproj` is tracked; Python when `requirements-dev.lock` or `requirements.lock` is; Python unittest when neither lock is tracked and `tests/test_*.py` files are. |
-| Workflow lint | always | actionlint (checksum-verified download) with shellcheck on every `run:` script; shellcheck and a self-test of `mask-values` (see [Public logs](#public-logs)). |
+| Workflow lint | always | actionlint (checksum-verified download) with shellcheck on every `run:` script; shellcheck on `scripts/*.sh`; shellcheck and a self-test of `mask-values` (see [Public logs](#public-logs)). |
 | Package age gate | .NET or Python | `scripts/check_package_age.py`: every locked version at least 7 days old (see [supply-chain.md](supply-chain.md)). |
 | .NET build and test | .NET | `setup-dotnet` from `global.json`, NuGet cache, restore in locked mode, `dotnet format --verify-no-changes`, Release build, tests with `.trx` results uploaded. |
 | Python lint and test | Python | `setup-python` from `.python-version`, `pip install --require-hashes`, `ruff check`, `ruff format --check`, pytest (no tests = warning). |
@@ -91,12 +92,14 @@ ruleset doesn't change.
 | Variable | Default | Used by |
 |---|---|---|
 | `DOTNET_SOLUTION` | shallowest `*.slnx` / `*.sln` / `*.csproj` | CI |
+| `CONTAINERS_DEPLOY_ENABLED` | not set: no deployment | Containers |
 
 Set one with `gh variable set DOTNET_SOLUTION --body src/App.slnx --repo <owner>/<repo>`.
 
 ## Deploys
 
-The template has no deploy workflow: each project's target differs. For Azure, start the
+`containers.yml` deploys the sample app to Azure Container Apps; [demo 10](demos/10-cicd.md) has its
+setup. The template itself has no deploy workflow: each project's target differs. For Azure, start the
 infrastructure from [embergershared/azd-private-starter-template](https://github.com/embergershared/azd-private-starter-template),
 and write the deploy workflow this way:
 - triggered by a green CI run on `main`, or by hand with a version (rollback);

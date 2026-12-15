@@ -31,6 +31,9 @@
     },
     "windowsLocation": {
       "value": "${WINDOWS_LOCATION=}"
+    },
+    "githubSubjectPrefix": {
+      "value": "${GITHUB_SUBJECT_PREFIX=}"
     }
   }
 }

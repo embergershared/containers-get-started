@@ -163,7 +163,7 @@ All commands: PowerShell (workstation) from the repository root.
    ```
 
    ```powershell
-   azd env set WINDOWS_IMAGE_TAG '""'
+   azd env set WINDOWS_IMAGE_TAG ''
    ```
 
 ### When is a Windows container the right choice?

@@ -14,7 +14,8 @@
 | The same API | Linux | Windows |
 |---|---|---|
 | Base image | `python:3.13-slim` (Debian) | `python:3.13-windowsservercore-ltsc2022` |
-| Size in the registry (compressed) | 43 MB | about 2.3 GB: the base image alone |
+| Size in the registry (compressed) | 43 MB | 2.3 GB, nearly all of it the base image |
+| Restart until ready (measured 2026-12-15) | 0.4 seconds, on a laptop | 27 and 36 seconds, on App Service P1v3 |
 | Runs as | `app`, created in the Dockerfile | `ContainerUser`, built in the base image |
 | Must match the host | Any recent Linux, same processor type | The Windows Server version too |
 | On this laptop's Linux engine | Yes | No |
@@ -42,9 +43,10 @@ Where each can run in Azure, from Microsoft Learn (2026-12-15):
 
 ## Warnings
 
-- **Implemented, not verified in Azure.** The Windows image has not been built, nor deployed, yet. The
-  template passes validation, and the size of the Windows image is its base image's as listed by
-  Docker Hub.
+- **Steps 2 to 7 ran in a subscription on 2026-12-15,** with the Windows plan in West US 3. The timing
+  commands of step 6 were corrected, then run again.
+- **Prepare it at least half an hour ahead.** The build took 11 minutes and the deployment 3; the
+  address then answered `202` for more than 2 minutes while the image was pulled and started.
 - **The plan is billed as long as it exists,** used or not, and it is a Premium size. Create it for the
   session, and remove it right after (last step).
 - **Many subscriptions have no quota for this plan size in some regions.** The preview then
@@ -139,16 +141,17 @@ All commands: PowerShell (workstation) from the repository root.
    ```
 
    ```powershell
-   az webapp start --name (azd env get-value WINDOWS_APP_NAME) --resource-group $rg; Measure-Command { do { Start-Sleep 1; $r = Invoke-WebRequest "$url/readyz" -SkipHttpErrorCheck } until ($r.StatusCode -eq 200) } | Select-Object TotalSeconds
+   az webapp start --name (azd env get-value WINDOWS_APP_NAME) --resource-group $rg; Measure-Command { do { Start-Sleep 1; $r = $null; $r = Invoke-WebRequest "$url/readyz" -SkipHttpErrorCheck -ErrorAction SilentlyContinue } until ($r.StatusCode -eq 200) } | Select-Object TotalSeconds
    ```
 
    Then the Linux image on the laptop:
 
    ```powershell
-   docker run -d --rm --name api -p 127.0.0.1:8080:8080 readings-api:0.1.0; Measure-Command { do { Start-Sleep -Milliseconds 100; $r = Invoke-WebRequest http://localhost:8080/readyz -SkipHttpErrorCheck -ErrorAction SilentlyContinue } until ($r.StatusCode -eq 200) } | Select-Object TotalSeconds; docker stop api
+   docker run -d --rm --name api -p 127.0.0.1:8080:8080 readings-api:0.1.0; Measure-Command { do { Start-Sleep -Milliseconds 100; $r = $null; $r = Invoke-WebRequest http://localhost:8080/readyz -SkipHttpErrorCheck -ErrorAction SilentlyContinue } until ($r.StatusCode -eq 200) } | Select-Object TotalSeconds; docker stop api
    ```
 
-   - Look at: the order of magnitude, not the exact figures: these are two different platforms.
+   - Look at: the order of magnitude, not the exact figures: these are two different platforms. A
+     connection error or two while the container starts is normal.
    - Proves: what a platform must wait for when it adds or replaces a copy.
 
 7. **Remove the Windows app and its plan** right after the session. `azd provision` creates what is

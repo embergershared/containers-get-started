@@ -25,6 +25,12 @@
     },
     "deployKubernetes": {
       "value": "${DEPLOY_AKS=false}"
+    },
+    "windowsImageTag": {
+      "value": "${WINDOWS_IMAGE_TAG=}"
+    },
+    "windowsLocation": {
+      "value": "${WINDOWS_LOCATION=}"
     }
   }
 }

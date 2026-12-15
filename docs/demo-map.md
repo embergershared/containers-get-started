@@ -14,7 +14,7 @@ demo 9, which needs an older one to change.
 | 5 | [Compose](demos/05-compose.md) | Multi-container app on a laptop | Container basics | Laptop | [#7](https://github.com/embergershared/containers-get-started/issues/7) | Ready |
 | 6 | [Service and job on Azure Container Apps](demos/06-service-and-job.md) | Service vs job, ingress, probes, schedules, managed identity | Architecture, deployment | Azure | [#8](https://github.com/embergershared/containers-get-started/issues/8) | Ready |
 | 7 | [Orchestration](demos/07-orchestration.md) | Scale, heal, revisions, traffic split, rollback | Container basics, operations | Azure | [#9](https://github.com/embergershared/containers-get-started/issues/9) | Ready |
-| 8 | Linux and Windows containers | Base OS choice, where each runs | Deployment | Azure | [#10](https://github.com/embergershared/containers-get-started/issues/10) | Planned |
+| 8 | [Linux and Windows containers](demos/08-linux-and-windows.md) | Base OS choice, where each runs | Deployment | Azure | [#10](https://github.com/embergershared/containers-get-started/issues/10) | Ready |
 | 9 | [Containerize an existing app](demos/09-containerize-existing-app.md) | Settings, logs, data, health and stop; a reusable checklist | Developer start, deployment | Laptop | [#11](https://github.com/embergershared/containers-get-started/issues/11) | Ready |
 | 10 | CI/CD for containers | Build once, tag, scan, push, deploy, promote | Deployment, operations | GitHub, Azure | [#12](https://github.com/embergershared/containers-get-started/issues/12) | Planned |
 | 11 | [The sample app on Azure Kubernetes Service](demos/11-kubernetes-aks.md) | Deployment, Service, Job, CronJob, scale, self-healing, rolling update, rollback | Architecture, deployment, operations | Azure | [#22](https://github.com/embergershared/containers-get-started/issues/22) | Ready |
@@ -32,8 +32,8 @@ demo 9, which needs an older one to change.
 ## Warnings
 
 - **Windows containers are cloud-only here.** A Linux container engine cannot run them, so
-  demo 8 builds and runs its Windows image in Azure. Which Azure services run Windows containers is
-  confirmed against Microsoft Learn in that demo, not here.
+  demo 8 builds and runs its Windows image in Azure. That demo lists which Azure
+  services run Windows containers.
 - **Azure demos create billable resources.** Preview first (`azd provision --preview`), deploy
   on purpose, and remove the resources after the session (`azd down`).
 - **Demo 11 is numbered last but fits after demo 7:** it shows the same app on Kubernetes once

@@ -1,5 +1,6 @@
-# Left out of the image: the recipe itself and Python cache files.
+# Left out of the image: the recipes and Python cache files.
 Dockerfile
+Dockerfile.windows
 .dockerignore
 __pycache__/
 *.pyc

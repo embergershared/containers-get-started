@@ -1,0 +1,28 @@
+# The same app on a Windows base image (demo 8). It needs a Windows host to build and to run:
+#   az acr build --platform windows --file Dockerfile.windows ... src/api
+
+# 1. Windows Server Core with Python. There is no small "slim" variant for Windows. The
+#    Windows version in the tag must be one the host can run: App Service takes 2022.
+ARG PYTHON_VERSION=3.13
+ARG WINDOWS_VERSION=ltsc2022
+FROM python:${PYTHON_VERSION}-windowsservercore-${WINDOWS_VERSION}
+
+# 2. Python settings for a container, as on Linux.
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
+# 3. The same code, copied to a Windows path.
+WORKDIR C:/app
+COPY . api/
+
+# 4. The same version stamp.
+ARG APP_VERSION=dev
+ARG GIT_COMMIT=unknown
+ENV APP_VERSION=${APP_VERSION}
+LABEL org.opencontainers.image.version=${APP_VERSION} \
+      org.opencontainers.image.revision=${GIT_COMMIT}
+
+# 5. ContainerUser is the unprivileged account built in the Windows base images.
+USER ContainerUser
+EXPOSE 8080
+CMD ["python", "-m", "api"]

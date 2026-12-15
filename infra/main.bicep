@@ -8,6 +8,8 @@
 // Once IMAGE_TAG names images that are in the registry: the Container Apps environment, the
 // API as a container app and the worker as two jobs (demo 6).
 // Once DEPLOY_AKS is true: an Azure Kubernetes Service cluster (demo 11).
+// Once WINDOWS_IMAGE_TAG names a Windows image that is in the registry: the API as a Windows
+// container on App Service (demo 8).
 targetScope = 'subscription'
 
 import {
@@ -55,10 +57,18 @@ param imageTag string = ''
 @description('Create the Azure Kubernetes Service cluster (azd: DEPLOY_AKS). Off by default: its nodes are billed while the cluster exists.')
 param deployKubernetes string = 'false'
 
+@description('Tag of the Windows image of the API to run on App Service (azd: WINDOWS_IMAGE_TAG). Empty: no plan is created; a plan is billed while it exists.')
+param windowsImageTag string = ''
+
+@description('Region of that App Service plan (azd: WINDOWS_LOCATION). Empty: the same as the rest. Many subscriptions have no quota for this plan size in some regions.')
+param windowsLocation string = ''
+
 // The demos use the template's public profile only.
 var deploymentProfile = 'core'
 var deployContainerApps = !empty(imageTag)
 var deployCluster = deployKubernetes == 'true'
+var deployWindows = !empty(windowsImageTag)
+var windowsRegion = empty(windowsLocation) ? location : windowsLocation
 
 // Resolved from infra/core/tenant-codes.json (local file); an unlisted tenant fails here.
 var tenantCode = tenantCodeFor(tenant().tenantId)
@@ -74,6 +84,9 @@ var environmentResourceName = azName(abbreviations.containerAppsEnvironment, ten
 var apiAppName = azName(abbreviations.containerApp, tenantCode, locationCode, subscriptionCode, environmentName, 'api')
 var manualJobName = azName(abbreviations.containerAppsJob, tenantCode, locationCode, subscriptionCode, environmentName, 'manual')
 var scheduledJobName = azName(abbreviations.containerAppsJob, tenantCode, locationCode, subscriptionCode, environmentName, 'sched')
+var windowsPlanName = azName(abbreviations.appServicePlan, tenantCode, locationCodeFor(windowsRegion), subscriptionCode, environmentName, 'win')
+// Part of a public address: the suffix makes it unique in Azure.
+var windowsAppName = azName(abbreviations.webApp, tenantCode, locationCodeFor(windowsRegion), subscriptionCode, environmentName, 'win-${shortUniqueSuffix}')
 var clusterName = azName(abbreviations.kubernetesCluster, tenantCode, locationCode, subscriptionCode, environmentName, '')
 
 var tags = commonTags(repository, tenantCode, environmentName, deploymentProfile, createdOn, lastUpdatedOn, '', '')
@@ -159,6 +172,20 @@ module containerApps './modules/container-apps/main.bicep' = if (deployContainer
   }
 }
 
+module windowsContainer './modules/windows-container/main.bicep' = if (deployWindows) {
+  name: 'windows-container'
+  scope: resourceGroup
+  params: {
+    name: windowsAppName
+    planName: windowsPlanName
+    location: windowsRegion
+    tags: tags
+    pullIdentityId: pullIdentity.outputs.id
+    pullIdentityClientId: pullIdentity.outputs.clientId
+    image: '${containerRegistry.outputs.loginServer}/readings-api:${windowsImageTag}'
+  }
+}
+
 output AZURE_RESOURCE_GROUP string = resourceGroup.name
 output AZURE_CONTAINER_REGISTRY_NAME string = containerRegistry.outputs.name
 output AZURE_CONTAINER_REGISTRY_ENDPOINT string = containerRegistry.outputs.loginServer
@@ -170,3 +197,7 @@ output CONTAINER_APPS_JOB_MANUAL_NAME string = deployContainerApps ? containerAp
 output CONTAINER_APPS_JOB_SCHEDULED_NAME string = deployContainerApps ? containerApps!.outputs.scheduledJobName : ''
 // Empty until the cluster exists.
 output AZURE_AKS_CLUSTER_NAME string = deployCluster ? kubernetes!.outputs.name : ''
+// Empty until the Windows container exists.
+output WINDOWS_APP_NAME string = deployWindows ? windowsContainer!.outputs.name : ''
+output WINDOWS_PLAN_NAME string = deployWindows ? windowsContainer!.outputs.planName : ''
+output WINDOWS_API_URL string = deployWindows ? windowsContainer!.outputs.apiUrl : ''

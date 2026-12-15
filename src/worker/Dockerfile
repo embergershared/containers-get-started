@@ -12,6 +12,8 @@ RUN useradd --uid ${APP_UID} --no-create-home --shell /usr/sbin/nologin app
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1
 
+RUN python -m pip uninstall --yes --root-user-action=ignore pip
+
 WORKDIR /app
 COPY . worker/
 

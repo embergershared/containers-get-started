@@ -13,6 +13,9 @@ RUN useradd --uid ${APP_UID} --no-create-home --shell /usr/sbin/nologin app
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1
 
+# Remove pip: the app installs nothing, and a tool that is not there needs no security fix.
+RUN python -m pip uninstall --yes --root-user-action=ignore pip
+
 # 4. Copy the code last: it changes most often, so only this layer is rebuilt.
 WORKDIR /app
 COPY . api/

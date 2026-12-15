@@ -69,7 +69,7 @@ push() {
 
 stage() {
   local -a serving
-  find_revisions 'properties.trafficWeight > `0`'
+  find_revisions "properties.trafficWeight > \`0\`"
   serving=("${found[@]}")
   if ((${#serving[@]} != 1)); then
     echo "::error::${#serving[@]} revisions share the traffic: give it all to one, then run this again"

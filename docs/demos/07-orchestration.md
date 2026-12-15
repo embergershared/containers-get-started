@@ -32,10 +32,13 @@
 
 ## Warnings
 
-- **Implemented, not verified in Azure:** the commands were checked against the Azure CLI help and
-  Microsoft Learn, and have not been run on a deployed API yet.
+- **Every step ran on the deployed API on 2026-12-15,** except the build of step 1: `0.2.0` was already
+  in the registry. Steps 2, 3 and 9 were corrected from what was
+  seen; the load of step 2 ran for one minute, then for two.
+- **The first call after zero takes half a minute or more:** 46 and 32 seconds on 2026-12-15, then 0.2
+  seconds for the next one. Say so before you make the call.
 - **The steps change the deployed app by hand.** Step 10 puts it back as Bicep describes it.
-- **More replicas cost more** while they run. The load of step 2 lasts about a minute.
+- **More replicas cost more** while they run. The load of step 2 lasts two minutes.
 - **The platform waits 5 minutes before it removes replicas,** so that a short pause in the load
   does not stop and start containers. Plan a break, or talk over it.
 - **Send load to your own demo app only.**
@@ -64,10 +67,11 @@ All commands: PowerShell (workstation) from the repository root.
    - Look at: version `0.1.0`, from 1 to 3 replicas, one more for every 20 concurrent requests.
    - Proves: the wish is written down; nothing says when or where to start a copy.
 
-2. **Scale out: send load.** 40 callers at once, for about a minute.
+2. **Scale out: send load.** 40 callers at once, for two minutes: a new
+   replica needs up to a minute before it answers.
 
    ```powershell
-   $end = (Get-Date).AddSeconds(60); 1..40 | ForEach-Object -ThrottleLimit 40 -Parallel { while ((Get-Date) -lt $using:end) { (Invoke-RestMethod "$using:api/").host } } | Group-Object -NoElement | Sort-Object Count -Descending
+   $end = (Get-Date).AddSeconds(120); 1..40 | ForEach-Object -ThrottleLimit 40 -Parallel { while ((Get-Date) -lt $using:end) { (Invoke-RestMethod "$using:api/").host } } | Group-Object -NoElement | Sort-Object Count -Descending
    ```
 
    ```powershell
@@ -78,11 +82,12 @@ All commands: PowerShell (workstation) from the repository root.
    - Proves: more load, more copies, and the requests are spread over them. The same image
      and settings ran in all three.
 
-3. **Heal: stop the process inside a container.** This opens a session in a replica, sends the stop
-   signal to its main process, and ends with it.
+3. **Heal: stop the process inside a container.** This sends the stop signal to the main process of
+   one replica, using the Python that is in the image. The command has no space inside its last part,
+   because `az containerapp exec` cuts it at each space, quotes or not.
 
    ```powershell
-   az containerapp exec --name $apiName --resource-group $rg --command "sh -c 'kill 1'"
+   az containerapp exec --name $apiName --resource-group $rg --command "python -c __import__('os').kill(1,15)"
    ```
 
    ```powershell
@@ -93,7 +98,8 @@ All commands: PowerShell (workstation) from the repository root.
    Invoke-RestMethod "$api/"
    ```
 
-   - Look at: one replica counts a restart, and the API still answers.
+   - Look at: within about 15 seconds one replica goes from `NotRunning` to `Running` and counts a
+     restart (repeat the second command), and the API answers all along.
    - Proves: the platform compares what runs with what was asked, and repairs the difference.
 
 4. **Roll out, without sending traffic to it.** Keep several revisions active, give all the
@@ -189,7 +195,7 @@ All commands: PowerShell (workstation) from the repository root.
    ```
 
    ```powershell
-   az containerapp replica list --name $apiName --resource-group $rg --output table
+   az containerapp revision list --name $apiName --resource-group $rg --query "[?properties.active].{revision:name, state:properties.runningState}" --output table
    ```
 
    ```powershell
@@ -200,8 +206,8 @@ All commands: PowerShell (workstation) from the repository root.
    Measure-Command { Invoke-RestMethod "$api/" } | Select-Object TotalSeconds
    ```
 
-   - Look at: the list is empty once the wait is over. The first call takes some seconds, the
-     time to start a container; the second is quick. The scheduled job of demo 6 calls the API
+   - Look at: the state is `ScaledToZero` once the wait is over. The first call takes half a minute
+     or more, until a container is started and ready; the second is quick. The scheduled job of demo 6 calls the API
      every five minutes: stop it first, or the API never reaches zero (see below).
    - Proves: nothing runs, nothing is billed, and the app still answers, for the price of a slow
      first call.
@@ -231,7 +237,7 @@ az containerapp job update --name (azd env get-value CONTAINER_APPS_JOB_SCHEDULE
 - Scaling rules can follow something else than requests: messages waiting in a queue, processor
   use, a schedule.
 - Keep at least one replica for an API people wait for; go to zero for internal tools, test
-  environments and work that can wait a few seconds.
+  environments and work that can wait half a minute.
 - A database change must work with both versions, because both run during a rollout.
 - Demo 11 shows the same ideas on Kubernetes, with its own words: ReplicaSet, rolling update,
   `rollout undo`. Demo 10 does steps 4 to 7 from a pipeline.

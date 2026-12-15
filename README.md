@@ -18,7 +18,7 @@ presentation given to enterprise architecture teams.
 | Demo 4 | Tagging and registry, with Azure Container Registry | [Runbook](docs/demos/04-tagging-and-registry.md) | Ready on the laptop and in Azure |
 | Demo 5 | Compose | [Runbook](docs/demos/05-compose.md) | Ready |
 | Demo 6 | Service and job on Azure Container Apps | [Runbook](docs/demos/06-service-and-job.md) | Ready |
-| Demo 7 | Orchestration | [Demo map](docs/demo-map.md) | Planned |
+| Demo 7 | Orchestration | [Runbook](docs/demos/07-orchestration.md) | Implemented, not verified in Azure |
 | Demo 8 | Linux and Windows containers | [Demo map](docs/demo-map.md) | Planned |
 | Demo 9 | Containerize an existing application | [Runbook](docs/demos/09-containerize-existing-app.md) | Ready |
 | Demo 10 | CI/CD for containers | [Demo map](docs/demo-map.md) | Planned |

@@ -7,9 +7,10 @@ ARG PYTHON_VERSION=3.13
 ARG WINDOWS_VERSION=ltsc2022
 FROM python:${PYTHON_VERSION}-windowsservercore-${WINDOWS_VERSION}
 
-# 2. Python settings for a container, as on Linux.
+# 2. Python settings for a container, and no pip, as on Linux.
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1
+RUN python -m pip uninstall --yes --root-user-action=ignore pip
 
 # 3. The same code, copied to a Windows path.
 WORKDIR C:/app

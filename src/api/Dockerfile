@@ -9,11 +9,10 @@ FROM python:${PYTHON_VERSION}-slim
 ARG APP_UID=10001
 RUN useradd --uid ${APP_UID} --no-create-home --shell /usr/sbin/nologin app
 
-# 3. Python settings for a container: logs appear at once, no cache files are written.
+# 3. Python settings for a container: logs appear at once, no cache files are written. Then
+#    remove pip: the app installs nothing, and a tool that is not there needs no security fix.
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1
-
-# Remove pip: the app installs nothing, and a tool that is not there needs no security fix.
 RUN python -m pip uninstall --yes --root-user-action=ignore pip
 
 # 4. Copy the code last: it changes most often, so only this layer is rebuilt.

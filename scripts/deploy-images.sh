@@ -44,11 +44,11 @@ expect_version() {
   return 1
 }
 
-# The public address of the app, hidden from the log.
+# The public address of the app, hidden from the log with its domain (the label has its own address).
 read_address() {
   host=$(az containerapp show "${on_app[@]}" --only-show-errors \
     --query properties.configuration.ingress.fqdn --output tsv)
-  if [[ -n "${GITHUB_ACTIONS:-}" ]]; then echo "::add-mask::$host"; fi
+  if [[ -n "${GITHUB_ACTIONS:-}" ]]; then printf '::add-mask::%s\n' "$host" "${host#*.}"; fi
 }
 
 push() {

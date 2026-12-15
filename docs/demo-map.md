@@ -2,7 +2,8 @@
 
 ## Overview
 
-Each concept of the presentation has one demo. All demos reuse the same sample app.
+Each concept of the presentation has one demo. All demos reuse the same sample app, but
+demo 9, which needs an older one to change.
 
 | # | Demo | Concepts | Presentation section | Runs on | Issue | Status |
 |---|---|---|---|---|---|---|
@@ -14,7 +15,7 @@ Each concept of the presentation has one demo. All demos reuse the same sample a
 | 6 | [Service and job on Azure Container Apps](demos/06-service-and-job.md) | Service vs job, ingress, probes, schedules, managed identity | Architecture, deployment | Azure | [#8](https://github.com/embergershared/containers-get-started/issues/8) | Ready |
 | 7 | Orchestration | Scale, heal, revisions, traffic split, rollback | Container basics, operations | Azure | [#9](https://github.com/embergershared/containers-get-started/issues/9) | Planned |
 | 8 | Linux and Windows containers | Base OS choice, where each runs | Deployment | Azure | [#10](https://github.com/embergershared/containers-get-started/issues/10) | Planned |
-| 9 | Containerize an existing app | Migration steps and checklist | Developer start, deployment | Laptop | [#11](https://github.com/embergershared/containers-get-started/issues/11) | Planned |
+| 9 | [Containerize an existing app](demos/09-containerize-existing-app.md) | Settings, logs, data, health and stop; a reusable checklist | Developer start, deployment | Laptop | [#11](https://github.com/embergershared/containers-get-started/issues/11) | Ready |
 | 10 | CI/CD for containers | Build once, tag, scan, push, deploy, promote | Deployment, operations | GitHub, Azure | [#12](https://github.com/embergershared/containers-get-started/issues/12) | Planned |
 | 11 | [The sample app on Azure Kubernetes Service](demos/11-kubernetes-aks.md) | Deployment, Service, Job, CronJob, scale, self-healing, rolling update, rollback | Architecture, deployment, operations | Azure | [#22](https://github.com/embergershared/containers-get-started/issues/22) | Ready |
 
@@ -41,7 +42,8 @@ Each concept of the presentation has one demo. All demos reuse the same sample a
 
 ## Details
 
-- The sample app: [src/api](../src/api) and [src/worker](../src/worker); how to run it is in
+- The sample app: [src/api](../src/api) and [src/worker](../src/worker) (demo 9:
+  [src/workorders_before](../src/workorders_before), [src/workorders_after](../src/workorders_after)); how to run it is in
   [getting-started.md](getting-started.md).
 - Runbooks: one per demo in [docs/demos](demos), added by each demo's pull request.
 - The plan as issues: [umbrella #2](https://github.com/embergershared/containers-get-started/issues/2).

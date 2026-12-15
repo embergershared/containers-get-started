@@ -221,7 +221,9 @@ Where a rule below is stricter than the shared rules above, the rule below appli
 |---|---|
 | `src/api/` | The sample HTTP API (a long-running **service**) |
 | `src/worker/` | The sample batch worker (a run-to-completion **job**) |
-| `tests/` | Unit tests for both |
+| `src/workorders_before/` | The app of demo 9 as written for a server. Its faults are the lesson: never fix them |
+| `src/workorders_after/` | The same app, changed for containers |
+| `tests/` | Unit tests for all of them |
 | `scripts/` | Tooling (`check.ps1`, `build-images.ps1`, `deploy-kubernetes.ps1`), and the azd hook `set-deployment-tags.ps1` with its `naming.ps1` |
 | `docs/` | The demo map and one runbook per demo (`docs/demos/NN-topic.md`) |
 | `.devcontainer/`, `.vscode/` | The workstation as a container, and the recommended extensions |

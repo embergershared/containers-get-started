@@ -10,6 +10,7 @@ presentation given to enterprise architecture teams.
 |---|---|---|---|
 | Sample API | A small HTTP API: a long-running **service** | [src/api](src/api) | Ready |
 | Sample worker | A batch task that reads the API and exits: a **job** | [src/worker](src/worker) | Ready |
+| Work orders app | The app of demo 9, **before** and **after** it is made ready for containers | [before](src/workorders_before), [after](src/workorders_after) | Ready |
 | Checks | Compile and unit tests, one command | [scripts/check.ps1](scripts/check.ps1) | Ready |
 | Demo 1 | A ready workstation in VS Code | [Runbook](docs/demos/01-workstation-vscode.md) | Implemented, not verified in VS Code |
 | Demo 2 | Image and container | [Runbook](docs/demos/02-image-and-container.md) | Ready |
@@ -17,7 +18,10 @@ presentation given to enterprise architecture teams.
 | Demo 4 | Tagging and registry, with Azure Container Registry | [Runbook](docs/demos/04-tagging-and-registry.md) | Ready on the laptop and in Azure |
 | Demo 5 | Compose | [Runbook](docs/demos/05-compose.md) | Ready |
 | Demo 6 | Service and job on Azure Container Apps | [Runbook](docs/demos/06-service-and-job.md) | Ready |
-| Demos 7 to 10 | Orchestration, Linux and Windows, migration, CI/CD | [Demo map](docs/demo-map.md) | Planned |
+| Demo 7 | Orchestration | [Demo map](docs/demo-map.md) | Planned |
+| Demo 8 | Linux and Windows containers | [Demo map](docs/demo-map.md) | Planned |
+| Demo 9 | Containerize an existing application | [Runbook](docs/demos/09-containerize-existing-app.md) | Ready |
+| Demo 10 | CI/CD for containers | [Demo map](docs/demo-map.md) | Planned |
 | Demo 11 | The sample app on Azure Kubernetes Service | [Runbook](docs/demos/11-kubernetes-aks.md) | Ready |
 
 ## Findings

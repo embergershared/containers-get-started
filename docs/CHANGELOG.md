@@ -7,6 +7,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## Unreleased
 
 ### Added
+- Demo 9, containerize an existing application: a small work orders app before and after its settings, logs, data, health and stop are made ready for containers, its runbook, and a 12-question checklist to reuse (#11).
 - CI runs the unit tests on every PR and push to `main` (job *Python unit tests (standard library)*), so `CI result` fails when a test fails (#29).
 - Naming: the container registry prefix is `acr` instead of `cr`, as in the starter template. A registry can't be renamed: an existing deployment gets a new registry on its next `azd provision`; copy the images with `az acr import`, then delete the old registry by hand (#31).
 - The Azure resources follow `embergershared/azd-private-starter-template`: its naming (`<type>-<tenant-code>-<location-code>-<subscription-code>-<environment>`), common tags and modules for the registry, the Container Apps environment, the managed identity and monitoring, in one resource group of their own. Demos 4, 6 and 11 were deployed and checked in a subscription; `docs/getting-started.md` has a "Deploy to Azure" section (#27).

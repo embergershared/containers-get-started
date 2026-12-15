@@ -288,7 +288,7 @@ Where a rule below is stricter than the shared rules above, the rule below appli
 - One Bicep module per Azure service, in `infra/modules/<service>/main.bicep`, with the params
   `name`, `location`, `tags` and the outputs `id`, `name`. What is billable or needs an image
   first is switched on by an azd environment value (`IMAGE_TAG` for the container apps, `DEPLOY_AKS` for
-  the Kubernetes cluster), so
+  the Kubernetes cluster, `WINDOWS_IMAGE_TAG` for the Windows container), so
   an earlier demo never deploys a later one's resources.
 - A demo that has not run in Azure says "Implemented, not verified in Azure" in its runbook,
   the demo map and the README.

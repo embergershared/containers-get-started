@@ -2,6 +2,7 @@
   "aiFoundry": "aif",
   "aiFoundryProject": "proj",
   "applicationInsights": "appins",
+  "appServicePlan": "asp",
   "bastion": "bast",
   "containerApp": "ca",
   "containerAppsEnvironment": "cae",
@@ -23,5 +24,6 @@
   "storageAccount": "stacct",
   "subnet": "snet",
   "virtualNetwork": "vnet",
+  "webApp": "app",
   "windowsVirtualMachine": "vm-win"
 }

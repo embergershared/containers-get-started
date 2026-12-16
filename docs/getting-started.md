@@ -78,7 +78,7 @@ Invoke-RestMethod http://localhost:8080/
 
 ### Deploy to Azure
 
-Only the Azure demos (4, 6, 7, 8 and 11) need this. It creates billable resources in one resource
+Only the Azure demos (4, 6, 7, 8, 10 and 11) need this. It creates billable resources in one resource
 group of its own; remove them with `azd down`.
 
 Run in PowerShell (workstation), from the repository folder.
@@ -129,9 +129,10 @@ Run in PowerShell (workstation), from the repository folder.
 | Set before each provision | `AZURE_REPOSITORY`, `AZURE_SUBSCRIPTION_CODE`, `AZURE_CREATED_ON`, `AZURE_LAST_UPDATED_ON`, by [scripts/set-deployment-tags.ps1](../scripts/set-deployment-tags.ps1) |
 | Always deployed | Resource group, Log Analytics workspace, Application Insights, the pull identity, the container registry |
 | `azd env set IMAGE_TAG 0.1.0` | Adds the Container Apps environment, the API and the two jobs (demo 6) |
-| `azd env set DEPLOY_AKS true` | Adds the Kubernetes cluster (demo 11) |
+| `azd env set DEPLOY_AKS true` | Adds the Kubernetes cluster (demo 11). While it is stopped, set this to `false` before `azd provision`: Azure refuses changes to a stopped cluster, and `false` does not delete it |
 | `azd env set WINDOWS_IMAGE_TAG <tag>` | Adds an App Service plan and the API as a Windows container (demo 8) |
 | `azd env set WINDOWS_LOCATION <region>` | Puts that plan in another region, when yours has no quota for it |
+| `azd env set GITHUB_SUBJECT_PREFIX <prefix>` | Adds the identity the GitHub workflow deploys with (demo 10) |
 
 The conventions and the shared modules come from
 [embergershared/azd-private-starter-template](https://github.com/embergershared/azd-private-starter-template).

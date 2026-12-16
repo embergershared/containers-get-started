@@ -6,7 +6,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Security
+- The API and worker images include Debian's security fixes that the Python image does not have yet, as published on a date set in the Dockerfiles (#12).
+- The API and worker images no longer contain `pip`, which the app never used and which carried known flaws (#12).
+
 ### Added
+- Demo 10, CI/CD for containers: a workflow builds, tests and scans the images on every PR; on `main` it can push those same images, deploy them without traffic and promote them, signing in to Azure without a password (off until `CONTAINERS_DEPLOY_ENABLED` is `true`); and its runbook (#12).
 - Demo 8, Linux and Windows containers: the API on a Windows base image (`Dockerfile.windows`), run on App Service when `WINDOWS_IMAGE_TAG` is set (off by default, billable), and a runbook that compares the two and says where each runs in Azure (#10).
 - Demo 7, orchestration: a runbook that scales the deployed API with load and to zero, restarts it, rolls out a version, splits the traffic and rolls back (#9).
 - Demo 9, containerize an existing application: a small work orders app before and after its settings, logs, data, health and stop are made ready for containers, its runbook, and a 12-question checklist to reuse (#11).

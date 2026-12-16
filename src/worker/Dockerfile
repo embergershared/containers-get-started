@@ -6,11 +6,21 @@
 ARG PYTHON_VERSION=3.13
 FROM python:${PYTHON_VERSION}-slim
 
+# Debian security fixes, as of this date (see the API's Dockerfile, step 2).
+ARG DEBIAN_SNAPSHOT=20261208T180000Z
+RUN . /etc/os-release \
+    && echo "deb [check-valid-until=no signed-by=/usr/share/keyrings/debian-archive-keyring.pgp] http://snapshot.debian.org/archive/debian-security/${DEBIAN_SNAPSHOT} ${VERSION_CODENAME}-security main" > /tmp/fixes.list \
+    && apt-get -o Dir::Etc::sourcelist=/tmp/fixes.list -o Dir::Etc::sourceparts=- update --error-on=any \
+    && apt-get -o Dir::Etc::sourcelist=/tmp/fixes.list -o Dir::Etc::sourceparts=- upgrade --yes \
+    && rm -rf /tmp/fixes.list /var/lib/apt/lists/*
+
 ARG APP_UID=10001
 RUN useradd --uid ${APP_UID} --no-create-home --shell /usr/sbin/nologin app
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1
+
+RUN python -m pip uninstall --yes --root-user-action=ignore pip
 
 WORKDIR /app
 COPY . worker/

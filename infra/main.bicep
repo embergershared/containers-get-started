@@ -10,6 +10,8 @@
 // Once DEPLOY_AKS is true: an Azure Kubernetes Service cluster (demo 11).
 // Once WINDOWS_IMAGE_TAG names a Windows image that is in the registry: the API as a Windows
 // container on App Service (demo 8).
+// Once GITHUB_SUBJECT_PREFIX names a GitHub repository: the identity its workflow deploys with
+// (demo 10).
 targetScope = 'subscription'
 
 import {
@@ -63,11 +65,15 @@ param windowsImageTag string = ''
 @description('Region of that App Service plan (azd: WINDOWS_LOCATION). Empty: the same as the rest. Many subscriptions have no quota for this plan size in some regions.')
 param windowsLocation string = ''
 
+@description('How GitHub names the repository in its tokens (azd: GITHUB_SUBJECT_PREFIX). Empty: no GitHub workflow can sign in.')
+param githubSubjectPrefix string = ''
+
 // The demos use the template's public profile only.
 var deploymentProfile = 'core'
 var deployContainerApps = !empty(imageTag)
 var deployCluster = deployKubernetes == 'true'
 var deployWindows = !empty(windowsImageTag)
+var deployPipelineIdentity = !empty(githubSubjectPrefix)
 var windowsRegion = empty(windowsLocation) ? location : windowsLocation
 
 // Resolved from infra/core/tenant-codes.json (local file); an unlisted tenant fails here.
@@ -79,6 +85,7 @@ var resourceGroupName = azName(abbreviations.resourceGroup, tenantCode, location
 var logAnalyticsName = azName(abbreviations.logAnalytics, tenantCode, locationCode, subscriptionCode, environmentName, '')
 var appInsightsName = azName(abbreviations.applicationInsights, tenantCode, locationCode, subscriptionCode, environmentName, '')
 var pullIdentityName = azName(abbreviations.managedIdentity, tenantCode, locationCode, subscriptionCode, environmentName, 'pull')
+var pipelineIdentityName = azName(abbreviations.managedIdentity, tenantCode, locationCode, subscriptionCode, environmentName, 'pipeline')
 var registryName = globalName(abbreviations.containerRegistry, locationCode, subscriptionCode, environmentName, shortUniqueSuffix, '', 50)
 var environmentResourceName = azName(abbreviations.containerAppsEnvironment, tenantCode, locationCode, subscriptionCode, environmentName, '')
 var apiAppName = azName(abbreviations.containerApp, tenantCode, locationCode, subscriptionCode, environmentName, 'api')
@@ -186,6 +193,19 @@ module windowsContainer './modules/windows-container/main.bicep' = if (deployWin
   }
 }
 
+module pipelineIdentity './modules/pipeline-identity/main.bicep' = if (deployPipelineIdentity) {
+  name: 'pipeline-identity'
+  scope: resourceGroup
+  params: {
+    name: pipelineIdentityName
+    location: location
+    tags: tags
+    githubSubjectPrefix: githubSubjectPrefix
+    registryName: containerRegistry.outputs.name
+    pullIdentityName: pullIdentity.outputs.name
+  }
+}
+
 output AZURE_RESOURCE_GROUP string = resourceGroup.name
 output AZURE_CONTAINER_REGISTRY_NAME string = containerRegistry.outputs.name
 output AZURE_CONTAINER_REGISTRY_ENDPOINT string = containerRegistry.outputs.loginServer
@@ -201,3 +221,5 @@ output AZURE_AKS_CLUSTER_NAME string = deployCluster ? kubernetes!.outputs.name 
 output WINDOWS_APP_NAME string = deployWindows ? windowsContainer!.outputs.name : ''
 output WINDOWS_PLAN_NAME string = deployWindows ? windowsContainer!.outputs.planName : ''
 output WINDOWS_API_URL string = deployWindows ? windowsContainer!.outputs.apiUrl : ''
+// Empty until the GitHub workflow may deploy.
+output PIPELINE_CLIENT_ID string = deployPipelineIdentity ? pipelineIdentity!.outputs.clientId : ''

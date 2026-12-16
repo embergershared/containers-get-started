@@ -95,6 +95,9 @@ jobs:
           tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP" actionlint
           "$RUNNER_TEMP/actionlint" -color
 
+      - name: Shell scripts (shellcheck)
+        run: shellcheck scripts/*.sh
+
       # Fictitious values only. The masks are compared, never printed as is: the runner would
       # act on ::add-mask:: lines.
       - name: Mask values action (shellcheck and self-test)

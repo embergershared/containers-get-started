@@ -7,6 +7,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## Unreleased
 
 ### Security
+- The API and worker images include Debian's security fixes that the Python image does not have yet, as published on a date set in the Dockerfiles (#12).
 - The API and worker images no longer contain `pip`, which the app never used and which carried known flaws (#12).
 
 ### Added

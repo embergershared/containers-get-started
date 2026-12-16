@@ -49,9 +49,11 @@
 - **A scan can fail with no change in the code:** a flaw was published since the last run. Only
   serious flaws that have a fix stop the build; rebuild on the updated base image.
 - **The first scan failed, for good reasons** (2026-12-15): five flaws came with `pip`, which the app
-  never uses, so both Dockerfiles now remove it. The others are Debian packages of the base
-  image, fixed by Debian but not yet in `python:3.13-slim`: the check stays red until
-  that image is rebuilt.
+  never uses, so both Dockerfiles now remove it. Nine were in Debian packages of the base
+  image, fixed by Debian but not yet in `python:3.13-slim`: both Dockerfiles now add Debian's fixes.
+- **Those fixes are taken as of a date,** `DEBIAN_SNAPSHOT` in both Dockerfiles, from Debian's archive
+  (`snapshot.debian.org`): each build gets the same ones, and none younger than the 7 days this
+  repository asks for. When the scan names a newer fix, set a date that has it and is 7 days old.
 - **This workflow is not a required check.** The ruleset requires `CI result`, which belongs to
   another workflow: a red container build is visible on the pull request, but does not block it.
 

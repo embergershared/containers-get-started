@@ -13,17 +13,17 @@
 
 | Image | Size | Base | Runs as | Starts with |
 |---|---|---|---|---|
-| `readings-api:0.1.0` | 176 MB | `python:3.13-slim` | `app` (uid 10001) | `python -m api`, listens on 8080 |
-| `readings-worker:0.1.0` | 176 MB | `python:3.13-slim` | `app` (uid 10001) | `python -m worker`, runs once and exits |
+| `readings-api:0.1.0` | 218 MB | `python:3.13-slim` | `app` (uid 10001) | `python -m api`, listens on 8080 |
+| `readings-worker:0.1.0` | 218 MB | `python:3.13-slim` | `app` (uid 10001) | `python -m worker`, runs once and exits |
 
 ## Findings
 
-- **A Dockerfile is a short text recipe.** Six steps for the API: base image, user, Python
-  settings, code, version stamp, start command. It lives in Git next to the code it packages.
+- **A Dockerfile is a short text recipe.** Seven steps for the API: base image, security
+  fixes, user, Python settings, code, version stamp, start command. It lives in Git next to the code it packages.
 - **Order makes builds fast.** What changes least comes first. After a one-line code change,
   the user and folder layers were reused from the cache and only the copy of the code was
   rebuilt.
-- **The app adds almost nothing to the base.** The code layer is 28.7 kB on a 176 MB image;
+- **The app adds almost nothing to the base.** The code layer is 28.7 kB on a 218 MB image;
   the base image choice decides the size, and its patching decides the security.
 - **One image, any environment.** The image carries the code and its version; the port, the
   site name and the API address are given when the container starts.
@@ -34,7 +34,8 @@
 
 - **The base image comes from Docker Hub,** which limits anonymous downloads. In an
   enterprise, pull it through the company registry (demo 4 names the options).
-- **Sizes are those seen on 2026-12-14** and move with the base image.
+- **Sizes are those seen on 2026-12-15** and move with the base image. About 40 MB come from the
+  security fixes: a replaced file stays in the layer below. They go once the base image has them.
 - **No health check in the Dockerfile on purpose.** Orchestrators ignore the Dockerfile's
   `HEALTHCHECK` and use their own probes on `/healthz` and `/readyz` (demos 5 and 6).
 

@@ -14,8 +14,11 @@ RUN . /etc/os-release \
     && apt-get -o Dir::Etc::sourcelist=/tmp/fixes.list -o Dir::Etc::sourceparts=- upgrade --yes \
     && rm -rf /tmp/fixes.list /var/lib/apt/lists/*
 
+# An unprivileged user, then the tools that manage users are removed (the API's step 3).
 ARG APP_UID=10001
-RUN useradd --uid ${APP_UID} --no-create-home --shell /usr/sbin/nologin app
+RUN useradd --uid ${APP_UID} --no-create-home --shell /usr/sbin/nologin app \
+    && apt-get purge --yes --allow-remove-essential passwd login login.defs adduser \
+    && apt-get autoremove --purge --yes
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1

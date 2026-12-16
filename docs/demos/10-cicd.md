@@ -38,8 +38,13 @@
 
 ## Warnings
 
-- **Implemented, not verified in Azure.** The two deploy jobs have not run yet. Their script was
-  rehearsed against a stand-in for the Azure CLI, and the identity's template was previewed.
+- **The whole pipeline ran on 2026-12-16,** from the merge to the new version in production in under
+  4 minutes, then the rollback of step 6. Not tried: the approval by a person (step 5). After
+  step 7, `azd provision` was only previewed: it keeps the new tag.
+- **The previous revision keeps running after a promotion,** ready for a rollback: two copies of the
+  API are billed instead of one, until the next `azd provision` goes back to one revision.
+- **A rollback moves the API only.** The two jobs stay on the new tag; redeploy or update them if the
+  fault is in the worker.
 - **Deployment is off by default:** the two deploy jobs are skipped until the repository variable
   `CONTAINERS_DEPLOY_ENABLED` is `true`. Once on, every merge to `main` deploys.
 - **`staging` is a revision of the same app, not a second environment.** It shares the app's
@@ -85,6 +90,9 @@ All commands: PowerShell (workstation) from the repository root.
    ```powershell
    azd provision
    ```
+
+   - Look at: the preview does not list the identity and its roles; they are created all the same.
+     `azd env get-value PIPELINE_CLIENT_ID` gives a value once they are.
 
 2. **Create the two GitHub environments,** open to `main` only.
 
@@ -153,7 +161,9 @@ All commands: PowerShell (workstation) from the repository root.
    ```
 
    - Look at: `Deployed a revision of ... without traffic.` then `Version ... answers.`
-   - Proves: the new version runs in Azure, and users still get the old one.
+   - Proves: the new version runs in Azure, and users still get the old one. With no reviewer set,
+     the promotion follows at once: on 2026-12-16 the public address changed 28 seconds
+     after the new version first answered.
 
 5. **Promote.** Approve the `production` job if reviewers are set, then call the public address.
 
@@ -178,7 +188,8 @@ All commands: PowerShell (workstation) from the repository root.
    az containerapp ingress traffic set --name $app --resource-group $rg --revision-weight "<previous>=100" "<current>=0"
    ```
 
-   - Look at: the public address answers with the previous version within seconds.
+   - Look at: the public address answers with the previous version within seconds (0.4 second after
+     the command ended, on 2026-12-16). Swap the two weights to return to the new version.
    - Proves: nothing is rebuilt to go back.
 
 7. **Keep the infrastructure in step.** Before the next `azd provision`, tell it which tag runs.

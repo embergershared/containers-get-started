@@ -54,6 +54,10 @@
 - **Those fixes are taken as of a date,** `DEBIAN_SNAPSHOT` in both Dockerfiles, from Debian's archive
   (`snapshot.debian.org`): each build gets the same ones, and none younger than the 7 days this
   repository asks for. When the scan names a newer fix, set a date that has it and is 7 days old.
+- **A fix can be too recent for that rule.** On 2026-12-16 the scan named a flaw in `passwd`, fixed by
+  Debian hours before. The images need that package only to create the `app` user, so both
+  Dockerfiles now remove it afterwards, with `login`, `login.defs` and `adduser`. What is not in the
+  image needs no fix; a package the app does need would have to wait, or get an exception.
 - **This workflow is not a required check.** The ruleset requires `CI result`, which belongs to
   another workflow: a red container build is visible on the pull request, but does not block it.
 

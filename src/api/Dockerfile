@@ -14,9 +14,13 @@ RUN . /etc/os-release \
     && apt-get -o Dir::Etc::sourcelist=/tmp/fixes.list -o Dir::Etc::sourceparts=- upgrade --yes \
     && rm -rf /tmp/fixes.list /var/lib/apt/lists/*
 
-# 3. Create an unprivileged user. This layer never changes, so it is built once and cached.
+# 3. Create an unprivileged user, then remove the tools that manage users: nobody signs in to a
+#    container, and a tool that is not there needs no security fix. Debian protects "login", so
+#    apt asks for --allow-remove-essential. This layer rarely changes: it is built once and cached.
 ARG APP_UID=10001
-RUN useradd --uid ${APP_UID} --no-create-home --shell /usr/sbin/nologin app
+RUN useradd --uid ${APP_UID} --no-create-home --shell /usr/sbin/nologin app \
+    && apt-get purge --yes --allow-remove-essential passwd login login.defs adduser \
+    && apt-get autoremove --purge --yes
 
 # 4. Python settings for a container: logs appear at once, no cache files are written. Then
 #    remove pip: the app installs nothing, and a tool that is not there needs no security fix.

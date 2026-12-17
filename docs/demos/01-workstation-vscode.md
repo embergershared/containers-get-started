@@ -23,19 +23,18 @@
 
 ## Warnings
 
-- **Implemented, not verified in VS Code.** The unit tests were run in the dev container's
-  base image (16 passed, Python 3.13), and the checks script on Linux in a container. The two
-  added features (container engine, PowerShell) and the "Reopen in Container" step were not
-  exercised. Open it once before a session.
-- **On Windows with the container engine inside WSL** (no desktop product), VS Code may fail
-  to mount a Windows folder such as `D:\...` into the container. If "Reopen in Container"
-  fails, open the folder from WSL first (*WSL: Connect to WSL*, then open the checkout under
-  `/mnt/...` or a clone inside WSL) and reopen in the container from there. Neither route has
-  been tried for this repository.
+- **Not verified in the VS Code UI.** The image build and both installed features were
+  checked with the Dev Containers CLI and a local container. Open it once before a session.
+- **On Windows with Docker Engine inside WSL**, open the checkout from a WSL window before
+  selecting *Dev Containers: Reopen in Container*. Use *WSL: Connect to WSL*, then open the
+  checkout under `/mnt/...` or a clone inside WSL. In a regular Windows window, the Linux
+  Docker daemon rejects the `D:\...` bind mount; the `/mnt/...` mount was tested locally.
 - **The first start takes a few minutes** (image download and feature install). Do it before
   the session, not in front of the audience.
 - **Container engine inside a container** needs a privileged dev container. That is fine on a
   laptop and in Codespaces; a locked-down shared host may refuse it.
+- **Docker-in-Docker uses Docker CE** because the feature's default Moby packages are not
+  available on the Python image's Debian Trixie base.
 
 ## Details
 
@@ -52,11 +51,11 @@
 3. **Show where you are.** VS Code terminal (inside the dev container):
 
    ```bash
-   cat /etc/os-release | head -2 && python --version && docker --version
+   cat /etc/os-release | head -2 && python --version && pwsh --version && docker info --format '{{.ServerVersion}}'
    ```
 
-   - Look at: a Linux distribution and tool versions that are not the laptop's.
-   - Proves: an isolated filesystem with its own tools, on any host OS.
+   - Look at: the Linux distribution and the Python, PowerShell and Docker server versions.
+   - Proves: the workstation has its own tools and its nested Docker engine is running.
 
 4. **Run the checks.** VS Code terminal (inside the dev container):
 
@@ -64,7 +63,9 @@
    pwsh ./scripts/check.ps1
    ```
 
-   - Look at: 16 tests pass.
+   - Look at: `All checks passed.`
+   - If `.venv-linux` was created by a different Linux Python and no longer runs, rename it
+     to an unused backup name and rerun the checks to recreate it.
    - Proves: the project builds the same for everyone.
 
 5. **Run the API.** VS Code terminal (inside the dev container):

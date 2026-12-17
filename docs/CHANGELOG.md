@@ -6,6 +6,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Fixed
+- Demo 1: the dev container uses Docker CE instead of Moby, whose packages are unavailable on Debian Trixie (#43).
+
 ### Security
 - The API and worker images no longer contain the tools that manage users (`passwd`, `login`, `login.defs`, `adduser`), needed only while the image is built and flagged by the scan (#37).
 - The API and worker images include Debian's security fixes that the Python image does not have yet, as published on a date set in the Dockerfiles (#12).

@@ -21,7 +21,7 @@ presentation given to enterprise architecture teams.
 | Demo 7 | Orchestration | [Runbook](docs/demos/07-orchestration.md) | Ready |
 | Demo 8 | Linux and Windows containers | [Runbook](docs/demos/08-linux-and-windows.md) | Ready |
 | Demo 9 | Containerize an existing application | [Runbook](docs/demos/09-containerize-existing-app.md) | Ready |
-| Demo 10 | CI/CD for containers | [Runbook](docs/demos/10-cicd.md) | Implemented, not verified in Azure |
+| Demo 10 | CI/CD for containers | [Runbook](docs/demos/10-cicd.md) | Ready |
 | Demo 11 | The sample app on Azure Kubernetes Service | [Runbook](docs/demos/11-kubernetes-aks.md) | Ready |
 
 ## Findings

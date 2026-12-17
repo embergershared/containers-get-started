@@ -23,12 +23,22 @@
 
 ## Warnings
 
-- **Not verified in the VS Code UI.** The image build and both installed features were
-  checked with the Dev Containers CLI and a local container. Open it once before a session.
-- **On Windows with Docker Engine inside WSL**, open the checkout from a WSL window before
-  selecting *Dev Containers: Reopen in Container*. Use *WSL: Connect to WSL*, then open the
-  checkout under `/mnt/...` or a clone inside WSL. In a regular Windows window, the Linux
-  Docker daemon rejects the `D:\...` bind mount; the `/mnt/...` mount was tested locally.
+- **Steps 4 to 6 not yet run in the VS Code UI.** VS Code opened the dev container (with
+  Docker Engine in WSL and the settings below) and step 3 showed Debian 13, Python, PowerShell
+  and the nested Docker server. Run the whole demo once before a session.
+- **On Windows with Docker Engine inside WSL**, VS Code runs `docker` on
+  Windows by default and passes the checkout as `D:\...`. The Linux engine refuses that bind
+  mount (`invalid mount path ... must be absolute`) and *Reopen in Container* stops with exit
+  code 1. Set the Dev Containers extension to run its commands in WSL, once, in the **user**
+  settings (it ignores these two settings in a workspace's `.vscode/settings.json`):
+
+  ```json
+  "dev.containers.executeInWSL": true,
+  "dev.containers.executeInWSLDistro": "Ubuntu-24.04"
+  ```
+
+  Use the name of the distro that runs Docker (`wsl -l -v`). The extension then mounts the
+  checkout as `/mnt/d/...`; this was checked from a regular Windows window of VS Code.
 - **The first start takes a few minutes** (image download and feature install). Do it before
   the session, not in front of the audience.
 - **Container engine inside a container** needs a privileged dev container. That is fine on a

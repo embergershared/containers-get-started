@@ -253,6 +253,9 @@ Where a rule below is stricter than the shared rules above, the rule below appli
 
 - The dev container's Docker-in-Docker feature uses Docker CE (`moby: false`) on Debian
   Trixie, which does not have the feature's default Moby packages.
+- With Docker Engine in WSL, VS Code needs the user settings `dev.containers.executeInWSL` and
+  `dev.containers.executeInWSLDistro` to open the dev container; otherwise it binds `D:\...`,
+  which the Linux engine refuses (demo 1 runbook, Warnings).
 
 - Runbooks say "Docker Engine or Podman", never a specific desktop product.
 - Images are tagged with a version and the 7-character commit hash (`scripts/build-images.ps1`);

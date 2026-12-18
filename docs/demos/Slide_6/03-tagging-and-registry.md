@@ -45,7 +45,8 @@
   its own logins, and its push fails with `authentication required` (seen on 2026-12-17). Both
   CLIs drive the same engine, so `docker.exe` sees the image built in step 1. Passing a token from
   `az acr login --expose-token` to the WSL `docker login` did not work. In the dev container
-  (demo 5) or in WSL, with the Azure CLI installed there, type `docker` instead.
+  (demo 5), which has the Azure CLI, or in WSL with the Azure CLI installed there, type `docker`
+  instead.
 - **Pushing needs a role on the registry** (`AcrPush`, or Contributor or Owner). Reading the
   tags needs `AcrPull` or Reader.
 

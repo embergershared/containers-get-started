@@ -14,7 +14,7 @@ Two rules, from the repository rules:
 | Ecosystem | Locked in | Age gate | Integrity |
 |---|---|---|---|
 | NuGet | `packages.lock.json` per project (`RestorePackagesWithLockFile`), versions in `Directory.Packages.props` | CI: `scripts/check_package_age.py` (nuget.org publish dates) | Lock file content hashes; CI restores in locked mode |
-| Python | `requirements*.lock` from `scripts/lock_requirements.py` | At lock time (too-new releases excluded) and in CI | sha256 hashes, checked against PyPI; `pip install --require-hashes` |
+| Python | `requirements*.lock` from `scripts/lock_requirements.py` (`requirements-devcontainer.lock`: the dev container's tools) | At lock time (too-new releases excluded) and in CI | sha256 hashes, checked against PyPI; `pip install --require-hashes` |
 | GitHub Actions | commit SHA in each `uses:` | Dependabot `cooldown: default-days: 7` | the SHA |
 | Docker base images | digest (`image@sha256:...`) in the Dockerfile or a repository variable | by hand (and Dependabot docker, once enabled) | the digest |
 
@@ -62,6 +62,8 @@ not be reachable: switch the source, don't add a second one.
 |---|---|---|
 | NuGet | `nuget.config` | Replace the `packagefeedproxy` line with `<add key="nuget.org" value="https://api.nuget.org/v3/index.json" />`, or your organization's feed. Keep `<clear />`: one source only. |
 | Python | your pip configuration | `pip config unset global.index-url` (or set your organization's index) before `scripts/lock_requirements.py`. The script prints the index it uses. |
+| Python, dev container | `.devcontainer/devcontainer.json` (`postCreateCommand`) | Replace the `--index-url` value (`https://pypi.org/simple/`, or your organization's index), then rebuild the container. `--require-hashes` keeps uv at its locked version and hashes. |
+| Python, MCP server | `.github/mcp.json` (`microsoft/markitdown`) | Replace the `--index-url` value the same way. `uvx` resolves the server's dependencies when it starts; `--exclude-newer "7 days"` keeps every one at least 7 days old (no hashes: they are not locked). |
 
 The age gate and the hashes don't depend on the feed: the lock files keep the same versions and
 hashes whichever source served them (`lock_requirements.py` checks every pin against pypi.org).

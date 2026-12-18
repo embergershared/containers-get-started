@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "microsoft/markitdown": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--exclude-newer",
+        "7 days",
+        "--index-url",
+        "https://packagefeedproxy.microsoft.io/pypi/simple/",
+        "markitdown-mcp@0.0.1a9"
+      ],
+      "tools": [
+        "*"
+      ]
+    }
+  }
+}

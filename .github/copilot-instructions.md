@@ -258,6 +258,9 @@ Where a rule below is stricter than the shared rules above, the rule below appli
 - With Docker Engine in WSL, VS Code needs the user settings `dev.containers.executeInWSL` and
   `dev.containers.executeInWSLDistro` to open the dev container; otherwise it binds `D:\...`,
   which the Linux engine refuses (demo 5 runbook, Warnings).
+- The dev container installs uv from `requirements-devcontainer.lock` (`postCreateCommand`, approved
+  feed, `--require-hashes`); Copilot CLI runs the markitdown MCP server of `.github/mcp.json` with
+  `uvx`, at a pinned version, through the same feed, with `--exclude-newer "7 days"`.
 
 - Runbooks say "Docker Engine or Podman", never a specific desktop product.
 - Images are tagged with a version and the 7-character commit hash (`scripts/build-images.ps1`);

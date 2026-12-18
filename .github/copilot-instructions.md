@@ -225,7 +225,7 @@ Where a rule below is stricter than the shared rules above, the rule below appli
 | `src/workorders_after/` | The same app, changed for containers |
 | `tests/` | Unit tests for all of them |
 | `scripts/` | Tooling (`check.ps1`, `build-images.ps1`, `deploy-kubernetes.ps1`), and the azd hook `set-deployment-tags.ps1` with its `naming.ps1` |
-| `docs/` | The demo map and one runbook per demo (`docs/demos/NN-topic.md`); the runbooks of one presentation slide sit in a folder named after it (`docs/demos/Slide_6/` holds demos 1 to 4, `docs/demos/Slide_11/` demos 5 and 6, `docs/demos/Slide_15/` demos 7 to 11) |
+| `docs/` | The demo map and one runbook per demo (`docs/demos/NN-topic.md`); the runbooks of one presentation slide sit in a folder named after it, with a two-digit slide number so the folders sort in slide order (`docs/demos/Slide_06/` holds demos 1 to 4, `docs/demos/Slide_11/` demos 5 and 6, `docs/demos/Slide_15/` demos 7 to 11) |
 | `.devcontainer/`, `.vscode/` | The workstation as a container, and the recommended extensions |
 | `compose.yaml` | The whole sample app on a laptop: API and worker |
 | `infra/`, `azure.yaml` | Azure resources (Bicep, Azure Developer CLI); each Azure demo adds its module |

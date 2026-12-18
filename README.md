@@ -12,10 +12,10 @@ presentation given to enterprise architecture teams.
 | Sample worker | A batch task that reads the API and exits: a **job** | [src/worker](src/worker) | Ready |
 | Work orders app | The app of demo 6, **before** and **after** it is made ready for containers | [before](src/workorders_before), [after](src/workorders_after) | Ready |
 | Checks | Compile and unit tests, one command | [scripts/check.ps1](scripts/check.ps1) | Ready |
-| Demo 1 | Image and container | [Runbook](docs/demos/Slide_6/01-image-and-container.md) | Ready |
-| Demo 2 | Dockerfile | [Runbook](docs/demos/Slide_6/02-dockerfile.md) | Ready |
-| Demo 3 | Tagging and registry: build, tag and push to Azure Container Registry | [Runbook](docs/demos/Slide_6/03-tagging-and-registry.md) | Ready on the laptop and in Azure |
-| Demo 4 | Compose | [Runbook](docs/demos/Slide_6/04-compose.md) | Ready |
+| Demo 1 | Image and container | [Runbook](docs/demos/Slide_06/01-image-and-container.md) | Ready |
+| Demo 2 | Dockerfile | [Runbook](docs/demos/Slide_06/02-dockerfile.md) | Ready |
+| Demo 3 | Tagging and registry: build, tag and push to Azure Container Registry | [Runbook](docs/demos/Slide_06/03-tagging-and-registry.md) | Ready on the laptop and in Azure |
+| Demo 4 | Compose | [Runbook](docs/demos/Slide_06/04-compose.md) | Ready |
 | Demo 5 | A ready workstation in VS Code | [Runbook](docs/demos/Slide_11/05-workstation-vscode.md) | Container tested; VS Code UI not verified |
 | Demo 6 | Containerize an existing application | [Runbook](docs/demos/Slide_11/06-containerize-existing-app.md) | Ready |
 | Demo 7 | Service and job on Azure Container Apps | [Runbook](docs/demos/Slide_15/07-service-and-job.md) | Ready |

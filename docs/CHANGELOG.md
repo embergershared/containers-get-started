@@ -8,6 +8,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 - Demos: the runbooks of demos 1 to 4 (container basics) moved to `docs/demos/Slide_6/`; the README, the demo map and the runbooks that link to them point to the new paths (#55).
+- Demo 3: the tag and push steps type `docker.exe`, the Docker CLI that `az acr login` signs in, so the push no longer fails with `authentication required` where `docker` in PowerShell is Docker Engine in WSL (#52).
 - Demo 3 was run in Azure: the runbook says what was seen, warns that pushing `0.1.0` moves the tag the demo 11 cluster runs, and says to type `docker.exe` where `docker` in PowerShell is Docker Engine in WSL (#49).
 - Demo 3: the runbook builds and tags the API image, signs in with `az login` and `az acr login`, and pushes it to the Azure container registry `acruse2s3ctrg3z`, all from the command line; the local registry and the azd, build-in-the-registry, lock and roles steps are removed (#47).
 - Demos: on the laptop the API is published on `localhost:18473` instead of 8080, so it no longer clashes with another program (#46).

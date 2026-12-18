@@ -1,4 +1,4 @@
-# Demo 4: tagging and registry
+# Demo 3: tagging and registry
 
 ## Overview
 

@@ -1,4 +1,4 @@
-# Demo 5: Compose
+# Demo 4: Compose
 
 ## Overview
 
@@ -19,7 +19,7 @@
 ## Findings
 
 - **One file, one command.** `compose.yaml` replaces the `docker network`, `docker build` and
-  `docker run` commands of demo 3; `docker compose up --build` started the whole app.
+  `docker run` commands of demo 2; `docker compose up --build` started the whole app.
 - **Services find each other by name.** The worker's only setting is `API_URL=http://api:8080`;
   `api` is the service's name in the file, made a host name by Compose.
 - **Start order follows health, not time.** The worker started only after the API's
@@ -32,14 +32,14 @@
 - **Compose is for a laptop or a single server.** It does not spread containers over several
   machines, replace failed ones, or roll out versions; that is the orchestrator's work
   (demos 6 and 7).
-- **Port 8080 must be free** on the laptop. Stop the API of demo 3 first.
+- **Port 8080 must be free** on the laptop. Stop the API of demo 2 first.
 - **Podman was not tried.** The file uses only standard Compose settings, but it was run with
   Docker Engine 29.9.3 and Compose 5.7.0 only.
 
 ## Details
 
 All commands: PowerShell (workstation) from the repository root, or the VS Code terminal of the
-dev container (demo 1).
+dev container (demo 5).
 
 ### Steps
 

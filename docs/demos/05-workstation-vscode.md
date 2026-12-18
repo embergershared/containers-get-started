@@ -1,4 +1,4 @@
-# Demo 1: a ready workstation in Visual Studio Code
+# Demo 5: a ready workstation in Visual Studio Code
 
 ## Overview
 
@@ -84,10 +84,10 @@
 ### Talking points
 
 - The same file works in GitHub Codespaces, where the container runs in the cloud.
-- The Container Tools extension (left bar) lists images and containers; demos 2 and 3 use it
+- The Container Tools extension (left bar) lists images and containers; demos 1 and 2 use it
   next to the command line.
 - A dev container is for developing; the image that ships to production is a different,
-  smaller one (demo 3).
+  smaller one (demo 2).
 
 ### References
 

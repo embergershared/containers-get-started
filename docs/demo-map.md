@@ -7,11 +7,11 @@ demo 9, which needs an older one to change.
 
 | # | Demo | Concepts | Presentation section | Runs on | Issue | Status |
 |---|---|---|---|---|---|---|
-| 1 | [A ready workstation in VS Code](demos/01-workstation-vscode.md) | Dev Container, Container Tools | Developer start | Laptop | [#3](https://github.com/embergershared/containers-get-started/issues/3) | Implemented, not verified in VS Code |
-| 2 | [Image and container](demos/02-image-and-container.md) | Image, container, layers, isolated process | Container basics | Laptop | [#4](https://github.com/embergershared/containers-get-started/issues/4) | Ready |
-| 3 | [Dockerfile](demos/03-dockerfile.md) | Dockerfile, build cache, base image, non-root | Container basics | Laptop | [#5](https://github.com/embergershared/containers-get-started/issues/5) | Ready |
-| 4 | [Tagging and registry](demos/04-tagging-and-registry.md) | Tags, digests, registry, Azure Container Registry (push, build in the cloud, lock, roles) | Container basics | Laptop, Azure | [#6](https://github.com/embergershared/containers-get-started/issues/6), [#21](https://github.com/embergershared/containers-get-started/issues/21) | Ready on the laptop and in Azure |
-| 5 | [Compose](demos/05-compose.md) | Multi-container app on a laptop | Container basics | Laptop | [#7](https://github.com/embergershared/containers-get-started/issues/7) | Ready |
+| 1 | [Image and container](demos/01-image-and-container.md) | Image, container, layers, isolated process | Container basics | Laptop | [#4](https://github.com/embergershared/containers-get-started/issues/4) | Ready |
+| 2 | [Dockerfile](demos/02-dockerfile.md) | Dockerfile, build cache, base image, non-root | Container basics | Laptop | [#5](https://github.com/embergershared/containers-get-started/issues/5) | Ready |
+| 3 | [Tagging and registry](demos/03-tagging-and-registry.md) | Tags, digests, registry, Azure Container Registry (push, build in the cloud, lock, roles) | Container basics | Laptop, Azure | [#6](https://github.com/embergershared/containers-get-started/issues/6), [#21](https://github.com/embergershared/containers-get-started/issues/21) | Ready on the laptop and in Azure |
+| 4 | [Compose](demos/04-compose.md) | Multi-container app on a laptop | Container basics | Laptop | [#7](https://github.com/embergershared/containers-get-started/issues/7) | Ready |
+| 5 | [A ready workstation in VS Code](demos/05-workstation-vscode.md) | Dev Container, Container Tools | Developer start | Laptop | [#3](https://github.com/embergershared/containers-get-started/issues/3) | Implemented, not verified in VS Code |
 | 6 | [Service and job on Azure Container Apps](demos/06-service-and-job.md) | Service vs job, ingress, probes, schedules, managed identity | Architecture, deployment | Azure | [#8](https://github.com/embergershared/containers-get-started/issues/8) | Ready |
 | 7 | [Orchestration](demos/07-orchestration.md) | Scale, heal, revisions, traffic split, rollback | Container basics, operations | Azure | [#9](https://github.com/embergershared/containers-get-started/issues/9) | Ready |
 | 8 | [Linux and Windows containers](demos/08-linux-and-windows.md) | Base OS choice, where each runs | Deployment | Azure | [#10](https://github.com/embergershared/containers-get-started/issues/10) | Ready |
@@ -26,7 +26,7 @@ demo 9, which needs an older one to change.
 - **The laptop comes first.** Demos 1 to 5 need only VS Code and a container engine, so the
   vocabulary is in place before any cloud resource appears.
 - **When containers are a good fit** is answered across the demos rather than in one: portable
-  and repeatable (2 to 4), several parts that run together (5), scaling and healing (6, 7, 11), an
+  and repeatable (1 to 3), several parts that run together (4), scaling and healing (6, 7, 11), an
   existing app that must move without a rewrite (9).
 
 ## Warnings

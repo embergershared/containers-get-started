@@ -44,7 +44,7 @@
 ## Details
 
 All commands: PowerShell (workstation) from the repository root, or the VS Code terminal of the
-dev container (demo 1).
+dev container (demo 5).
 
 ### Steps
 
@@ -227,7 +227,7 @@ For any existing application, in this order. A "no" is a change to plan, not a r
 - Not every application is worth the change. An app that fails questions 5 and 6 everywhere, or
   that is about to be retired, may be better left where it is.
 - The changes can ship one by one on the old server; the container comes last.
-- After this demo the app follows the same path as the others: registry (demo 4), platform
+- After this demo the app follows the same path as the others: registry (demo 3), platform
   (demos 6, 7 and 11), pipeline (demo 10).
 
 ### References

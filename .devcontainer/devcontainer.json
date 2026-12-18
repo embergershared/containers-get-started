@@ -10,7 +10,7 @@
     },
     // scripts/check.ps1 is a PowerShell script.
     "ghcr.io/devcontainers/features/powershell:1": {},
-    // az login and az acr login for the registry demos (demo 3), with the Docker CLI above.
+    // The Azure CLI, for az commands in the container (the demos run az in local VS Code).
     "ghcr.io/devcontainers/features/azure-cli:1": {}
   },
   // The sample API; VS Code forwards it to the same port on the workstation.

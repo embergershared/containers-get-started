@@ -237,8 +237,9 @@ Where a rule below is stricter than the shared rules above, the rule below appli
 - Each demo has a runbook with the four opening headers (Overview, Findings, Warnings, Details),
   then numbered steps: the command, what to look at, what it proves.
 - Demo 5 is the only demo run in the dev container; it ends with *Reopen Folder Locally*.
-  Demos 6 to 11 run in local VS Code only, in PowerShell (workstation): the dev container's
-  terminal is bash and its Docker engine is a separate one (demo 5 runbook, Overview).
+  Every other demo (1 to 4, 6 to 11) runs in local VS Code only, in PowerShell (workstation):
+  the dev container's terminal is bash and its Docker engine is a separate one (demo 5
+  runbook, Overview).
 - Moving a runbook moves its links too: the README, the demo map, the runbooks that link to it,
   and its own relative links (`../../src/...` gains a `../` inside a slide folder).
 

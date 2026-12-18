@@ -16,10 +16,10 @@ local VS Code is the normal default. Dev containers are what it recommends when 
 same environment for everyone: the same tools, versions and extensions, whatever is installed
 on each person's machine ([Set up Dev Containers on Windows](https://learn.microsoft.com/windows/dev-environment/docker/dev-containers),
 [Configure your local environment](https://learn.microsoft.com/azure/developer/python/configure-python-web-app-local-environment#working-with-visual-studio-code)).
-This demo shows the dev container, then goes back to local VS Code: **demos 6 to 11 run in
+This demo shows the dev container, then goes back to local VS Code: **every other demo runs in
 local VS Code only**, in PowerShell.
 
-| | Local VS Code (demos 6 to 11) | Dev container (this demo) |
+| | Local VS Code (demos 1 to 4, 6 to 11) | Dev container (this demo) |
 |---|---|---|
 | Terminal | PowerShell | bash (`pwsh` starts PowerShell) |
 | Container engine | Docker Engine in WSL, or Podman | Its own Docker, inside the dev container |
@@ -117,8 +117,8 @@ local VS Code only**, in PowerShell.
    *Dev Containers: Reopen Folder Locally*.
    - Look at: the bottom-left corner no longer says "Dev Container"; a new terminal opens
      PowerShell.
-   - Proves: the dev container is one way to open the same folder. Demo 6 and the following
-     ones run in local VS Code, with the workstation's PowerShell and container engine.
+   - Proves: the dev container is one way to open the same folder. The other demos run in
+     local VS Code, with the workstation's PowerShell and container engine.
 
 ### Talking points
 

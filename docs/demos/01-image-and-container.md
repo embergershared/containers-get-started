@@ -30,7 +30,7 @@
 - **The image comes from Docker Hub,** which limits anonymous downloads. Pull it before the
   session.
 - **`ps` is not in the slim image.** That is a point to make (small images carry no extra
-  tools), not a problem: step 6 looks at the process from the host instead.
+  tools), not a problem: step 7 looks at the process from the host instead.
 
 ## Details
 
@@ -38,20 +38,32 @@ All commands: PowerShell (workstation), or the VS Code terminal of the dev conta
 
 ### Steps
 
-1. **Get an image.**
+1. **Check the client and the engine.**
+
+   ```powershell
+   docker version
+   ```
+
+   - Look at: two blocks. `Client` is the `docker` command on the laptop (`windows/amd64`);
+     `Server` is the engine that runs the containers (`linux/amd64`, Docker Engine in WSL here).
+     Both were 29.9.3 when this was run. `docker --version` shows only the client line.
+   - Proves: `docker` is a client that sends requests to an engine; the two can be on
+     different machines and operating systems.
+
+2. **Get an image.**
 
    ```powershell
    docker pull python:3.13-slim
    ```
 
    ```powershell
-   docker image ls python:3.13-slim
+   docker image inspect python:3.13-slim
    ```
 
    - Look at: the download arrives in several pieces (layers); the image is about 178 MB.
    - Proves: an image is a versioned package you download once.
 
-2. **Run a container from it.**
+3. **Run a container from it.**
 
    ```powershell
    docker run --rm python:3.13-slim python -c "print('Hello from a container')"
@@ -60,7 +72,7 @@ All commands: PowerShell (workstation), or the VS Code terminal of the dev conta
    - Look at: it prints and returns in about a second. No Python is needed on the laptop.
    - Proves: a container starts like a process, not like a machine. `--rm` removes it at exit.
 
-3. **Look at its filesystem and its kernel.**
+4. **Look at its filesystem and its kernel.**
 
    ```powershell
    docker run --rm python:3.13-slim head -1 /etc/os-release
@@ -74,7 +86,7 @@ All commands: PowerShell (workstation), or the VS Code terminal of the dev conta
    - Proves: the image brings the files, the host lends the kernel. That is the difference
      from a virtual machine, which boots its own.
 
-4. **Run a long-running container.**
+5. **Run a long-running container.**
 
    ```powershell
    docker run -d --rm --name demo-web -p 127.0.0.1:8081:8000 python:3.13-slim python -m http.server 8000
@@ -89,7 +101,7 @@ All commands: PowerShell (workstation), or the VS Code terminal of the dev conta
      `127.0.0.1:8081->8000/tcp`.
    - Proves: the container has its own network; a port is reachable only when published.
 
-5. **Read its logs.**
+6. **Read its logs.**
 
    ```powershell
    docker logs demo-web
@@ -98,7 +110,7 @@ All commands: PowerShell (workstation), or the VS Code terminal of the dev conta
    - Look at: the request made by the browser.
    - Proves: the platform collects what the process writes to its output. No log file.
 
-6. **Step inside, and look from outside.**
+7. **Step inside, and look from outside.**
 
    ```powershell
    docker exec demo-web touch /tmp/note.txt
@@ -116,7 +128,7 @@ All commands: PowerShell (workstation), or the VS Code terminal of the dev conta
      `python -m http.server 8000`, with a host process id.
    - Proves: the container is one isolated process on the host.
 
-7. **Stop it, and start a new one.**
+8. **Stop it, and start a new one.**
 
    ```powershell
    docker stop demo-web
@@ -130,7 +142,7 @@ All commands: PowerShell (workstation), or the VS Code terminal of the dev conta
    - Proves: containers are disposable; anything worth keeping lives outside (a database,
      storage, a volume).
 
-8. **Look at the layers.**
+9. **Look at the layers.**
 
    ```powershell
    docker image history python:3.13-slim

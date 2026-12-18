@@ -7,8 +7,8 @@
 | Concepts | Kubernetes objects (Deployment, Service, Job, CronJob), scale, self-healing, rolling update, rollback |
 | Presentation section | Architecture and integration, deployment in Azure platforms, operate and maintain |
 | Runs on | Azure Kubernetes Service, with the images in Azure Container Registry |
-| Needs | Azure CLI, Azure Developer CLI, `kubectl` (`az aks install-cli` installs it), PowerShell 7; the registry of [demo 3](Slide_6/03-tagging-and-registry.md) |
-| Files | [infra/modules/kubernetes/main.bicep](../../infra/modules/kubernetes/main.bicep), [infra/kubernetes/api.yaml](../../infra/kubernetes/api.yaml), [infra/kubernetes/worker.yaml](../../infra/kubernetes/worker.yaml), [scripts/deploy-kubernetes.ps1](../../scripts/deploy-kubernetes.ps1) |
+| Needs | Azure CLI, Azure Developer CLI, `kubectl` (`az aks install-cli` installs it), PowerShell 7; the registry of [demo 3](../Slide_6/03-tagging-and-registry.md) |
+| Files | [infra/modules/kubernetes/main.bicep](../../../infra/modules/kubernetes/main.bicep), [infra/kubernetes/api.yaml](../../../infra/kubernetes/api.yaml), [infra/kubernetes/worker.yaml](../../../infra/kubernetes/worker.yaml), [scripts/deploy-kubernetes.ps1](../../../scripts/deploy-kubernetes.ps1) |
 | Time | 25 minutes, plus about 10 minutes to create the cluster (do it before the session) |
 
 | Need | On the laptop (demo 4) | Azure Container Apps (demo 7) | Azure Kubernetes Service (this demo) |
@@ -48,9 +48,9 @@
   update and after the rollback, start it again before calling the API.
 - **Node sizes depend on the subscription.** The default is `Standard_D2s_v6`; when the preview
   refuses it, it lists the sizes allowed: set `nodeVmSize` in
-  [infra/modules/kubernetes/main.bicep](../../infra/modules/kubernetes/main.bicep).
+  [infra/modules/kubernetes/main.bicep](../../../infra/modules/kubernetes/main.bicep).
 - **A first `azd provision` needs `infra/core/tenant-codes.json`:** see
-  [Deploy to Azure](../getting-started.md#deploy-to-azure).
+  [Deploy to Azure](../../getting-started.md#deploy-to-azure).
 - **The cluster is billable while it exists:** two virtual machines, their disks and a load
   balancer. It is off by default (`DEPLOY_AKS`); delete it after the session (step 11).
 - **This is a teaching cluster, not a production one.** Its API server is public and sign-in

@@ -18,11 +18,11 @@ presentation given to enterprise architecture teams.
 | Demo 4 | Compose | [Runbook](docs/demos/Slide_6/04-compose.md) | Ready |
 | Demo 5 | A ready workstation in VS Code | [Runbook](docs/demos/Slide_11/05-workstation-vscode.md) | Container tested; VS Code UI not verified |
 | Demo 6 | Containerize an existing application | [Runbook](docs/demos/Slide_11/06-containerize-existing-app.md) | Ready |
-| Demo 7 | Service and job on Azure Container Apps | [Runbook](docs/demos/07-service-and-job.md) | Ready |
-| Demo 8 | Orchestration | [Runbook](docs/demos/08-orchestration.md) | Ready |
-| Demo 9 | Linux and Windows containers | [Runbook](docs/demos/09-linux-and-windows.md) | Ready |
-| Demo 10 | CI/CD for containers | [Runbook](docs/demos/10-cicd.md) | Ready |
-| Demo 11 | The sample app on Azure Kubernetes Service | [Runbook](docs/demos/11-kubernetes-aks.md) | Ready |
+| Demo 7 | Service and job on Azure Container Apps | [Runbook](docs/demos/Slide_15/07-service-and-job.md) | Ready |
+| Demo 8 | Orchestration | [Runbook](docs/demos/Slide_15/08-orchestration.md) | Ready |
+| Demo 9 | Linux and Windows containers | [Runbook](docs/demos/Slide_15/09-linux-and-windows.md) | Ready |
+| Demo 10 | CI/CD for containers | [Runbook](docs/demos/Slide_15/10-cicd.md) | Ready |
+| Demo 11 | The sample app on Azure Kubernetes Service | [Runbook](docs/demos/Slide_15/11-kubernetes-aks.md) | Ready |
 
 ## Findings
 

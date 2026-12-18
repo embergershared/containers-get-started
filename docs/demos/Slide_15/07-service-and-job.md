@@ -7,8 +7,8 @@
 | Concepts | Service and job on a managed platform: ingress, probes, replicas, manual and scheduled runs, exit codes |
 | Presentation section | Architecture and integration, deployment in Azure platforms |
 | Runs on | Azure Container Apps, with the images in Azure Container Registry |
-| Needs | Azure CLI with the `containerapp` extension, Azure Developer CLI, PowerShell 7; the registry of [demo 3](Slide_6/03-tagging-and-registry.md) |
-| Files | [infra/modules/container-apps/main.bicep](../../infra/modules/container-apps/main.bicep), [infra/modules/container-apps-environment/main.bicep](../../infra/modules/container-apps-environment/main.bicep), [infra/main.bicep](../../infra/main.bicep) |
+| Needs | Azure CLI with the `containerapp` extension, Azure Developer CLI, PowerShell 7; the registry of [demo 3](../Slide_6/03-tagging-and-registry.md) |
+| Files | [infra/modules/container-apps/main.bicep](../../../infra/modules/container-apps/main.bicep), [infra/modules/container-apps-environment/main.bicep](../../../infra/modules/container-apps-environment/main.bicep), [infra/main.bicep](../../../infra/main.bicep) |
 | Time | 20 minutes (the deployment itself takes a few minutes) |
 
 | | Service: the API (`ca-...-api`) | Job: the worker, twice (`caj-...-manual`, `caj-...-sched`) |
@@ -41,7 +41,7 @@
   succeeded and its log showed the summary, the scheduled job ran every five minutes, and a run
   started with a wrong `API_URL` ended `Failed`. The portal view and `azd down` were not run.
 - **A first `azd provision` needs `infra/core/tenant-codes.json`:** see
-  [Deploy to Azure](../getting-started.md#deploy-to-azure).
+  [Deploy to Azure](../../getting-started.md#deploy-to-azure).
 - **This creates billable resources:** a container app with one replica always running, two
   jobs, a Log Analytics workspace, and the registry. Remove them after the session
   (`azd down`).

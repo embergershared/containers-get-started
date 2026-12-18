@@ -8,7 +8,7 @@
 | Presentation section | Container basics, operations |
 | Runs on | Azure Container Apps, on the API deployed by [demo 7](07-service-and-job.md) |
 | Needs | Demo 7 deployed; Azure CLI with the `containerapp` extension, Azure Developer CLI, PowerShell 7 |
-| Files | [infra/modules/container-apps/main.bicep](../../infra/modules/container-apps/main.bicep) (`scale` and `probes`) |
+| Files | [infra/modules/container-apps/main.bicep](../../../infra/modules/container-apps/main.bicep) (`scale` and `probes`) |
 | Time | 25 minutes |
 
 | Behaviour | What you do | What the platform does |

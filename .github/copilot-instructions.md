@@ -315,7 +315,8 @@ Run before every pull request (PowerShell):
 ```
 
 It creates the Python environment if needed (`.venv` on Windows, `.venv-linux` or `.venv-darwin`
-elsewhere, so a folder shared with a dev container keeps both), compiles the sources and runs the
+elsewhere, so a folder shared with a dev container keeps both; one whose Python no longer runs is
+recreated), compiles the sources and runs the
 unit tests; CI runs the same two checks on every PR (its *Python unit tests* job). Then run the
 apps (see [docs/getting-started.md](../docs/getting-started.md)) and the runbook steps the change
 touches, and say in the pull request what was run and what was seen.

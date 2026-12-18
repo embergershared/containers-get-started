@@ -79,8 +79,8 @@
    ```
 
    - Look at: `All checks passed.`
-   - If `.venv-linux` was created by a different Linux Python and no longer runs, rename it
-     to an unused backup name and rerun the checks to recreate it.
+   - If `.venv-linux` was made by another Linux Python (WSL, for example), the script says
+     `Recreating .venv-linux` and makes it again with the container's Python.
    - Proves: the project builds the same for everyone.
 
 5. **Run the API.** VS Code terminal (inside the dev container):

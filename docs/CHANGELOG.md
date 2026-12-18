@@ -18,6 +18,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Demos: the laptop demos start with image and container (1), Dockerfile (2), tagging and registry (3) and Compose (4); the VS Code workstation comes fifth (#45).
 
 ### Fixed
+- Checks: `check.ps1` recreates a Python environment whose Python no longer runs, such as a `.venv-linux` made in WSL and then used in the dev container, instead of failing with `Program 'python' failed to run` (#65).
 - Demo 5: the dev container uses Docker CE instead of Moby, whose packages are unavailable on Debian Trixie (#43).
 
 ### Security

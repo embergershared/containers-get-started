@@ -4,12 +4,12 @@
 
 | Item | Value |
 |---|---|
-| Concepts | Tag, digest, registry, push and pull, Azure Container Registry |
+| Concepts | Tag, digest, registry, push, Azure Container Registry |
 | Presentation section | Container basics |
-| Runs on | Laptop (steps 1 to 7), Azure Container Registry (steps 8 to 14) |
-| Needs | Docker Engine or Podman, PowerShell 7; for Azure: Azure CLI, Azure Developer CLI |
-| Files | [scripts/build-images.ps1](../../scripts/build-images.ps1), [infra/main.bicep](../../infra/main.bicep), [infra/modules/container-registry/main.bicep](../../infra/modules/container-registry/main.bicep), [azure.yaml](../../azure.yaml) |
-| Time | 25 minutes |
+| Runs on | Laptop, pushing to the Azure Container Registry `acruse2s3ctrg3z` |
+| Needs | Docker Engine, Azure CLI, PowerShell 7; the right to push to the registry (`AcrPush` or more) |
+| Files | [src/api/Dockerfile](../../src/api/Dockerfile) |
+| Time | 10 minutes |
 
 | Name of an image | Example | Who moves it | Use it for |
 |---|---|---|---|
@@ -20,247 +20,117 @@
 
 ## Findings
 
-- **A tag is a label, not a version.** One build produced one image with two tags (`0.1.0`
-  and the commit `c8eb81e`); all four names listed locally showed the same image id.
-- **The digest is the image's real identity.** The push printed it; pulling by that digest
-  returned the same image after every local tag had been removed.
-- **`latest` is only a tag someone moved.** It does not mean "newest"; nothing updates it
-  unless a push does.
-- **The image knows where it came from.** Its labels carry the version and the full commit
-  hash, read with `docker image inspect`.
-- **A registry is a plain service.** A local one, started as a container, was enough to push,
-  list and pull. Azure Container Registry adds sign-in with Microsoft Entra ID, scanning,
-  replication and private networking.
+- **A tag is a label, not a version.** One build gives one image; the version tag and the
+  commit tag show the same image id.
+- **The registry's address is part of the image name.** Pushing to Azure is tagging the image
+  with `acruse2s3ctrg3z.azurecr.io/...`, then pushing that name.
+- **The digest is the image's real identity.** The push prints it; it does not change when tags
+  are added or moved.
+- **No password.** `az acr login` signs Docker in with your Microsoft Entra ID account; the
+  registry's admin user stays off.
 
 ## Warnings
 
-- **The Azure steps (8 to 13) ran in a subscription on 2026-12-14:** push from the laptop, build
-  in the registry, list, lock (the push of another image under the locked tag was refused) and
-  roles. Step 14 (the portal) was not walked.
-- **A first `azd provision` needs `infra/core/tenant-codes.json`,** a local file that gives your
-  tenant its short code for resource names: see
-  [Deploy to Azure](../getting-started.md#deploy-to-azure).
-- **Building in the registry needs ACR Tasks,** which some subscription types (free and some
-  sponsored ones) do not allow. Step 9 then stays the way to get the images there.
-- **The local registry is for the demo only:** no sign-in, no TLS, and its content is gone
-  when its container stops.
-- **Step 8 creates a billable resource** (a Basic registry). Remove it with `azd down` after
-  the session.
+- **Not yet run in this form.** The steps were rewritten on 2026-12-17 to push to
+  `acruse2s3ctrg3z` by hand; run them once before the session.
+- **Run `az` and `docker` in the same shell environment.** `az acr login` signs in the `docker`
+  CLI it finds on the PATH. On this workstation, `docker` typed in PowerShell is Docker Engine in
+  WSL, while `az` on Windows signs in the Windows `docker.exe`: a push refused with
+  `unauthorized` means the two did not share the sign-in. Run the demo in the dev container
+  (demo 5) or in WSL, where both are the same CLI.
+- **Pushing needs a role on the registry** (`AcrPush`, or Contributor or Owner). Reading the
+  tags needs `AcrPull` or Reader.
 
 ## Details
 
-All commands: PowerShell (workstation) from the repository root.
+All commands: PowerShell (workstation) from the repository root, or the terminal of the dev
+container (demo 5).
 
-### Steps on the laptop
-
-1. **Build with two tags.**
+1. **Build and tag.** One build, two tags: a version and the short commit.
 
    ```powershell
-   ./scripts/build-images.ps1 -Version 0.1.0
+   $commit = git rev-parse --short=7 HEAD
+   ```
+
+   ```powershell
+   docker build --tag readings-api:0.1.0 --tag "readings-api:$commit" src/api
    ```
 
    ```powershell
    docker image ls readings-api
    ```
 
-   - Look at: two lines, `0.1.0` and a 7-character commit, with the same image id.
-   - Proves: tags are names pointing at one image. The script is a short wrapper around
-     `docker build --tag ... --tag ...`; open it.
+   - Look at: two lines, `0.1.0` and the 7-character commit, with the same image id.
+   - Proves: tags are names pointing at one image.
 
-2. **Ask the image where it comes from.**
-
-   ```powershell
-   docker image inspect readings-api:0.1.0 --format "{{json .Config.Labels}}"
-   ```
-
-   - Look at: `org.opencontainers.image.version` and `...revision` (the full commit hash).
-   - Proves: an image found running anywhere can be traced back to its source.
-
-3. **Start a registry.**
+2. **Sign in to Azure.**
 
    ```powershell
-   docker run -d --rm --name registry -p 127.0.0.1:5001:5000 registry:3
-   ```
-
-   - Proves: a registry is a service that stores images; this one is itself a container.
-
-4. **Push.** The registry's address is part of the image name.
-
-   ```powershell
-   ./scripts/build-images.ps1 -Version 0.1.0 -Registry localhost:5001 -Push
+   az login
    ```
 
    ```powershell
-   Invoke-RestMethod http://localhost:5001/v2/readings-api/tags/list
+   az account show --query "{subscription:name, user:user.name}" --output table
    ```
 
-   - Look at: the registry lists the tags `0.1.0` and the commit.
-   - Proves: "push" uploads the layers and registers the tags under a repository.
+   - Look at: the subscription that holds the registry.
 
-5. **Find the digest.**
+3. **Sign Docker in to the registry.**
 
    ```powershell
-   docker push localhost:5001/readings-api:0.1.0
+   $registryName = 'acruse2s3ctrg3z'; $registry = "$registryName.azurecr.io"
    ```
-
-   - Look at: "Layer already exists" (nothing is uploaded twice), then
-     `0.1.0: digest: sha256:...`. Copy the digest.
-   - Proves: the registry identifies the image by a hash of its content.
-
-6. **Move `latest`.**
-
-   ```powershell
-   docker tag readings-api:0.1.0 localhost:5001/readings-api:latest
-   ```
-
-   ```powershell
-   docker push localhost:5001/readings-api:latest
-   ```
-
-   - Look at: the tag list now has `latest`, pointing at the same digest.
-   - Proves: `latest` is an ordinary tag that a person or a pipeline moved. Two servers
-     pulling `latest` on different days can run different code.
-
-7. **Pull by digest.** Replace the digest with the one copied in step 5.
-
-   ```powershell
-   docker pull localhost:5001/readings-api@sha256:<digest>
-   ```
-
-   ```powershell
-   docker stop registry
-   ```
-
-   - Look at: the pull needs no tag.
-   - Proves: a digest always returns the same image. Deploying by digest, or by a tag
-     nobody moves, is what makes a release repeatable.
-
-### Steps in Azure Container Registry
-
-The registry name and address are read from the azd environment, so no name is typed.
-
-8. **Preview, then create the registry.**
-
-   ```powershell
-   azd auth login
-   ```
-
-   On a new azd environment, set what the names and tags need first (`azd provision` does it
-   on its own, the preview does not):
-
-   ```powershell
-   ./scripts/set-deployment-tags.ps1
-   ```
-
-   ```powershell
-   azd provision --preview
-   ```
-
-   ```powershell
-   azd provision
-   ```
-
-   ```powershell
-   $registryName = azd env get-value AZURE_CONTAINER_REGISTRY_NAME; $registry = azd env get-value AZURE_CONTAINER_REGISTRY_ENDPOINT
-   ```
-
-   - Look at: the preview lists one resource group, the container registry, the identity the
-     runtimes will pull with, and monitoring (a Log Analytics workspace and Application Insights).
-   - Proves: the registry is defined as code (`infra/modules/container-registry/main.bicep`, about thirty
-     lines), with the admin password switched off.
-
-9. **Sign in and push from the laptop.** No password: the sign-in uses your Microsoft Entra ID
-   account.
 
    ```powershell
    az acr login --name $registryName
    ```
 
+   - Look at: `Login Succeeded`.
+   - Proves: Docker got a short-lived token from your Entra ID sign-in; no password was typed.
+
+4. **Tag the image with the registry's name.**
+
    ```powershell
-   ./scripts/build-images.ps1 -Version 0.1.0 -Registry $registry -Push
+   docker tag readings-api:0.1.0 "$registry/readings-api:0.1.0"; docker tag readings-api:0.1.0 "$registry/readings-api:$commit"
    ```
 
-   - Proves: only the address changed between the laptop registry and Azure.
+   ```powershell
+   docker image ls "$registry/readings-api"
+   ```
 
-10. **Build in the registry.** The folder is uploaded and the image is built in Azure.
+   - Look at: the same image id once more, under the registry's name.
+   - Proves: the name says where the image goes; tagging copies nothing.
 
-    ```powershell
-    ./scripts/build-images.ps1 -Version 0.1.1 -CloudRegistry $registryName
-    ```
+5. **Push.**
 
-    - Look at: no `docker` command runs; the script calls `az acr build` once per app.
-    - Proves: a workstation or a pipeline needs no container engine to produce an image. The
-      same Dockerfile and the same two tags are used.
+   ```powershell
+   docker push "$registry/readings-api:0.1.0"
+   ```
 
-11. **List what the registry holds.**
+   ```powershell
+   docker push "$registry/readings-api:$commit"
+   ```
 
-    ```powershell
-    az acr repository list --name $registryName --output table
-    ```
+   ```powershell
+   az acr repository show-tags --name $registryName --repository readings-api --output table
+   ```
 
-    ```powershell
-    az acr repository show-tags --name $registryName --repository readings-api --output table
-    ```
-
-    ```powershell
-    az acr manifest list-metadata --registry $registryName --name readings-api --query "[].{digest:digest, tags:tags}" --output jsonc
-    ```
-
-    - Look at: two repositories; for `readings-api`, each digest with the tags that point at it
-      (a version and a commit share one digest).
-    - Proves: the registry stores the same things as the laptop one: repositories, tags,
-      digests.
-
-12. **Lock a release.** A locked tag cannot be overwritten or deleted.
-
-    ```powershell
-    az acr repository update --name $registryName --image readings-api:0.1.0 --write-enabled false
-    ```
-
-    Try to put another image under that tag (here the worker's), then put things back:
-
-    ```powershell
-    docker tag readings-worker:0.1.0 "$registry/readings-api:0.1.0"; docker push "$registry/readings-api:0.1.0"
-    ```
-
-    ```powershell
-    docker tag readings-api:0.1.0 "$registry/readings-api:0.1.0"
-    ```
-
-    ```powershell
-    az acr repository update --name $registryName --image readings-api:0.1.0 --write-enabled true
-    ```
-
-    - Look at: the push is refused while the tag is locked; the last command unlocks it.
-    - Proves: "nobody moves a version tag" can be enforced by the registry, not only agreed on.
-
-13. **See who can pull.**
-
-    ```powershell
-    az role assignment list --scope (az acr show --name $registryName --query id --output tsv) --include-inherited --query "[].{role:roleDefinitionName, type:principalType, scope:scope}" --output table
-    ```
-
-    - Look at: roles, not passwords. People have rights inherited from the subscription or the
-      resource group; one `AcrPull` belongs to the identity the container apps of demo 6 pull
-      with, created with the registry. Demo 11 adds the identity of the Kubernetes cluster.
-    - Proves: every runtime pulls with its own identity and only the right to pull.
-
-14. **Look at it in the Azure portal** (Browser): the registry, then **Repositories**, a tag, its
-    digest and its layers; **Access control (IAM)** for the roles.
+   - Look at: the first push uploads the layers and prints `0.1.0: digest: sha256:...`; the
+     second says "Layer already exists" and prints the same digest. The registry lists both tags.
+   - Proves: a push uploads layers once and registers tags that point at one digest.
 
 ### Talking points
 
 - A tagging rule for teams: a version for people, the short commit for traceability, never
   deploy `latest`.
-- The registry can rebuild images when their base image is patched (ACR Tasks).
-- Public base images can be pulled through the company registry (ACR artifact cache), so
-  builds do not depend on Docker Hub's limits or availability.
+- A registry can lock a tag so nobody moves it, build images itself (ACR Tasks) and rebuild them
+  when their base image is patched.
+- Public base images can be pulled through the company registry (ACR artifact cache), so builds
+  do not depend on Docker Hub's limits or availability.
 
 ### References
 
 - [Azure Container Registry documentation](https://learn.microsoft.com/azure/container-registry/)
-- [Build in the registry with ACR Tasks](https://learn.microsoft.com/azure/container-registry/container-registry-tasks-overview#quick-tasks)
-- [Lock an image](https://learn.microsoft.com/azure/container-registry/container-registry-image-lock)
+- [Push and pull an image with the Azure CLI](https://learn.microsoft.com/azure/container-registry/container-registry-get-started-docker-cli)
+- [Authenticate with az acr login](https://learn.microsoft.com/azure/container-registry/container-registry-authentication)
 - [Image tag best practices](https://learn.microsoft.com/azure/container-registry/container-registry-image-tag-version)
-- [Artifact cache](https://learn.microsoft.com/azure/container-registry/artifact-cache-overview)
-- [Base image updates with ACR Tasks](https://learn.microsoft.com/azure/container-registry/container-registry-tasks-base-images)

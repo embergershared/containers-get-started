@@ -58,7 +58,8 @@ All commands: PowerShell (workstation) from the repository root.
 
 ### Steps
 
-1. **Put the images in the registry.** Skip this if demo 3 already pushed version `0.1.0`.
+1. **Put the images in the registry.** Demo 3 pushes only the API image by hand; this step
+   creates the registry and puts both images there.
 
    ```powershell
    azd provision

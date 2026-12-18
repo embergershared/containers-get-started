@@ -66,7 +66,7 @@ All commands: PowerShell (workstation) from the repository root.
 ### Steps
 
 1. **Create the cluster** (before the session). The images of version `0.1.0` must be in the
-   registry (demo 3 or demo 6, step 1).
+   registry (demo 6, step 1).
 
    ```powershell
    azd env set DEPLOY_AKS true

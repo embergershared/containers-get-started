@@ -21,6 +21,9 @@
   "containerEnv": {
     "PYTHONPATH": "${containerWorkspaceFolder}/src"
   },
+  // uv, from its hash-locked pin and the approved feed: Copilot CLI runs the markitdown
+  // MCP server (.github/mcp.json) with uvx. docs/supply-chain.md says how to switch the feed.
+  "postCreateCommand": "pip install --user --no-cache-dir --require-hashes --index-url https://packagefeedproxy.microsoft.io/pypi/simple/ -r requirements-devcontainer.lock",
   "customizations": {
     "vscode": {
       "extensions": [

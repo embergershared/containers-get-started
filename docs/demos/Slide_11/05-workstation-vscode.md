@@ -45,6 +45,11 @@
   laptop and in Codespaces; a locked-down shared host may refuse it.
 - **Docker-in-Docker uses Docker CE** because the feature's default Moby packages are not
   available on the Python image's Debian Trixie base.
+- **The container installs uv from the approved Python feed** (`postCreateCommand`), so Copilot
+  CLI can run the markitdown MCP server of [.github/mcp.json](../../../.github/mcp.json). Where
+  that feed can't be reached, the install fails: switch the source as
+  [Turn the approved feed off](../../supply-chain.md#turn-the-approved-feed-off) says. Copilot CLI
+  loads the server once you trust the folder at its first start.
 
 ## Details
 
@@ -89,7 +94,8 @@
    - Proves: the port is forwarded from the container; the app runs in it.
 
 6. **Read the file.** Open `.devcontainer/devcontainer.json`.
-   - Look at: `image` (the base), `features` (tools added), `extensions`, `forwardPorts`.
+   - Look at: `image` (the base), `features` (tools added), `postCreateCommand` (a tool from
+     a locked list), `extensions`, `forwardPorts`.
    - Proves: the whole workstation is about twenty lines of text.
 
 ### Talking points

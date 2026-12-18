@@ -19,10 +19,30 @@ $python = if ($onWindows) {
     Join-Path $venv 'bin/python'
 }
 
-if (-not (Test-Path $python)) {
-    Write-Host "Creating $venvName ..."
-    python -m venv $venv
+# True when the environment's Python starts. An environment made by another Python of the same
+# system (another Linux distribution or Python version sharing the folder) keeps its files but
+# points at an interpreter that is not there: its link is broken, or the launcher exits non-zero.
+function Test-VenvPython {
+    if (-not (Test-Path $python)) { return $false }
+    try {
+        & $python -c 'import sys' 2>$null
+        return $LASTEXITCODE -eq 0
+    }
+    catch {
+        return $false
+    }
+}
+
+if (-not (Test-VenvPython)) {
+    if (Test-Path $venv) {
+        Write-Host "Recreating ${venvName}: its Python does not run here (it was made by another Python) ..."
+    } else {
+        Write-Host "Creating $venvName ..."
+    }
+    # --clear empties a stale environment first; the sample app installs no package into it.
+    python -m venv --clear $venv
     if ($LASTEXITCODE -ne 0) { throw "Could not create $venvName." }
+    if (-not (Test-VenvPython)) { throw "$venvName was created, but its Python does not run." }
 }
 
 Push-Location $root

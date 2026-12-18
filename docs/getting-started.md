@@ -27,7 +27,9 @@ worker (a **job**). Every command runs in PowerShell, from the repository root.
   `check.ps1` creates the Python environment with the `python` on the `PATH`.
 - **One Python environment per operating system:** `.venv` on Windows, `.venv-linux` or
   `.venv-darwin` elsewhere, so a folder shared with a dev container keeps both. On Linux the
-  interpreter is `./.venv-linux/bin/python` instead of `./.venv/Scripts/python.exe`.
+  interpreter is `./.venv-linux/bin/python` instead of `./.venv/Scripts/python.exe`. An
+  environment whose Python no longer runs (made by another Linux, such as WSL, or another Python
+  version) is recreated by `check.ps1`, which says so.
 
 ## Details
 

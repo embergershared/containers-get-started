@@ -20,24 +20,30 @@
 
 ## Findings
 
-- **A tag is a label, not a version.** One build gives one image; the version tag and the
-  commit tag show the same image id.
+- **A tag is a label, not a version.** One build gave one image; `0.1.0` and the commit tag
+  (`81ab822` when this was run, on 2026-12-17) showed the same image id, `7d3b0154ac7b`.
 - **The registry's address is part of the image name.** Pushing to Azure is tagging the image
-  with `acruse2s3ctrg3z.azurecr.io/...`, then pushing that name.
-- **The digest is the image's real identity.** The push prints it; it does not change when tags
-  are added or moved.
-- **No password.** `az acr login` signs Docker in with your Microsoft Entra ID account; the
-  registry's admin user stays off.
+  with `acruse2s3ctrg3z.azurecr.io/...`, then pushing that name; tagging showed the same image id
+  once more.
+- **The digest is the image's real identity.** Both pushes printed
+  `sha256:7d3b0154ac7b...`; the second only said "Layer already exists".
+- **No password.** `az acr login` answered `Login Succeeded` from the Microsoft Entra ID sign-in;
+  the registry's admin user stays off.
+- **A version tag can be moved by anyone who can push.** The registry already held another image
+  under `readings-api:0.1.0`, the one the Kubernetes cluster of demo 11 runs; the push moved the
+  tag to the new build, without a warning.
 
 ## Warnings
 
-- **Not yet run in this form.** The steps were rewritten on 2026-12-17 to push to
-  `acruse2s3ctrg3z` by hand; run them once before the session.
-- **Run `az` and `docker` in the same shell environment.** `az acr login` signs in the `docker`
-  CLI it finds on the PATH. On this workstation, `docker` typed in PowerShell is Docker Engine in
-  WSL, while `az` on Windows signs in the Windows `docker.exe`: a push refused with
-  `unauthorized` means the two did not share the sign-in. Run the demo in the dev container
-  (demo 5) or in WSL, where both are the same CLI.
+- **Pushing `0.1.0` moves the tag that the cluster of demo 11 runs.** Running pods keep their
+  image, but a new pod (restart, scale-up, another node) can pull the new one. Lock the tag
+  (`az acr repository update --image readings-api:0.1.0 --write-enabled false`) or push another
+  version when the cluster must not change.
+- **`az` and `docker` must be the same Docker CLI.** `az acr login` signs in the `docker` it finds
+  on the PATH. Where `docker` typed in PowerShell runs Docker Engine in WSL (a function calling
+  `wsl ... docker`), `az` signs in the Windows `docker.exe` instead, and the push fails with
+  `authentication required` (seen on 2026-12-17). Type `docker.exe` for the tag and push steps,
+  or run the demo in the dev container (demo 5) or in WSL, with the Azure CLI installed there.
 - **Pushing needs a role on the registry** (`AcrPush`, or Contributor or Owner). Reading the
   tags needs `AcrPull` or Reader.
 

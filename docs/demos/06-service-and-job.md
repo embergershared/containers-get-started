@@ -7,7 +7,7 @@
 | Concepts | Service and job on a managed platform: ingress, probes, replicas, manual and scheduled runs, exit codes |
 | Presentation section | Architecture and integration, deployment in Azure platforms |
 | Runs on | Azure Container Apps, with the images in Azure Container Registry |
-| Needs | Azure CLI with the `containerapp` extension, Azure Developer CLI, PowerShell 7; the registry of [demo 3](03-tagging-and-registry.md) |
+| Needs | Azure CLI with the `containerapp` extension, Azure Developer CLI, PowerShell 7; the registry of [demo 3](Slide_6/03-tagging-and-registry.md) |
 | Files | [infra/modules/container-apps/main.bicep](../../infra/modules/container-apps/main.bicep), [infra/modules/container-apps-environment/main.bicep](../../infra/modules/container-apps-environment/main.bicep), [infra/main.bicep](../../infra/main.bicep) |
 | Time | 20 minutes (the deployment itself takes a few minutes) |
 

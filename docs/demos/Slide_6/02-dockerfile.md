@@ -8,7 +8,7 @@
 | Presentation section | Container basics |
 | Runs on | Laptop |
 | Needs | Docker Engine or Podman (with Podman, type `podman` for `docker`) |
-| Files | [src/api/Dockerfile](../../src/api/Dockerfile), [src/worker/Dockerfile](../../src/worker/Dockerfile), a `.dockerignore` next to each |
+| Files | [src/api/Dockerfile](../../../src/api/Dockerfile), [src/worker/Dockerfile](../../../src/worker/Dockerfile), a `.dockerignore` next to each |
 | Time | 15 minutes |
 
 | Image | Size | Base | Runs as | Starts with |

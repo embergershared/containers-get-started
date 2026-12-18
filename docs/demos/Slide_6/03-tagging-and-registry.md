@@ -8,7 +8,7 @@
 | Presentation section | Container basics |
 | Runs on | Laptop, pushing to the Azure Container Registry `acruse2s3ctrg3z` |
 | Needs | Docker Engine, Azure CLI, PowerShell 7; the right to push to the registry (`AcrPush` or more) |
-| Files | [src/api/Dockerfile](../../src/api/Dockerfile) |
+| Files | [src/api/Dockerfile](../../../src/api/Dockerfile) |
 | Time | 10 minutes |
 
 | Name of an image | Example | Who moves it | Use it for |
@@ -39,19 +39,22 @@
   image, but a new pod (restart, scale-up, another node) can pull the new one. Lock the tag
   (`az acr repository update --image readings-api:0.1.0 --write-enabled false`) or push another
   version when the cluster must not change.
-- **`az` and `docker` must be the same Docker CLI.** `az acr login` signs in the `docker` it finds
-  on the PATH. Where `docker` typed in PowerShell runs Docker Engine in WSL (a function calling
-  `wsl ... docker`), `az` signs in the Windows `docker.exe` instead, and the push fails with
-  `authentication required` (seen on 2026-12-17). Type `docker.exe` for the tag and push steps,
-  or run the demo in the dev container (demo 5), which has the Azure CLI, or in WSL with the
-  Azure CLI installed there.
+- **`az` and `docker` must be the same Docker CLI, so steps 4 and 5 type `docker.exe`.**
+  `az acr login` signs in the Windows `docker.exe` it finds on the PATH. Where `docker` typed in
+  PowerShell runs Docker Engine in WSL (a function calling `wsl ... docker`), that `docker` keeps
+  its own logins, and its push fails with `authentication required` (seen on 2026-12-17). Both
+  CLIs drive the same engine, so `docker.exe` sees the image built in step 1. Passing a token from
+  `az acr login --expose-token` to the WSL `docker login` did not work. In the dev container
+  (demo 5), which has the Azure CLI, or in WSL with the Azure CLI installed there, type `docker`
+  instead.
 - **Pushing needs a role on the registry** (`AcrPush`, or Contributor or Owner). Reading the
   tags needs `AcrPull` or Reader.
 
 ## Details
 
 All commands: PowerShell (workstation) from the repository root, or the terminal of the dev
-container (demo 5).
+container (demo 5). Steps 4 and 5 type `docker.exe`, the CLI that `az acr login` signs in (see
+Warnings); in the dev container, type `docker`.
 
 1. **Build and tag.** One build, two tags: a version and the short commit.
 
@@ -93,16 +96,17 @@ container (demo 5).
    ```
 
    - Look at: `Login Succeeded`.
-   - Proves: Docker got a short-lived token from your Entra ID sign-in; no password was typed.
+   - Proves: the Windows `docker.exe` got a short-lived token from your Entra ID sign-in; no
+     password was typed.
 
 4. **Tag the image with the registry's name.**
 
    ```powershell
-   docker tag readings-api:0.1.0 "$registry/readings-api:0.1.0"; docker tag readings-api:0.1.0 "$registry/readings-api:$commit"
+   docker.exe tag readings-api:0.1.0 "$registry/readings-api:0.1.0"; docker.exe tag readings-api:0.1.0 "$registry/readings-api:$commit"
    ```
 
    ```powershell
-   docker image ls "$registry/readings-api"
+   docker.exe image ls "$registry/readings-api"
    ```
 
    - Look at: the same image id once more, under the registry's name.
@@ -111,11 +115,11 @@ container (demo 5).
 5. **Push.**
 
    ```powershell
-   docker push "$registry/readings-api:0.1.0"
+   docker.exe push "$registry/readings-api:0.1.0"
    ```
 
    ```powershell
-   docker push "$registry/readings-api:$commit"
+   docker.exe push "$registry/readings-api:$commit"
    ```
 
    ```powershell

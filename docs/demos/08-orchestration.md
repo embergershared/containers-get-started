@@ -1,4 +1,4 @@
-# Demo 7: orchestration
+# Demo 8: orchestration
 
 ## Overview
 
@@ -6,8 +6,8 @@
 |---|---|
 | Concepts | What a platform does for a container: scale with load and to zero, restart, roll out, split traffic, roll back |
 | Presentation section | Container basics, operations |
-| Runs on | Azure Container Apps, on the API deployed by [demo 6](06-service-and-job.md) |
-| Needs | Demo 6 deployed; Azure CLI with the `containerapp` extension, Azure Developer CLI, PowerShell 7 |
+| Runs on | Azure Container Apps, on the API deployed by [demo 7](07-service-and-job.md) |
+| Needs | Demo 7 deployed; Azure CLI with the `containerapp` extension, Azure Developer CLI, PowerShell 7 |
 | Files | [infra/modules/container-apps/main.bicep](../../infra/modules/container-apps/main.bicep) (`scale` and `probes`) |
 | Time | 25 minutes |
 
@@ -28,7 +28,7 @@
   rollback is a change of traffic, not a new deployment.
 - **The app makes it possible.** It is stateless, so copies can be added; it has health
   endpoints, so the platform knows when a copy is ready; it stops cleanly, so copies can be
-  removed (demo 9 shows an app that has none of these).
+  removed (demo 6 shows an app that has none of these).
 
 ## Warnings
 
@@ -207,7 +207,7 @@ All commands: PowerShell (workstation) from the repository root.
    ```
 
    - Look at: the state is `ScaledToZero` once the wait is over. The first call takes half a minute
-     or more, until a container is started and ready; the second is quick. The scheduled job of demo 6 calls the API
+     or more, until a container is started and ready; the second is quick. The scheduled job of demo 7 calls the API
      every five minutes: stop it first, or the API never reaches zero (see below).
    - Proves: nothing runs, nothing is billed, and the app still answers, for the price of a slow
      first call.

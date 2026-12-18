@@ -8,7 +8,7 @@
 | Presentation section | Developer start |
 | Runs on | Laptop (or GitHub Codespaces) |
 | Needs | VS Code, the Dev Containers extension, Docker Engine or Podman |
-| Files | [.devcontainer/devcontainer.json](../../.devcontainer/devcontainer.json), [.vscode/extensions.json](../../.vscode/extensions.json) |
+| Files | [.devcontainer/devcontainer.json](../../../.devcontainer/devcontainer.json), [.vscode/extensions.json](../../../.vscode/extensions.json) |
 | Time | 5 minutes (the first start downloads the image) |
 
 ## Findings

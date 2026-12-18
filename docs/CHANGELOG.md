@@ -7,6 +7,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## Unreleased
 
 ### Changed
+- Demos: numbered as in the deck: containerize an existing application is now demo 6, and service and job, orchestration, Linux and Windows are demos 7, 8 and 9 (`07-`, `08-`, `09-` runbooks); the runbooks of demos 5 and 6 moved to `docs/demos/Slide_11/`, and every link and "demo N" mention follows (#57).
 - Demos: the runbooks of demos 1 to 4 (container basics) moved to `docs/demos/Slide_6/`; the README, the demo map and the runbooks that link to them point to the new paths (#55).
 - Demo 3: the tag and push steps type `docker.exe`, the Docker CLI that `az acr login` signs in, so the push no longer fails with `authentication required` where `docker` in PowerShell is Docker Engine in WSL (#52).
 - Demo 3 was run in Azure: the runbook says what was seen, warns that pushing `0.1.0` moves the tag the demo 11 cluster runs, and says to type `docker.exe` where `docker` in PowerShell is Docker Engine in WSL (#49).

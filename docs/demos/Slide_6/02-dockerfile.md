@@ -39,7 +39,7 @@
 - **Sizes are those seen on 2026-12-15** and move with the base image. About 40 MB come from the
   security fixes: a replaced file stays in the layer below. They go once the base image has them.
 - **No health check in the Dockerfile on purpose.** Orchestrators ignore the Dockerfile's
-  `HEALTHCHECK` and use their own probes on `/healthz` and `/readyz` (demos 4 and 6).
+  `HEALTHCHECK` and use their own probes on `/healthz` and `/readyz` (demos 4 and 7).
 
 ## Details
 
@@ -155,7 +155,7 @@ dev container (demo 5).
 
 - `.dockerignore` keeps files out of the image, as `.gitignore` does for Git.
 - In VS Code, *Containers: Add Docker Files to Workspace* scaffolds a Dockerfile for an
-  existing project; demo 9 uses it.
+  existing project; demo 6 uses it.
 - A compiled language adds one idea, the multi-stage build: one stage with the SDK builds
   the app, a second small stage only runs it. The sample app has nothing to compile.
 

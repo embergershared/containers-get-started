@@ -1,4 +1,4 @@
-# Demo 8: Linux and Windows containers
+# Demo 9: Linux and Windows containers
 
 ## Overview
 
@@ -6,8 +6,8 @@
 |---|---|
 | Concepts | The base image brings an operating system; the host must match it; when a Windows container is the right choice |
 | Presentation section | Deployment |
-| Runs on | Azure: the Linux image on Container Apps (demo 6), the Windows image on App Service |
-| Needs | The registry of [demo 3](Slide_6/03-tagging-and-registry.md), [demo 6](06-service-and-job.md) deployed; Azure CLI, Azure Developer CLI, PowerShell 7 |
+| Runs on | Azure: the Linux image on Container Apps (demo 7), the Windows image on App Service |
+| Needs | The registry of [demo 3](Slide_6/03-tagging-and-registry.md), [demo 7](07-service-and-job.md) deployed; Azure CLI, Azure Developer CLI, PowerShell 7 |
 | Files | [src/api/Dockerfile](../../src/api/Dockerfile), [src/api/Dockerfile.windows](../../src/api/Dockerfile.windows), [infra/modules/windows-container/main.bicep](../../infra/modules/windows-container/main.bicep) |
 | Time | 20 minutes, plus the Windows build and deployment before the session |
 
@@ -54,7 +54,7 @@ Where each can run in Azure, from Microsoft Learn (2026-12-15):
   ask for quota in the Azure portal.
 - **The preview lists fewer resources once the Windows container is on:** Azure cannot analyse
   parts of the template before they are deployed. Missing from the list does not mean deleted.
-- **The API is public and has no sign-in,** as in demo 6.
+- **The API is public and has no sign-in,** as in demo 7.
 
 ## Details
 

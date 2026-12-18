@@ -1,4 +1,4 @@
-# Demo 6: service and job on Azure Container Apps
+# Demo 7: service and job on Azure Container Apps
 
 ## Overview
 
@@ -191,7 +191,7 @@ All commands: PowerShell (workstation) from the repository root.
   are jobs.
 - A third trigger exists: an event, such as messages waiting in a queue.
 - The service scales on concurrent requests here, between 1 and 3 replicas; it can also scale
-  to zero. Scaling, revisions and traffic splitting are demo 7.
+  to zero. Scaling, revisions and traffic splitting are demo 8.
 - The same app runs on Kubernetes in demo 11, where these ideas have other names (Deployment,
   Service, Job, CronJob).
 

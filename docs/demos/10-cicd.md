@@ -7,7 +7,7 @@
 | Concepts | Build once; tag with the commit; test the image, not only the code; scan; promote the same image; sign in without a password |
 | Presentation section | Deployment, operations |
 | Runs on | GitHub Actions, then Azure Container Registry and Azure Container Apps |
-| Needs | [Demo 6](06-service-and-job.md) deployed; GitHub CLI, Azure CLI, Azure Developer CLI, PowerShell 7; admin rights on the GitHub repository |
+| Needs | [Demo 7](07-service-and-job.md) deployed; GitHub CLI, Azure CLI, Azure Developer CLI, PowerShell 7; admin rights on the GitHub repository |
 | Files | [.github/workflows/containers.yml](../../.github/workflows/containers.yml), [scripts/test-images.sh](../../scripts/test-images.sh), [scripts/deploy-images.sh](../../scripts/deploy-images.sh), [infra/modules/pipeline-identity/main.bicep](../../infra/modules/pipeline-identity/main.bicep) |
 | Time | 20 minutes, plus the setup before the session |
 

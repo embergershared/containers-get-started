@@ -1,4 +1,4 @@
-# Demo 9: containerize an existing application
+# Demo 6: containerize an existing application
 
 ## Overview
 
@@ -8,7 +8,7 @@
 | Presentation section | Developer start, deployment |
 | Runs on | Laptop |
 | Needs | Docker Engine or Podman (with Podman, type `podman` for `docker`) |
-| Files | Before: [src/workorders_before](../../src/workorders_before). After: [src/workorders_after](../../src/workorders_after) |
+| Files | Before: [src/workorders_before](../../../src/workorders_before). After: [src/workorders_after](../../../src/workorders_after) |
 | Time | 20 minutes |
 
 | Habit | Before, as written for a server | What it does in a container | After |
@@ -207,7 +207,7 @@ For any existing application, in this order. A "no" is a change to plan, not a r
 
 | # | Question | If not |
 |---|---|---|
-| 1 | Does it run on Linux, on a supported runtime version? | Upgrade first, or see demo 8 for Windows containers |
+| 1 | Does it run on Linux, on a supported runtime version? | Upgrade first, or see demo 9 for Windows containers |
 | 2 | Do all settings come from environment variables? | Read them in one place, with no default for what must be chosen |
 | 3 | Are passwords and keys out of the code, the files and the image? | Use a managed identity, or a secret store such as Azure Key Vault |
 | 4 | Do logs go to the standard output? | Change the log handler, not every log line |
@@ -216,7 +216,7 @@ For any existing application, in this order. A "no" is a change to plan, not a r
 | 7 | Does it say when it is alive, and when it is ready? | Add two endpoints; ready also checks the data |
 | 8 | Does it stop by itself within a few seconds when asked? | Handle SIGTERM: stop taking requests, finish those in flight |
 | 9 | Does it run without administrator rights, on a port above 1024? | Create a user in the Dockerfile |
-| 10 | Is each process that runs all the time its own container? | Split: a service per container, a job for each scheduled task (demo 6) |
+| 10 | Is each process that runs all the time its own container? | Split: a service per container, a job for each scheduled task (demo 7) |
 | 11 | Does it reach other systems by a name given as a setting? | Remove fixed addresses and host file entries |
 | 12 | Is there a plan to move the existing data, rehearsed on a copy? | Write it before the first deployment |
 
@@ -228,7 +228,7 @@ For any existing application, in this order. A "no" is a change to plan, not a r
   that is about to be retired, may be better left where it is.
 - The changes can ship one by one on the old server; the container comes last.
 - After this demo the app follows the same path as the others: registry (demo 3), platform
-  (demos 6, 7 and 11), pipeline (demo 10).
+  (demos 7, 8 and 11), pipeline (demo 10).
 
 ### References
 

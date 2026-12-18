@@ -11,7 +11,7 @@
 | Files | [infra/modules/kubernetes/main.bicep](../../infra/modules/kubernetes/main.bicep), [infra/kubernetes/api.yaml](../../infra/kubernetes/api.yaml), [infra/kubernetes/worker.yaml](../../infra/kubernetes/worker.yaml), [scripts/deploy-kubernetes.ps1](../../scripts/deploy-kubernetes.ps1) |
 | Time | 25 minutes, plus about 10 minutes to create the cluster (do it before the session) |
 
-| Need | On the laptop (demo 4) | Azure Container Apps (demo 6) | Azure Kubernetes Service (this demo) |
+| Need | On the laptop (demo 4) | Azure Container Apps (demo 7) | Azure Kubernetes Service (this demo) |
 |---|---|---|---|
 | Keep the API running | `api` service in Compose | Container app | Deployment |
 | One address for it | Service name `api` | Ingress (HTTPS, public) | Service `readings-api` (inside the cluster) |
@@ -66,7 +66,7 @@ All commands: PowerShell (workstation) from the repository root.
 ### Steps
 
 1. **Create the cluster** (before the session). The images of version `0.1.0` must be in the
-   registry (demo 6, step 1).
+   registry (demo 7, step 1).
 
    ```powershell
    azd env set DEPLOY_AKS true

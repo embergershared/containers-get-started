@@ -24,7 +24,7 @@ infra/core/tenant-codes.json
 backups/
 artifacts/
 
-# What the "before" app of demo 9 writes next to its code.
+# What the "before" app of demo 6 writes next to its code.
 src/workorders_before/data/
 src/workorders_before/logs/
 

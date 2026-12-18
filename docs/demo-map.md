@@ -3,7 +3,7 @@
 ## Overview
 
 Each concept of the presentation has one demo. All demos reuse the same sample app, but
-demo 9, which needs an older one to change.
+demo 6, which needs an older one to change.
 
 | # | Demo | Concepts | Presentation section | Runs on | Issue | Status |
 |---|---|---|---|---|---|---|
@@ -11,11 +11,11 @@ demo 9, which needs an older one to change.
 | 2 | [Dockerfile](demos/Slide_6/02-dockerfile.md) | Dockerfile, build cache, base image, non-root | Container basics | Laptop | [#5](https://github.com/embergershared/containers-get-started/issues/5) | Ready |
 | 3 | [Tagging and registry](demos/Slide_6/03-tagging-and-registry.md) | Tags, digests, build and tag, push to Azure Container Registry from the command line | Container basics | Laptop, Azure | [#6](https://github.com/embergershared/containers-get-started/issues/6), [#21](https://github.com/embergershared/containers-get-started/issues/21), [#47](https://github.com/embergershared/containers-get-started/issues/47), [#49](https://github.com/embergershared/containers-get-started/issues/49) | Ready |
 | 4 | [Compose](demos/Slide_6/04-compose.md) | Multi-container app on a laptop | Container basics | Laptop | [#7](https://github.com/embergershared/containers-get-started/issues/7) | Ready |
-| 5 | [A ready workstation in VS Code](demos/05-workstation-vscode.md) | Dev Container, Container Tools | Developer start | Laptop | [#3](https://github.com/embergershared/containers-get-started/issues/3) | Container tested; VS Code UI not verified |
-| 6 | [Service and job on Azure Container Apps](demos/06-service-and-job.md) | Service vs job, ingress, probes, schedules, managed identity | Architecture, deployment | Azure | [#8](https://github.com/embergershared/containers-get-started/issues/8) | Ready |
-| 7 | [Orchestration](demos/07-orchestration.md) | Scale, heal, revisions, traffic split, rollback | Container basics, operations | Azure | [#9](https://github.com/embergershared/containers-get-started/issues/9) | Ready |
-| 8 | [Linux and Windows containers](demos/08-linux-and-windows.md) | Base OS choice, where each runs | Deployment | Azure | [#10](https://github.com/embergershared/containers-get-started/issues/10) | Ready |
-| 9 | [Containerize an existing app](demos/09-containerize-existing-app.md) | Settings, logs, data, health and stop; a reusable checklist | Developer start, deployment | Laptop | [#11](https://github.com/embergershared/containers-get-started/issues/11) | Ready |
+| 5 | [A ready workstation in VS Code](demos/Slide_11/05-workstation-vscode.md) | Dev Container, Container Tools | Developer start | Laptop | [#3](https://github.com/embergershared/containers-get-started/issues/3) | Container tested; VS Code UI not verified |
+| 6 | [Containerize an existing app](demos/Slide_11/06-containerize-existing-app.md) | Settings, logs, data, health and stop; a reusable checklist | Developer start, deployment | Laptop | [#11](https://github.com/embergershared/containers-get-started/issues/11) | Ready |
+| 7 | [Service and job on Azure Container Apps](demos/07-service-and-job.md) | Service vs job, ingress, probes, schedules, managed identity | Architecture, deployment | Azure | [#8](https://github.com/embergershared/containers-get-started/issues/8) | Ready |
+| 8 | [Orchestration](demos/08-orchestration.md) | Scale, heal, revisions, traffic split, rollback | Container basics, operations | Azure | [#9](https://github.com/embergershared/containers-get-started/issues/9) | Ready |
+| 9 | [Linux and Windows containers](demos/09-linux-and-windows.md) | Base OS choice, where each runs | Deployment | Azure | [#10](https://github.com/embergershared/containers-get-started/issues/10) | Ready |
 | 10 | [CI/CD for containers](demos/10-cicd.md) | Build once, tag, scan, push, deploy, promote | Deployment, operations | GitHub, Azure | [#12](https://github.com/embergershared/containers-get-started/issues/12) | Ready |
 | 11 | [The sample app on Azure Kubernetes Service](demos/11-kubernetes-aks.md) | Deployment, Service, Job, CronJob, scale, self-healing, rolling update, rollback | Architecture, deployment, operations | Azure | [#22](https://github.com/embergershared/containers-get-started/issues/22) | Ready |
 
@@ -23,26 +23,26 @@ demo 9, which needs an older one to change.
 
 - **One app is enough.** An API (a service that keeps answering) and a worker (a job that runs
   and exits) cover every concept; the audience learns the app once.
-- **The laptop comes first.** Demos 1 to 5 need only VS Code and a container engine, so the
+- **The laptop comes first.** Demos 1 to 6 need only VS Code and a container engine, so the
   vocabulary is in place before any cloud resource appears.
 - **When containers are a good fit** is answered across the demos rather than in one: portable
-  and repeatable (1 to 3), several parts that run together (4), scaling and healing (6, 7, 11), an
-  existing app that must move without a rewrite (9).
+  and repeatable (1 to 3), several parts that run together (4), scaling and healing (7, 8, 11), an
+  existing app that must move without a rewrite (6).
 
 ## Warnings
 
 - **Windows containers are cloud-only here.** A Linux container engine cannot run them, so
-  demo 8 builds and runs its Windows image in Azure. That demo lists which Azure
+  demo 9 builds and runs its Windows image in Azure. That demo lists which Azure
   services run Windows containers.
 - **Azure demos create billable resources.** Preview first (`azd provision --preview`), deploy
   on purpose, and remove the resources after the session (`azd down`).
-- **Demo 11 is numbered last but fits after demo 7:** it shows the same app on Kubernetes once
+- **Demo 11 is numbered last but fits after demo 8:** it shows the same app on Kubernetes once
   Container Apps has been seen.
 - **Status is "Planned" until a demo's pull request merges.**
 
 ## Details
 
-- The sample app: [src/api](../src/api) and [src/worker](../src/worker) (demo 9:
+- The sample app: [src/api](../src/api) and [src/worker](../src/worker) (demo 6:
   [src/workorders_before](../src/workorders_before), [src/workorders_after](../src/workorders_after)); how to run it is in
   [getting-started.md](getting-started.md).
 - Runbooks: one per demo in [docs/demos](demos), added by each demo's pull request.

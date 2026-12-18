@@ -1,4 +1,4 @@
-# The recipe for the *after* app of demo 9, built like the API of demo 2:
+# The recipe for the *after* app of demo 6, built like the API of demo 2:
 #   docker build -t workorders-after:0.1.0 src/workorders_after
 ARG PYTHON_VERSION=3.13
 FROM python:${PYTHON_VERSION}-slim

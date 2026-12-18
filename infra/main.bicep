@@ -6,10 +6,10 @@
 // Always: a resource group, monitoring, the identity the runtimes pull with, and the
 // container registry (demo 3).
 // Once IMAGE_TAG names images that are in the registry: the Container Apps environment, the
-// API as a container app and the worker as two jobs (demo 6).
+// API as a container app and the worker as two jobs (demo 7).
 // Once DEPLOY_AKS is true: an Azure Kubernetes Service cluster (demo 11).
 // Once WINDOWS_IMAGE_TAG names a Windows image that is in the registry: the API as a Windows
-// container on App Service (demo 8).
+// container on App Service (demo 9).
 // Once GITHUB_SUBJECT_PREFIX names a GitHub repository: the identity its workflow deploys with
 // (demo 10).
 targetScope = 'subscription'

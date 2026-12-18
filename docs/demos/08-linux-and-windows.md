@@ -7,7 +7,7 @@
 | Concepts | The base image brings an operating system; the host must match it; when a Windows container is the right choice |
 | Presentation section | Deployment |
 | Runs on | Azure: the Linux image on Container Apps (demo 6), the Windows image on App Service |
-| Needs | The registry of [demo 4](04-tagging-and-registry.md), [demo 6](06-service-and-job.md) deployed; Azure CLI, Azure Developer CLI, PowerShell 7 |
+| Needs | The registry of [demo 3](03-tagging-and-registry.md), [demo 6](06-service-and-job.md) deployed; Azure CLI, Azure Developer CLI, PowerShell 7 |
 | Files | [src/api/Dockerfile](../../src/api/Dockerfile), [src/api/Dockerfile.windows](../../src/api/Dockerfile.windows), [infra/modules/windows-container/main.bicep](../../infra/modules/windows-container/main.bicep) |
 | Time | 20 minutes, plus the Windows build and deployment before the session |
 
@@ -147,7 +147,7 @@ All commands: PowerShell (workstation) from the repository root.
    Then the Linux image on the laptop:
 
    ```powershell
-   docker run -d --rm --name api -p 127.0.0.1:8080:8080 readings-api:0.1.0; Measure-Command { do { Start-Sleep -Milliseconds 100; $r = $null; $r = Invoke-WebRequest http://localhost:8080/readyz -SkipHttpErrorCheck -ErrorAction SilentlyContinue } until ($r.StatusCode -eq 200) } | Select-Object TotalSeconds; docker stop api
+   docker run -d --rm --name api -p 127.0.0.1:18473:8080 readings-api:0.1.0; Measure-Command { do { Start-Sleep -Milliseconds 100; $r = $null; $r = Invoke-WebRequest http://localhost:18473/readyz -SkipHttpErrorCheck -ErrorAction SilentlyContinue } until ($r.StatusCode -eq 200) } | Select-Object TotalSeconds; docker stop api
    ```
 
    - Look at: the order of magnitude, not the exact figures: these are two different platforms. A

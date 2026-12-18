@@ -232,7 +232,7 @@ az containerapp job update --name (azd env get-value CONTAINER_APPS_JOB_SCHEDULE
 
 ### Talking points
 
-- Compose (demo 5) starts containers and stops there. Everything on this page is what an
+- Compose (demo 4) starts containers and stops there. Everything on this page is what an
   orchestrator adds.
 - Scaling rules can follow something else than requests: messages waiting in a queue, processor
   use, a schedule.

@@ -4,7 +4,7 @@
 // monitoring modules), in its public "core" shape: no virtual network or private endpoints.
 //
 // Always: a resource group, monitoring, the identity the runtimes pull with, and the
-// container registry (demo 4).
+// container registry (demo 3).
 // Once IMAGE_TAG names images that are in the registry: the Container Apps environment, the
 // API as a container app and the worker as two jobs (demo 6).
 // Once DEPLOY_AKS is true: an Azure Kubernetes Service cluster (demo 11).

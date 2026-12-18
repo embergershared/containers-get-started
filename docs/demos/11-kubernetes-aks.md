@@ -7,11 +7,11 @@
 | Concepts | Kubernetes objects (Deployment, Service, Job, CronJob), scale, self-healing, rolling update, rollback |
 | Presentation section | Architecture and integration, deployment in Azure platforms, operate and maintain |
 | Runs on | Azure Kubernetes Service, with the images in Azure Container Registry |
-| Needs | Azure CLI, Azure Developer CLI, `kubectl` (`az aks install-cli` installs it), PowerShell 7; the registry of [demo 4](04-tagging-and-registry.md) |
+| Needs | Azure CLI, Azure Developer CLI, `kubectl` (`az aks install-cli` installs it), PowerShell 7; the registry of [demo 3](03-tagging-and-registry.md) |
 | Files | [infra/modules/kubernetes/main.bicep](../../infra/modules/kubernetes/main.bicep), [infra/kubernetes/api.yaml](../../infra/kubernetes/api.yaml), [infra/kubernetes/worker.yaml](../../infra/kubernetes/worker.yaml), [scripts/deploy-kubernetes.ps1](../../scripts/deploy-kubernetes.ps1) |
 | Time | 25 minutes, plus about 10 minutes to create the cluster (do it before the session) |
 
-| Need | On the laptop (demo 5) | Azure Container Apps (demo 6) | Azure Kubernetes Service (this demo) |
+| Need | On the laptop (demo 4) | Azure Container Apps (demo 6) | Azure Kubernetes Service (this demo) |
 |---|---|---|---|
 | Keep the API running | `api` service in Compose | Container app | Deployment |
 | One address for it | Service name `api` | Ingress (HTTPS, public) | Service `readings-api` (inside the cluster) |
@@ -66,7 +66,7 @@ All commands: PowerShell (workstation) from the repository root.
 ### Steps
 
 1. **Create the cluster** (before the session). The images of version `0.1.0` must be in the
-   registry (demo 4 or demo 6, step 1).
+   registry (demo 6, step 1).
 
    ```powershell
    azd env set DEPLOY_AKS true
@@ -125,13 +125,13 @@ All commands: PowerShell (workstation) from the repository root.
 5. **Call the API.** It has no public address: open a tunnel from the laptop. First terminal:
 
    ```powershell
-   kubectl port-forward service/readings-api 8080:8080 --namespace readings
+   kubectl port-forward service/readings-api 18473:8080 --namespace readings
    ```
 
    Second terminal:
 
    ```powershell
-   Invoke-RestMethod http://localhost:8080/
+   Invoke-RestMethod http://localhost:18473/
    ```
 
    - Look at: version `0.1.0`, site `kubernetes`, and the name of a pod as host.

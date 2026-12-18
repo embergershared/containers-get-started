@@ -12,11 +12,11 @@ presentation given to enterprise architecture teams.
 | Sample worker | A batch task that reads the API and exits: a **job** | [src/worker](src/worker) | Ready |
 | Work orders app | The app of demo 9, **before** and **after** it is made ready for containers | [before](src/workorders_before), [after](src/workorders_after) | Ready |
 | Checks | Compile and unit tests, one command | [scripts/check.ps1](scripts/check.ps1) | Ready |
-| Demo 1 | A ready workstation in VS Code | [Runbook](docs/demos/01-workstation-vscode.md) | Container tested; VS Code UI not verified |
-| Demo 2 | Image and container | [Runbook](docs/demos/02-image-and-container.md) | Ready |
-| Demo 3 | Dockerfile | [Runbook](docs/demos/03-dockerfile.md) | Ready |
-| Demo 4 | Tagging and registry, with Azure Container Registry | [Runbook](docs/demos/04-tagging-and-registry.md) | Ready on the laptop and in Azure |
-| Demo 5 | Compose | [Runbook](docs/demos/05-compose.md) | Ready |
+| Demo 1 | Image and container | [Runbook](docs/demos/01-image-and-container.md) | Ready |
+| Demo 2 | Dockerfile | [Runbook](docs/demos/02-dockerfile.md) | Ready |
+| Demo 3 | Tagging and registry: build, tag and push to Azure Container Registry | [Runbook](docs/demos/03-tagging-and-registry.md) | Rewritten, not yet run |
+| Demo 4 | Compose | [Runbook](docs/demos/04-compose.md) | Ready |
+| Demo 5 | A ready workstation in VS Code | [Runbook](docs/demos/05-workstation-vscode.md) | Container tested; VS Code UI not verified |
 | Demo 6 | Service and job on Azure Container Apps | [Runbook](docs/demos/06-service-and-job.md) | Ready |
 | Demo 7 | Orchestration | [Runbook](docs/demos/07-orchestration.md) | Ready |
 | Demo 8 | Linux and Windows containers | [Runbook](docs/demos/08-linux-and-windows.md) | Ready |
@@ -51,10 +51,10 @@ PowerShell, from the repository root (Python 3.13): run the checks, then start t
 ```
 
 ```powershell
-$env:PYTHONPATH = "$PWD/src"; ./.venv/Scripts/python.exe -m api
+$env:PYTHONPATH = "$PWD/src"; $env:PORT = "18473"; ./.venv/Scripts/python.exe -m api
 ```
 
-Then open <http://localhost:8080/>. Running the worker, the settings and the endpoints are in
+Then open <http://localhost:18473/>. Running the worker, the settings and the endpoints are in
 [docs/getting-started.md](docs/getting-started.md).
 
 ### Contents

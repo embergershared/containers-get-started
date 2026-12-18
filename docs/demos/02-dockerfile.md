@@ -1,4 +1,4 @@
-# Demo 3: Dockerfile
+# Demo 2: Dockerfile
 
 ## Overview
 
@@ -35,16 +35,16 @@
 ## Warnings
 
 - **The base image comes from Docker Hub,** which limits anonymous downloads. In an
-  enterprise, pull it through the company registry (demo 4 names the options).
+  enterprise, pull it through the company registry (demo 3 names the options).
 - **Sizes are those seen on 2026-12-15** and move with the base image. About 40 MB come from the
   security fixes: a replaced file stays in the layer below. They go once the base image has them.
 - **No health check in the Dockerfile on purpose.** Orchestrators ignore the Dockerfile's
-  `HEALTHCHECK` and use their own probes on `/healthz` and `/readyz` (demos 5 and 6).
+  `HEALTHCHECK` and use their own probes on `/healthz` and `/readyz` (demos 4 and 6).
 
 ## Details
 
 All commands: PowerShell (workstation) from the repository root, or the VS Code terminal of the
-dev container (demo 1).
+dev container (demo 5).
 
 ### Steps
 
@@ -83,16 +83,19 @@ dev container (demo 1).
    ```
 
    ```powershell
-   docker run -d --rm --name api --network demo-net -p 127.0.0.1:8080:8080 -e SITE_NAME=laptop readings-api:0.1.0
+   docker run -d --rm --name api --network demo-net -p 127.0.0.1:18473:8080 -e SITE_NAME=laptop readings-api:0.1.0
    ```
 
    ```powershell
-   Invoke-RestMethod http://localhost:8080/
+   Invoke-RestMethod http://localhost:18473/
    ```
 
    - Look at: `version` is `0.1.0` (from the build), `site` is `laptop` (from `-e`), `host`
      is the container's id.
-   - Proves: the version belongs to the image; the settings belong to where it runs.
+   - Proves: the version belongs to the image; the settings belong to where it runs. The app
+     listens on 8080 inside the container; `-p` publishes it on port 18473 of the laptop, so
+     it does not clash with another program already using 8080 (VS Code's port forwarding
+     often does).
 
 6. **Check who runs the app.**
 

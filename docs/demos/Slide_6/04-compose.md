@@ -31,7 +31,7 @@
 
 - **Compose is for a laptop or a single server.** It does not spread containers over several
   machines, replace failed ones, or roll out versions; that is the orchestrator's work
-  (demos 6 and 7).
+  (demos 7 and 8).
 - **Port 18473 must be free** on the laptop. Stop the API of demo 2 first.
 - **Podman was not tried.** The file uses only standard Compose settings, but it was run with
   Docker Engine 29.9.3 and Compose 5.7.0 only.
@@ -84,7 +84,7 @@ dev container (demo 5).
    ```
 
    - Look at: a new container, the same summary, then it is gone.
-   - Proves: a job is run on demand (or on a schedule, in demo 6), each time in a fresh
+   - Proves: a job is run on demand (or on a schedule, in demo 7), each time in a fresh
      container.
 
 6. **Break it on purpose.** Stop the API, then run the job.

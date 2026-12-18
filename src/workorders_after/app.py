@@ -1,4 +1,4 @@
-"""The *after* app of demo 9: the same work orders, changed to run in a container.
+"""The *after* app of demo 6: the same work orders, changed to run in a container.
 
 What changed from src/workorders_before:
   1. settings come from environment variables (config.py)

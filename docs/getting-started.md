@@ -128,9 +128,9 @@ Run in PowerShell (workstation), from the repository folder.
 | Tags | repository, environment, profile, `managed-by`, creation and last-update time, from [infra/core/tags.bicep](../infra/core/tags.bicep) |
 | Set before each provision | `AZURE_REPOSITORY`, `AZURE_SUBSCRIPTION_CODE`, `AZURE_CREATED_ON`, `AZURE_LAST_UPDATED_ON`, by [scripts/set-deployment-tags.ps1](../scripts/set-deployment-tags.ps1) |
 | Always deployed | Resource group, Log Analytics workspace, Application Insights, the pull identity, the container registry |
-| `azd env set IMAGE_TAG 0.1.0` | Adds the Container Apps environment, the API and the two jobs (demo 6) |
+| `azd env set IMAGE_TAG 0.1.0` | Adds the Container Apps environment, the API and the two jobs (demo 7) |
 | `azd env set DEPLOY_AKS true` | Adds the Kubernetes cluster (demo 11). While it is stopped, set this to `false` before `azd provision`: Azure refuses changes to a stopped cluster, and `false` does not delete it |
-| `azd env set WINDOWS_IMAGE_TAG <tag>` | Adds an App Service plan and the API as a Windows container (demo 8) |
+| `azd env set WINDOWS_IMAGE_TAG <tag>` | Adds an App Service plan and the API as a Windows container (demo 9) |
 | `azd env set WINDOWS_LOCATION <region>` | Puts that plan in another region, when yours has no quota for it |
 | `azd env set GITHUB_SUBJECT_PREFIX <prefix>` | Adds the identity the GitHub workflow deploys with (demo 10) |
 

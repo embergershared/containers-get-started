@@ -1,4 +1,4 @@
-"""The *before* app of demo 9: work orders, written for one server that never goes away.
+"""The *before* app of demo 6: work orders, written for one server that never goes away.
 
 It works, and it has on purpose the usual habits that a container punishes:
   1. settings in a file next to the code (settings.ini)

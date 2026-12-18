@@ -155,7 +155,7 @@ All commands: PowerShell (workstation), or the VS Code terminal of the dev conta
    - Look at: each line of the history is one build instruction and its size; the inspect
      shows `linux/amd64` and a `sha256:` digest.
    - Proves: an image is built in layers by a recipe (demo 2), targets one OS and CPU type
-     (demo 8), and has an exact identity beyond its tag (demo 3).
+     (demo 9), and has an exact identity beyond its tag (demo 3).
 
 ### Talking points
 

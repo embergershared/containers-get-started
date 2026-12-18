@@ -12,7 +12,7 @@ presentation given to enterprise architecture teams.
 | Sample worker | A batch task that reads the API and exits: a **job** | [src/worker](src/worker) | Ready |
 | Work orders app | The app of demo 9, **before** and **after** it is made ready for containers | [before](src/workorders_before), [after](src/workorders_after) | Ready |
 | Checks | Compile and unit tests, one command | [scripts/check.ps1](scripts/check.ps1) | Ready |
-| Demo 1 | A ready workstation in VS Code | [Runbook](docs/demos/01-workstation-vscode.md) | Implemented, not verified in VS Code |
+| Demo 1 | A ready workstation in VS Code | [Runbook](docs/demos/01-workstation-vscode.md) | Container tested; VS Code UI not verified |
 | Demo 2 | Image and container | [Runbook](docs/demos/02-image-and-container.md) | Ready |
 | Demo 3 | Dockerfile | [Runbook](docs/demos/03-dockerfile.md) | Ready |
 | Demo 4 | Tagging and registry, with Azure Container Registry | [Runbook](docs/demos/04-tagging-and-registry.md) | Ready on the laptop and in Azure |

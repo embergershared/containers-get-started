@@ -7,7 +7,7 @@ demo 9, which needs an older one to change.
 
 | # | Demo | Concepts | Presentation section | Runs on | Issue | Status |
 |---|---|---|---|---|---|---|
-| 1 | [A ready workstation in VS Code](demos/01-workstation-vscode.md) | Dev Container, Container Tools | Developer start | Laptop | [#3](https://github.com/embergershared/containers-get-started/issues/3) | Implemented, not verified in VS Code |
+| 1 | [A ready workstation in VS Code](demos/01-workstation-vscode.md) | Dev Container, Container Tools | Developer start | Laptop | [#3](https://github.com/embergershared/containers-get-started/issues/3) | Container tested; VS Code UI not verified |
 | 2 | [Image and container](demos/02-image-and-container.md) | Image, container, layers, isolated process | Container basics | Laptop | [#4](https://github.com/embergershared/containers-get-started/issues/4) | Ready |
 | 3 | [Dockerfile](demos/03-dockerfile.md) | Dockerfile, build cache, base image, non-root | Container basics | Laptop | [#5](https://github.com/embergershared/containers-get-started/issues/5) | Ready |
 | 4 | [Tagging and registry](demos/04-tagging-and-registry.md) | Tags, digests, registry, Azure Container Registry (push, build in the cloud, lock, roles) | Container basics | Laptop, Azure | [#6](https://github.com/embergershared/containers-get-started/issues/6), [#21](https://github.com/embergershared/containers-get-started/issues/21) | Ready on the laptop and in Azure |

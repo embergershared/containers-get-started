@@ -24,6 +24,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The API and worker images no longer contain `pip`, which the app never used and which carried known flaws (#12).
 
 ### Added
+- The dev container installs uv from a hash-locked list, and `.github/mcp.json` declares the markitdown MCP server, so Copilot CLI can use it in the container (#59).
 - The dev container has the Azure CLI, so demo 3's `az login`, `az acr login` and push run in it (#51).
 - Demo 11: the copies of the API are spread evenly over the nodes of the cluster, by a rule in `infra/kubernetes/api.yaml` that the runbook explains (#41).
 - Demo 10 was run in Azure from end to end, rollback included; its runbook gives the timings and what to expect (#39).

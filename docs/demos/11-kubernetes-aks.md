@@ -120,13 +120,13 @@ All commands: PowerShell (workstation) from the repository root.
 5. **Call the API.** It has no public address: open a tunnel from the laptop. First terminal:
 
    ```powershell
-   kubectl port-forward service/readings-api 8080:8080 --namespace readings
+   kubectl port-forward service/readings-api 18473:8080 --namespace readings
    ```
 
    Second terminal:
 
    ```powershell
-   Invoke-RestMethod http://localhost:8080/
+   Invoke-RestMethod http://localhost:18473/
    ```
 
    - Look at: version `0.1.0`, site `kubernetes`, and the name of a pod as host.

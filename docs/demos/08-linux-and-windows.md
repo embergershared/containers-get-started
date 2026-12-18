@@ -147,7 +147,7 @@ All commands: PowerShell (workstation) from the repository root.
    Then the Linux image on the laptop:
 
    ```powershell
-   docker run -d --rm --name api -p 127.0.0.1:8080:8080 readings-api:0.1.0; Measure-Command { do { Start-Sleep -Milliseconds 100; $r = $null; $r = Invoke-WebRequest http://localhost:8080/readyz -SkipHttpErrorCheck -ErrorAction SilentlyContinue } until ($r.StatusCode -eq 200) } | Select-Object TotalSeconds; docker stop api
+   docker run -d --rm --name api -p 127.0.0.1:18473:8080 readings-api:0.1.0; Measure-Command { do { Start-Sleep -Milliseconds 100; $r = $null; $r = Invoke-WebRequest http://localhost:18473/readyz -SkipHttpErrorCheck -ErrorAction SilentlyContinue } until ($r.StatusCode -eq 200) } | Select-Object TotalSeconds; docker stop api
    ```
 
    - Look at: the order of magnitude, not the exact figures: these are two different platforms. A

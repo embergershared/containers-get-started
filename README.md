@@ -51,10 +51,10 @@ PowerShell, from the repository root (Python 3.13): run the checks, then start t
 ```
 
 ```powershell
-$env:PYTHONPATH = "$PWD/src"; ./.venv/Scripts/python.exe -m api
+$env:PYTHONPATH = "$PWD/src"; $env:PORT = "18473"; ./.venv/Scripts/python.exe -m api
 ```
 
-Then open <http://localhost:8080/>. Running the worker, the settings and the endpoints are in
+Then open <http://localhost:18473/>. Running the worker, the settings and the endpoints are in
 [docs/getting-started.md](docs/getting-started.md).
 
 ### Contents

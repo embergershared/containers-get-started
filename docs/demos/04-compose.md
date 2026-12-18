@@ -13,7 +13,7 @@
 
 | Service | Kind | Image | After `docker compose up` |
 |---|---|---|---|
-| `api` | Service: keeps running | `readings-api:dev` | Up (healthy), on `http://localhost:8080` |
+| `api` | Service: keeps running | `readings-api:dev` | Up (healthy), on `http://localhost:18473` |
 | `worker` | Job: runs once | `readings-worker:dev` | Exited (0) after logging its summary |
 
 ## Findings
@@ -32,7 +32,7 @@
 - **Compose is for a laptop or a single server.** It does not spread containers over several
   machines, replace failed ones, or roll out versions; that is the orchestrator's work
   (demos 6 and 7).
-- **Port 8080 must be free** on the laptop. Stop the API of demo 2 first.
+- **Port 18473 must be free** on the laptop. Stop the API of demo 2 first.
 - **Podman was not tried.** The file uses only standard Compose settings, but it was run with
   Docker Engine 29.9.3 and Compose 5.7.0 only.
 
@@ -71,7 +71,7 @@ dev container (demo 5).
 4. **Call the API.**
 
    ```powershell
-   Invoke-RestMethod http://localhost:8080/
+   Invoke-RestMethod http://localhost:18473/
    ```
 
    - Look at: `site` is `compose`, the setting written in the file.

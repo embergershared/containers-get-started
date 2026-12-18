@@ -61,7 +61,8 @@
 
 ## Details
 
-All commands: PowerShell (workstation) from the repository root.
+All commands: PowerShell (workstation) from the repository root, in local VS Code, not in the
+dev container (demo 5, Overview).
 
 ### Steps
 

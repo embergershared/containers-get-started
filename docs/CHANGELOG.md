@@ -6,6 +6,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Changed
+- Demo 3: the runbook builds and tags the API image, signs in with `az login` and `az acr login`, and pushes it to the Azure container registry `acruse2s3ctrg3z`, all from the command line; the local registry and the azd, build-in-the-registry, lock and roles steps are removed (#47).
+- Demos: on the laptop the API is published on `localhost:18473` instead of 8080, so it no longer clashes with another program (#46).
+- Demos: the laptop demos start with image and container (1), Dockerfile (2), tagging and registry (3) and Compose (4); the VS Code workstation comes fifth (#45).
+
 ### Fixed
 - Demo 5: the dev container uses Docker CE instead of Moby, whose packages are unavailable on Debian Trixie (#43).
 

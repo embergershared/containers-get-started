@@ -225,7 +225,7 @@ Where a rule below is stricter than the shared rules above, the rule below appli
 | `src/workorders_after/` | The same app, changed for containers |
 | `tests/` | Unit tests for all of them |
 | `scripts/` | Tooling (`check.ps1`, `build-images.ps1`, `deploy-kubernetes.ps1`), and the azd hook `set-deployment-tags.ps1` with its `naming.ps1` |
-| `docs/` | The demo map and one runbook per demo (`docs/demos/NN-topic.md`) |
+| `docs/` | The demo map and one runbook per demo (`docs/demos/NN-topic.md`); the runbooks of one presentation slide sit in a folder named after it (`docs/demos/Slide_6/` holds demos 1 to 4) |
 | `.devcontainer/`, `.vscode/` | The workstation as a container, and the recommended extensions |
 | `compose.yaml` | The whole sample app on a laptop: API and worker |
 | `infra/`, `azure.yaml` | Azure resources (Bicep, Azure Developer CLI); each Azure demo adds its module |
@@ -236,6 +236,8 @@ Where a rule below is stricter than the shared rules above, the rule below appli
   app only when the concept needs one (the "existing app to migrate" demo).
 - Each demo has a runbook with the four opening headers (Overview, Findings, Warnings, Details),
   then numbered steps: the command, what to look at, what it proves.
+- Moving a runbook moves its links too: the README, the demo map, the runbooks that link to it,
+  and its own relative links (`../../src/...` gains a `../` inside a slide folder).
 
 ### Sample app
 

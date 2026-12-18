@@ -7,7 +7,7 @@
 | Concepts | Kubernetes objects (Deployment, Service, Job, CronJob), scale, self-healing, rolling update, rollback |
 | Presentation section | Architecture and integration, deployment in Azure platforms, operate and maintain |
 | Runs on | Azure Kubernetes Service, with the images in Azure Container Registry |
-| Needs | Azure CLI, Azure Developer CLI, `kubectl` (`az aks install-cli` installs it), PowerShell 7; the registry of [demo 3](03-tagging-and-registry.md) |
+| Needs | Azure CLI, Azure Developer CLI, `kubectl` (`az aks install-cli` installs it), PowerShell 7; the registry of [demo 3](Slide_6/03-tagging-and-registry.md) |
 | Files | [infra/modules/kubernetes/main.bicep](../../infra/modules/kubernetes/main.bicep), [infra/kubernetes/api.yaml](../../infra/kubernetes/api.yaml), [infra/kubernetes/worker.yaml](../../infra/kubernetes/worker.yaml), [scripts/deploy-kubernetes.ps1](../../scripts/deploy-kubernetes.ps1) |
 | Time | 25 minutes, plus about 10 minutes to create the cluster (do it before the session) |
 

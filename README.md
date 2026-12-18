@@ -65,6 +65,7 @@ Then open <http://localhost:18473/>. Running the worker, the settings and the en
 |---|---|
 | [docs/getting-started.md](docs/getting-started.md) | **Start here:** run the checks and the sample app, settings, endpoints |
 | [docs/demo-map.md](docs/demo-map.md) | Every concept, the demo that shows it, and its issue |
+| [docs/clean-up.md](docs/clean-up.md) | Remove what the demos leave on the laptop, in GitHub and in Azure |
 | [docs/SUPPORT.md](docs/SUPPORT.md) | Questions, bugs, and what support to expect |
 | [docs/CHANGELOG.md](docs/CHANGELOG.md) | Changes |
 

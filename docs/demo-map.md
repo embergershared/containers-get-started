@@ -35,7 +35,7 @@ demo 6, which needs an older one to change.
   demo 10 builds and runs its Windows image in Azure. That demo lists which Azure
   services run Windows containers.
 - **Azure demos create billable resources.** Preview first (`azd provision --preview`), deploy
-  on purpose, and remove the resources after the session (`azd down`).
+  on purpose, and remove the resources after the session ([clean-up.md](clean-up.md)).
 - **Demo 11 is numbered last but fits after demo 8:** it shows the same app on Kubernetes once
   Container Apps has been seen.
 - **Status is "Planned" until a demo's pull request merges.**

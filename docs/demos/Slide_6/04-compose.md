@@ -8,7 +8,7 @@
 | Presentation section | Container basics, developer start |
 | Runs on | Laptop |
 | Needs | Docker Engine with the Compose plugin, or Podman with `podman compose` |
-| Files | [compose.yaml](../../compose.yaml) |
+| Files | [compose.yaml](../../../compose.yaml) |
 | Time | 10 minutes |
 
 | Service | Kind | Image | After `docker compose up` |

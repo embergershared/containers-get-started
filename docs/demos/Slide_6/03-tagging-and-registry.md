@@ -8,7 +8,7 @@
 | Presentation section | Container basics |
 | Runs on | Laptop, pushing to the Azure Container Registry `acruse2s3ctrg3z` |
 | Needs | Docker Engine, Azure CLI, PowerShell 7; the right to push to the registry (`AcrPush` or more) |
-| Files | [src/api/Dockerfile](../../src/api/Dockerfile) |
+| Files | [src/api/Dockerfile](../../../src/api/Dockerfile) |
 | Time | 10 minutes |
 
 | Name of an image | Example | Who moves it | Use it for |

@@ -4,8 +4,10 @@
   "name": "containers-get-started",
   "image": "mcr.microsoft.com/devcontainers/python:3.13",
   "features": {
-    // A container engine inside the dev container, so the demos can build and run images.
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    // Debian Trixie has Docker CE packages but no Moby packages for this feature.
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "moby": false
+    },
     // scripts/check.ps1 is a PowerShell script.
     "ghcr.io/devcontainers/features/powershell:1": {}
   },

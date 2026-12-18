@@ -16,7 +16,7 @@ presentation given to enterprise architecture teams.
 | Demo 2 | Dockerfile | [Runbook](docs/demos/02-dockerfile.md) | Ready |
 | Demo 3 | Tagging and registry, with Azure Container Registry | [Runbook](docs/demos/03-tagging-and-registry.md) | Ready on the laptop and in Azure |
 | Demo 4 | Compose | [Runbook](docs/demos/04-compose.md) | Ready |
-| Demo 5 | A ready workstation in VS Code | [Runbook](docs/demos/05-workstation-vscode.md) | Implemented, not verified in VS Code |
+| Demo 5 | A ready workstation in VS Code | [Runbook](docs/demos/05-workstation-vscode.md) | Container tested; VS Code UI not verified |
 | Demo 6 | Service and job on Azure Container Apps | [Runbook](docs/demos/06-service-and-job.md) | Ready |
 | Demo 7 | Orchestration | [Runbook](docs/demos/07-orchestration.md) | Ready |
 | Demo 8 | Linux and Windows containers | [Runbook](docs/demos/08-linux-and-windows.md) | Ready |

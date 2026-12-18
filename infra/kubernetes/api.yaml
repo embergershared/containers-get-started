@@ -20,6 +20,19 @@ spec:
       securityContext:
         runAsNonRoot: true
         runAsUser: 10001
+      # Spread the copies: no node has more than one copy above another node. Only open nodes
+      # count (nodeTaintsPolicy), so the copies still start when a node is down; only copies of
+      # the same version count (matchLabelKeys), so an update ends spread too.
+      topologySpreadConstraints:
+        - topologyKey: kubernetes.io/hostname
+          maxSkew: 1
+          whenUnsatisfiable: DoNotSchedule
+          nodeTaintsPolicy: Honor
+          labelSelector:
+            matchLabels:
+              app: readings-api
+          matchLabelKeys:
+            - pod-template-hash
       containers:
         - name: api
           image: __REGISTRY__/readings-api:__VERSION__

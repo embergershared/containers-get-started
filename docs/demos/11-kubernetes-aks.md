@@ -29,6 +29,8 @@
   add-on to install, and in exchange everything can be adjusted.
 - **The words map one to one.** Container app and Deployment, ingress and Service, job and Job,
   scheduled job and CronJob: an architect who knows one platform can read the other.
+- **Being apart has to be asked for.** Two copies on one node stop together when that node stops.
+  A short rule in the manifest (`topologySpreadConstraints`) keeps the copies evenly spread.
 - **The cluster pulls with its own identity.** Its nodes hold the `AcrPull` role on the
   registry; no password is stored in the cluster.
 
@@ -39,6 +41,9 @@
   the API answered through the port-forward, the job logged the summary, scaling to 4 used both
   nodes, a deleted pod was replaced within seconds, and version `0.2.0` rolled out and back.
   Step 11 (clean up) was not run.
+- **The spread rule acts when a copy is placed; it never moves a running one.** After a node was
+  down, or the cluster was stopped and started, both copies can be on one node. This spreads them
+  again: `kubectl rollout restart deployment/readings-api --namespace readings`.
 - **The port-forward ends when its pod is replaced** ("lost connection to pod"): after the
   update and after the rollback, start it again before calling the API.
 - **Node sizes depend on the subscription.** The default is `Standard_D2s_v6`; when the preview
@@ -99,7 +104,7 @@ All commands: PowerShell (workstation) from the repository root.
 
 3. **Read the manifests.** Open `infra/kubernetes/api.yaml` and `infra/kubernetes/worker.yaml`.
    - Look at: four objects. The Deployment asks for 2 copies and carries the image, the
-     settings, the probes and the limits; the Service gives them one name; the Job and the
+     settings, the probes, the limits and the rule that spreads the copies; the Service gives them one name; the Job and the
      CronJob run the worker.
    - Proves: Kubernetes is told what should exist, not what to do. Compare with `compose.yaml`.
 
@@ -158,8 +163,9 @@ All commands: PowerShell (workstation) from the repository root.
    kubectl get pods --namespace readings --selector app=readings-api --output wide
    ```
 
-   - Look at: four pods within seconds.
-   - Proves: scaling is changing a number; the Service spreads requests over all of them.
+   - Look at: four pods within seconds, two on each node.
+   - Proves: scaling is changing a number; the Service spreads requests over all of them, and
+     the rule in the manifest spreads the pods over the nodes.
 
 8. **Break one and watch it come back.** Delete a pod, using a name from the list above.
 
@@ -188,7 +194,7 @@ All commands: PowerShell (workstation) from the repository root.
    kubectl rollout status deployment/readings-api --namespace readings
    ```
 
-   - Look at: pods are replaced a few at a time. Start the port-forward of step 4 again (it
+   - Look at: pods are replaced a few at a time. Start the port-forward of step 5 again (it
      ended with its pod): `GET /` now answers version `0.2.0`.
    - Proves: a rolling update. A new pod receives requests only once its readiness probe
      answers, so the API never stops.
@@ -239,5 +245,6 @@ All commands: PowerShell (workstation) from the repository root.
 - [Azure Kubernetes Service documentation](https://learn.microsoft.com/azure/aks/)
 - [Core Kubernetes concepts for AKS](https://learn.microsoft.com/azure/aks/core-aks-concepts)
 - [Authenticate with Azure Container Registry from AKS](https://learn.microsoft.com/azure/aks/cluster-container-registry-integration)
+- [Pod topology spread constraints, in the AKS reliability best practices](https://learn.microsoft.com/azure/aks/best-practices-app-cluster-reliability#pod-topology-spread-constraints)
 - [Compare Container Apps with other Azure container options](https://learn.microsoft.com/azure/container-apps/compare-options)
 - [What is AKS Automatic?](https://learn.microsoft.com/azure/aks/intro-aks-automatic)

@@ -1,6 +1,6 @@
 {
   // The workstation for every demo, as a container: Python, a container engine,
-  // PowerShell for the checks, and the VS Code extensions the demos use.
+  // PowerShell for the checks, the Azure CLI, and the VS Code extensions the demos use.
   "name": "containers-get-started",
   "image": "mcr.microsoft.com/devcontainers/python:3.13",
   "features": {
@@ -9,7 +9,9 @@
       "moby": false
     },
     // scripts/check.ps1 is a PowerShell script.
-    "ghcr.io/devcontainers/features/powershell:1": {}
+    "ghcr.io/devcontainers/features/powershell:1": {},
+    // az login and az acr login for the registry demos (demo 3), with the Docker CLI above.
+    "ghcr.io/devcontainers/features/azure-cli:1": {}
   },
   // The sample API; VS Code forwards it to the same port on the workstation.
   "forwardPorts": [8080],

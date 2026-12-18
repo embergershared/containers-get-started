@@ -7,6 +7,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## Unreleased
 
 ### Changed
+- Demos: demo 5 opens with when to use local VS Code or the dev container (Microsoft Learn's guidance and what differs) and ends by reopening the folder locally; demos 6 to 11 run in local VS Code only, since the dev container's terminal is bash and its Docker engine a separate one (#67).
 - Demos: the runbooks of demos 1 to 4 moved from `docs/demos/Slide_6/` to `docs/demos/Slide_06/`, so the slide folders sort in slide order; the links point to the new folder (#63).
 - Demos: the runbooks of demos 7 to 11 (Azure) moved to `docs/demos/Slide_15/`; the README, the demo map, the CI/CD page and the workflow comment point to the new paths (#60).
 - Demos: numbered as in the deck: containerize an existing application is now demo 6, and service and job, orchestration, Linux and Windows are demos 7, 8 and 9 (`07-`, `08-`, `09-` runbooks); the runbooks of demos 5 and 6 moved to `docs/demos/Slide_11/`, and every link and "demo N" mention follows (#57).

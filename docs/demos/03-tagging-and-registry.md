@@ -43,7 +43,8 @@
   on the PATH. Where `docker` typed in PowerShell runs Docker Engine in WSL (a function calling
   `wsl ... docker`), `az` signs in the Windows `docker.exe` instead, and the push fails with
   `authentication required` (seen on 2026-12-17). Type `docker.exe` for the tag and push steps,
-  or run the demo in the dev container (demo 5) or in WSL, with the Azure CLI installed there.
+  or run the demo in the dev container (demo 5), which has the Azure CLI, or in WSL with the
+  Azure CLI installed there.
 - **Pushing needs a role on the registry** (`AcrPush`, or Contributor or Owner). Reading the
   tags needs `AcrPull` or Reader.
 

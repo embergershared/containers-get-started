@@ -7,6 +7,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## Unreleased
 
 ### Changed
+- Demos: numbered as on slide 15: CI/CD for containers is now demo 9 (`09-cicd.md`) and Linux and Windows containers demo 10 (`10-linux-and-windows.md`), marked optional; the README, the demo map (its concept-to-demo table included), the other runbooks, the workflow and the Bicep comments follow (#69).
 - Demos: demo 5 opens with when to use local VS Code or the dev container (Microsoft Learn's guidance and what differs) and ends by reopening the folder locally; every other demo (1 to 4, 6 to 11) runs in local VS Code only, since the dev container's terminal is bash and its Docker engine a separate one (#67).
 - Demos: the runbooks of demos 1 to 4 moved from `docs/demos/Slide_6/` to `docs/demos/Slide_06/`, so the slide folders sort in slide order; the links point to the new folder (#63).
 - Demos: the runbooks of demos 7 to 11 (Azure) moved to `docs/demos/Slide_15/`; the README, the demo map, the CI/CD page and the workflow comment point to the new paths (#60).

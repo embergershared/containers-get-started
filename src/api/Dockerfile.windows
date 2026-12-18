@@ -1,4 +1,4 @@
-# The same app on a Windows base image (demo 9). It needs a Windows host to build and to run:
+# The same app on a Windows base image (demo 10). It needs a Windows host to build and to run:
 #   az acr build --platform windows --file Dockerfile.windows ... src/api
 
 # 1. Windows Server Core with Python. There is no small "slim" variant for Windows. The

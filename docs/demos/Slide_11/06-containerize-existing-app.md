@@ -211,7 +211,7 @@ For any existing application, in this order. A "no" is a change to plan, not a r
 
 | # | Question | If not |
 |---|---|---|
-| 1 | Does it run on Linux, on a supported runtime version? | Upgrade first, or see demo 9 for Windows containers |
+| 1 | Does it run on Linux, on a supported runtime version? | Upgrade first, or see demo 10 for Windows containers |
 | 2 | Do all settings come from environment variables? | Read them in one place, with no default for what must be chosen |
 | 3 | Are passwords and keys out of the code, the files and the image? | Use a managed identity, or a secret store such as Azure Key Vault |
 | 4 | Do logs go to the standard output? | Change the log handler, not every log line |
@@ -232,7 +232,7 @@ For any existing application, in this order. A "no" is a change to plan, not a r
   that is about to be retired, may be better left where it is.
 - The changes can ship one by one on the old server; the container comes last.
 - After this demo the app follows the same path as the others: registry (demo 3), platform
-  (demos 7, 8 and 11), pipeline (demo 10).
+  (demos 7, 8 and 11), pipeline (demo 9).
 
 ### References
 

@@ -1,4 +1,4 @@
-// The API as a Windows container on Azure App Service (demo 9). Container Apps runs Linux
+// The API as a Windows container on Azure App Service (demo 10). Container Apps runs Linux
 // containers only. The image is pulled with the shared managed identity: no password.
 // Billable while the plan exists, used or not: it is deployed only when asked for.
 //

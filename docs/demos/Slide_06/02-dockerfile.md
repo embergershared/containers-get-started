@@ -26,7 +26,7 @@
 - **The app adds almost nothing to the base.** The code layer is 28.7 kB on a 218 MB image;
   the base image choice decides the size, and its patching decides the security.
 - **What the app does not use is removed:** `pip`, and the tools that manage users once `app`
-  exists. Less in the image means fewer flaws to fix (demo 10 scans for them).
+  exists. Less in the image means fewer flaws to fix (demo 9 scans for them).
 - **One image, any environment.** The image carries the code and its version; the port, the
   site name and the API address are given when the container starts.
 - **The app honours the stop signal.** `docker stop` returned in 1.0 second with the log

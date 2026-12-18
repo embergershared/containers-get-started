@@ -241,7 +241,7 @@ az containerapp job update --name (azd env get-value CONTAINER_APPS_JOB_SCHEDULE
   environments and work that can wait half a minute.
 - A database change must work with both versions, because both run during a rollout.
 - Demo 11 shows the same ideas on Kubernetes, with its own words: ReplicaSet, rolling update,
-  `rollout undo`. Demo 10 does steps 4 to 7 from a pipeline.
+  `rollout undo`. Demo 9 does steps 4 to 7 from a pipeline.
 
 ### References
 

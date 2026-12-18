@@ -20,8 +20,8 @@ presentation given to enterprise architecture teams.
 | Demo 6 | Containerize an existing application | [Runbook](docs/demos/Slide_11/06-containerize-existing-app.md) | Ready |
 | Demo 7 | Service and job on Azure Container Apps | [Runbook](docs/demos/Slide_15/07-service-and-job.md) | Ready |
 | Demo 8 | Orchestration | [Runbook](docs/demos/Slide_15/08-orchestration.md) | Ready |
-| Demo 9 | Linux and Windows containers | [Runbook](docs/demos/Slide_15/09-linux-and-windows.md) | Ready |
-| Demo 10 | CI/CD for containers | [Runbook](docs/demos/Slide_15/10-cicd.md) | Ready |
+| Demo 9 | CI/CD for containers | [Runbook](docs/demos/Slide_15/09-cicd.md) | Ready |
+| Demo 10 | Linux and Windows containers (optional) | [Runbook](docs/demos/Slide_15/10-linux-and-windows.md) | Ready |
 | Demo 11 | The sample app on Azure Kubernetes Service | [Runbook](docs/demos/Slide_15/11-kubernetes-aks.md) | Ready |
 
 ## Findings

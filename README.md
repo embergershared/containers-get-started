@@ -14,7 +14,7 @@ presentation given to enterprise architecture teams.
 | Checks | Compile and unit tests, one command | [scripts/check.ps1](scripts/check.ps1) | Ready |
 | Demo 1 | Image and container | [Runbook](docs/demos/01-image-and-container.md) | Ready |
 | Demo 2 | Dockerfile | [Runbook](docs/demos/02-dockerfile.md) | Ready |
-| Demo 3 | Tagging and registry: build, tag and push to Azure Container Registry | [Runbook](docs/demos/03-tagging-and-registry.md) | Rewritten, not yet run |
+| Demo 3 | Tagging and registry: build, tag and push to Azure Container Registry | [Runbook](docs/demos/03-tagging-and-registry.md) | Ready on the laptop and in Azure |
 | Demo 4 | Compose | [Runbook](docs/demos/04-compose.md) | Ready |
 | Demo 5 | A ready workstation in VS Code | [Runbook](docs/demos/05-workstation-vscode.md) | Container tested; VS Code UI not verified |
 | Demo 6 | Service and job on Azure Container Apps | [Runbook](docs/demos/06-service-and-job.md) | Ready |

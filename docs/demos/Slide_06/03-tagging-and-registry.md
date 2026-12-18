@@ -44,17 +44,16 @@
   PowerShell runs Docker Engine in WSL (a function calling `wsl ... docker`), that `docker` keeps
   its own logins, and its push fails with `authentication required` (seen on 2026-12-17). Both
   CLIs drive the same engine, so `docker.exe` sees the image built in step 1. Passing a token from
-  `az acr login --expose-token` to the WSL `docker login` did not work. In the dev container
-  (demo 5), which has the Azure CLI, or in WSL with the Azure CLI installed there, type `docker`
-  instead.
+  `az acr login --expose-token` to the WSL `docker login` did not work. In WSL with the Azure
+  CLI installed there, type `docker` instead.
 - **Pushing needs a role on the registry** (`AcrPush`, or Contributor or Owner). Reading the
   tags needs `AcrPull` or Reader.
 
 ## Details
 
-All commands: PowerShell (workstation) from the repository root, or the terminal of the dev
-container (demo 5). Steps 4 and 5 type `docker.exe`, the CLI that `az acr login` signs in (see
-Warnings); in the dev container, type `docker`.
+All commands: PowerShell (workstation) from the repository root, in local VS Code, not in the
+dev container (demo 5, Overview). Steps 4 and 5 type `docker.exe`, the CLI that `az acr login`
+signs in (see Warnings).
 
 1. **Build and tag.** One build, two tags: a version and the short commit.
 

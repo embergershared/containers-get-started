@@ -6,7 +6,7 @@
 |---|---|
 | Concepts | Assess an app written for a server, change the few habits a container punishes, write its Dockerfile |
 | Presentation section | Developer start, deployment |
-| Runs on | Laptop |
+| Runs on | Laptop, in local VS Code (not the dev container of demo 5) |
 | Needs | Docker Engine or Podman (with Podman, type `podman` for `docker`) |
 | Files | Before: [src/workorders_before](../../../src/workorders_before). After: [src/workorders_after](../../../src/workorders_after) |
 | Time | 20 minutes |
@@ -33,6 +33,9 @@
 ## Warnings
 
 - **Every command ran on 2026-12-15** with Docker Engine 29.9.3. Podman was not tried.
+- **Not in the dev container.** Its terminal is bash, where `Invoke-RestMethod` is `command not
+  found`, and its Docker engine has none of the workstation's images or containers. Reopen the
+  folder locally after demo 5.
 - **The before app is wrong on purpose.** Its Dockerfile too: do not copy it.
 - **A database file on a volume is enough for one machine, not for a cluster.** SQLite relies on
   file locks that network shares do not always honour. On a platform that spreads copies over
@@ -43,8 +46,9 @@
 
 ## Details
 
-All commands: PowerShell (workstation) from the repository root, or the VS Code terminal of the
-dev container (demo 5).
+All commands: PowerShell (workstation) from the repository root, in local VS Code, not in the
+dev container: its terminal is bash and its Docker engine is a separate one (demo 5, Overview).
+After demo 5, run *Dev Containers: Reopen Folder Locally* first.
 
 ### Steps
 

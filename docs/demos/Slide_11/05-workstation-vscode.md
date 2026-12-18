@@ -11,6 +11,21 @@
 | Files | [.devcontainer/devcontainer.json](../../../.devcontainer/devcontainer.json), [.vscode/extensions.json](../../../.vscode/extensions.json) |
 | Time | 5 minutes (the first start downloads the image) |
 
+**Local VS Code or the dev container?** Microsoft doesn't pick one for all cases. In its docs,
+local VS Code is the normal default. Dev containers are what it recommends when you need the
+same environment for everyone: the same tools, versions and extensions, whatever is installed
+on each person's machine ([Set up Dev Containers on Windows](https://learn.microsoft.com/windows/dev-environment/docker/dev-containers),
+[Configure your local environment](https://learn.microsoft.com/azure/developer/python/configure-python-web-app-local-environment#working-with-visual-studio-code)).
+This demo shows the dev container, then goes back to local VS Code: **every other demo runs in
+local VS Code only**, in PowerShell.
+
+| | Local VS Code (demos 1 to 4, 6 to 11) | Dev container (this demo) |
+|---|---|---|
+| Terminal | PowerShell | bash (`pwsh` starts PowerShell) |
+| Container engine | Docker Engine in WSL, or Podman | Its own Docker, inside the dev container |
+| Images and containers | The workstation's | A separate set: neither side sees the other's |
+| `localhost` in the terminal | The workstation | The dev container; the browser reaches only the forwarded ports |
+
 ## Findings
 
 - **One file describes the workstation.** `devcontainer.json` names the image, the tools added
@@ -97,6 +112,13 @@
    - Look at: `image` (the base), `features` (tools added), `postCreateCommand` (a tool from
      a locked list), `extensions`, `forwardPorts`.
    - Proves: the whole workstation is about twenty lines of text.
+
+7. **Go back to local VS Code.** Stop the API (Ctrl+C), then Command Palette (F1),
+   *Dev Containers: Reopen Folder Locally*.
+   - Look at: the bottom-left corner no longer says "Dev Container"; a new terminal opens
+     PowerShell.
+   - Proves: the dev container is one way to open the same folder. The other demos run in
+     local VS Code, with the workstation's PowerShell and container engine.
 
 ### Talking points
 

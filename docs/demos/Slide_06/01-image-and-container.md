@@ -34,7 +34,8 @@
 
 ## Details
 
-All commands: PowerShell (workstation), or the VS Code terminal of the dev container (demo 5).
+All commands: PowerShell (workstation), in local VS Code, not in the dev container (demo 5,
+Overview).
 
 ### Steps
 

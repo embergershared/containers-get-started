@@ -1,4 +1,4 @@
-# Demo 10: CI/CD for containers
+# Demo 9: CI/CD for containers
 
 ## Overview
 

@@ -1,4 +1,4 @@
-// The identity the GitHub Actions workflow deploys with (demo 10). GitHub proves which
+// The identity the GitHub Actions workflow deploys with (demo 9). GitHub proves which
 // repository and environment a job runs for, and Azure trusts that proof: there is no
 // password to store, leak or renew.
 //

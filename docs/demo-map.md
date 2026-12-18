@@ -15,8 +15,8 @@ demo 6, which needs an older one to change.
 | 6 | [Containerize an existing app](demos/Slide_11/06-containerize-existing-app.md) | Settings, logs, data, health and stop; a reusable checklist | Developer start, deployment | Laptop | [#11](https://github.com/embergershared/containers-get-started/issues/11) | Ready |
 | 7 | [Service and job on Azure Container Apps](demos/Slide_15/07-service-and-job.md) | Service vs job, ingress, probes, schedules, managed identity | Architecture, deployment | Azure | [#8](https://github.com/embergershared/containers-get-started/issues/8) | Ready |
 | 8 | [Orchestration](demos/Slide_15/08-orchestration.md) | Scale, heal, revisions, traffic split, rollback | Container basics, operations | Azure | [#9](https://github.com/embergershared/containers-get-started/issues/9) | Ready |
-| 9 | [Linux and Windows containers](demos/Slide_15/09-linux-and-windows.md) | Base OS choice, where each runs | Deployment | Azure | [#10](https://github.com/embergershared/containers-get-started/issues/10) | Ready |
-| 10 | [CI/CD for containers](demos/Slide_15/10-cicd.md) | Build once, tag, scan, push, deploy, promote | Deployment, operations | GitHub, Azure | [#12](https://github.com/embergershared/containers-get-started/issues/12) | Ready |
+| 9 | [CI/CD for containers](demos/Slide_15/09-cicd.md) | Build once, tag, scan, push, deploy, promote | Deployment, operations | GitHub, Azure | [#12](https://github.com/embergershared/containers-get-started/issues/12) | Ready |
+| 10 | [Linux and Windows containers (optional)](demos/Slide_15/10-linux-and-windows.md) | Base OS choice, where each runs | Deployment | Azure | [#10](https://github.com/embergershared/containers-get-started/issues/10) | Ready |
 | 11 | [The sample app on Azure Kubernetes Service](demos/Slide_15/11-kubernetes-aks.md) | Deployment, Service, Job, CronJob, scale, self-healing, rolling update, rollback | Architecture, deployment, operations | Azure | [#22](https://github.com/embergershared/containers-get-started/issues/22) | Ready |
 
 ## Findings
@@ -32,7 +32,7 @@ demo 6, which needs an older one to change.
 ## Warnings
 
 - **Windows containers are cloud-only here.** A Linux container engine cannot run them, so
-  demo 9 builds and runs its Windows image in Azure. That demo lists which Azure
+  demo 10 builds and runs its Windows image in Azure. That demo lists which Azure
   services run Windows containers.
 - **Azure demos create billable resources.** Preview first (`azd provision --preview`), deploy
   on purpose, and remove the resources after the session (`azd down`).
@@ -52,18 +52,18 @@ demo 6, which needs an older one to change.
 
 | Concept | Demo |
 |---|---|
-| Image | 2, 3 |
-| Container | 2 |
-| Dockerfile | 3 |
-| Compose | 5 |
-| Registry | 4 |
-| Azure Container Registry | 4, then used by 6 and 11 |
-| Azure Container Apps | 6, 7 |
+| Image | 1, 2 |
+| Container | 1 |
+| Dockerfile | 2 |
+| Compose | 4 |
+| Registry | 3 |
+| Azure Container Registry | 3, then used by 7 and 11 |
+| Azure Container Apps | 7, 8 |
 | Azure Kubernetes Service | 11 |
-| Tagging | 4, 10 |
-| Orchestration | 6, 7, 11 |
-| Service vs job | 6 |
-| Linux vs Windows containers | 8 |
-| Developing with containers | 1, 3, 5 |
-| Migrating an existing app | 9 |
-| CI/CD specifics | 10 |
+| Tagging | 3, 9 |
+| Orchestration | 7, 8, 11 |
+| Service vs job | 7 |
+| Linux vs Windows containers | 10 |
+| Developing with containers | 2, 4, 5 |
+| Migrating an existing app | 6 |
+| CI/CD specifics | 9 |

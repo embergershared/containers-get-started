@@ -17,7 +17,7 @@
   to it and the editor extensions. It lives in Git next to the code, so a new developer gets
   the team's setup by opening the folder.
 - **Nothing is installed on the laptop** beyond VS Code and a container engine. Python,
-  PowerShell and the container tools all come from the image.
+  PowerShell, the Azure CLI and the container tools all come from the image.
 - **It is the first container of the session.** The audience uses a container before learning
   the vocabulary, which makes the next demos concrete.
 

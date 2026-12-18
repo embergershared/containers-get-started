@@ -13,11 +13,11 @@ demo 6, which needs an older one to change.
 | 4 | [Compose](demos/Slide_6/04-compose.md) | Multi-container app on a laptop | Container basics | Laptop | [#7](https://github.com/embergershared/containers-get-started/issues/7) | Ready |
 | 5 | [A ready workstation in VS Code](demos/Slide_11/05-workstation-vscode.md) | Dev Container, Container Tools | Developer start | Laptop | [#3](https://github.com/embergershared/containers-get-started/issues/3) | Container tested; VS Code UI not verified |
 | 6 | [Containerize an existing app](demos/Slide_11/06-containerize-existing-app.md) | Settings, logs, data, health and stop; a reusable checklist | Developer start, deployment | Laptop | [#11](https://github.com/embergershared/containers-get-started/issues/11) | Ready |
-| 7 | [Service and job on Azure Container Apps](demos/07-service-and-job.md) | Service vs job, ingress, probes, schedules, managed identity | Architecture, deployment | Azure | [#8](https://github.com/embergershared/containers-get-started/issues/8) | Ready |
-| 8 | [Orchestration](demos/08-orchestration.md) | Scale, heal, revisions, traffic split, rollback | Container basics, operations | Azure | [#9](https://github.com/embergershared/containers-get-started/issues/9) | Ready |
-| 9 | [Linux and Windows containers](demos/09-linux-and-windows.md) | Base OS choice, where each runs | Deployment | Azure | [#10](https://github.com/embergershared/containers-get-started/issues/10) | Ready |
-| 10 | [CI/CD for containers](demos/10-cicd.md) | Build once, tag, scan, push, deploy, promote | Deployment, operations | GitHub, Azure | [#12](https://github.com/embergershared/containers-get-started/issues/12) | Ready |
-| 11 | [The sample app on Azure Kubernetes Service](demos/11-kubernetes-aks.md) | Deployment, Service, Job, CronJob, scale, self-healing, rolling update, rollback | Architecture, deployment, operations | Azure | [#22](https://github.com/embergershared/containers-get-started/issues/22) | Ready |
+| 7 | [Service and job on Azure Container Apps](demos/Slide_15/07-service-and-job.md) | Service vs job, ingress, probes, schedules, managed identity | Architecture, deployment | Azure | [#8](https://github.com/embergershared/containers-get-started/issues/8) | Ready |
+| 8 | [Orchestration](demos/Slide_15/08-orchestration.md) | Scale, heal, revisions, traffic split, rollback | Container basics, operations | Azure | [#9](https://github.com/embergershared/containers-get-started/issues/9) | Ready |
+| 9 | [Linux and Windows containers](demos/Slide_15/09-linux-and-windows.md) | Base OS choice, where each runs | Deployment | Azure | [#10](https://github.com/embergershared/containers-get-started/issues/10) | Ready |
+| 10 | [CI/CD for containers](demos/Slide_15/10-cicd.md) | Build once, tag, scan, push, deploy, promote | Deployment, operations | GitHub, Azure | [#12](https://github.com/embergershared/containers-get-started/issues/12) | Ready |
+| 11 | [The sample app on Azure Kubernetes Service](demos/Slide_15/11-kubernetes-aks.md) | Deployment, Service, Job, CronJob, scale, self-healing, rolling update, rollback | Architecture, deployment, operations | Azure | [#22](https://github.com/embergershared/containers-get-started/issues/22) | Ready |
 
 ## Findings
 

@@ -7,8 +7,8 @@
 | Concepts | The base image brings an operating system; the host must match it; when a Windows container is the right choice |
 | Presentation section | Deployment |
 | Runs on | Azure: the Linux image on Container Apps (demo 7), the Windows image on App Service |
-| Needs | The registry of [demo 3](Slide_6/03-tagging-and-registry.md), [demo 7](07-service-and-job.md) deployed; Azure CLI, Azure Developer CLI, PowerShell 7 |
-| Files | [src/api/Dockerfile](../../src/api/Dockerfile), [src/api/Dockerfile.windows](../../src/api/Dockerfile.windows), [infra/modules/windows-container/main.bicep](../../infra/modules/windows-container/main.bicep) |
+| Needs | The registry of [demo 3](../Slide_6/03-tagging-and-registry.md), [demo 7](07-service-and-job.md) deployed; Azure CLI, Azure Developer CLI, PowerShell 7 |
+| Files | [src/api/Dockerfile](../../../src/api/Dockerfile), [src/api/Dockerfile.windows](../../../src/api/Dockerfile.windows), [infra/modules/windows-container/main.bicep](../../../infra/modules/windows-container/main.bicep) |
 | Time | 20 minutes, plus the Windows build and deployment before the session |
 
 | The same API | Linux | Windows |

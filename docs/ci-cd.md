@@ -11,7 +11,7 @@ are job names (`CI result`, `PR rules`), not workflow names, so renaming a workf
 | Workflow | When | What |
 |---|---|---|
 | **`<project>: 1.CI (lint and test)`** (`ci.yml`) | push to `main`, every PR, by hand | Detects the stacks, then runs the jobs below; **`CI result`** sums them up. |
-| **`<project>: 2.Containers (build, scan, deploy)`** (`containers.yml`) | push to `main`, every PR, by hand | Builds, tests and scans the images; on `main`, deploys them once `CONTAINERS_DEPLOY_ENABLED` is `true` ([demo 10](demos/10-cicd.md)). Not a required check. |
+| **`<project>: 2.Containers (build, scan, deploy)`** (`containers.yml`) | push to `main`, every PR, by hand | Builds, tests and scans the images; on `main`, deploys them once `CONTAINERS_DEPLOY_ENABLED` is `true` ([demo 10](demos/Slide_15/10-cicd.md)). Not a required check. |
 | **`<project>: PR rules (branch, issue, commits)`** (`pr-rules.yml`) | PR opened, edited, updated | Branch name, base branch, linked issue, no AI attribution, commit style (warnings). |
 | **CodeQL** (default setup, no file) | push to `main`, every PR, weekly | Code scanning of the languages GitHub detects; results in **Security → Code scanning**. |
 
@@ -98,7 +98,7 @@ Set one with `gh variable set DOTNET_SOLUTION --body src/App.slnx --repo <owner>
 
 ## Deploys
 
-`containers.yml` deploys the sample app to Azure Container Apps; [demo 10](demos/10-cicd.md) has its
+`containers.yml` deploys the sample app to Azure Container Apps; [demo 10](demos/Slide_15/10-cicd.md) has its
 setup. The template itself has no deploy workflow: each project's target differs. For Azure, start the
 infrastructure from [embergershared/azd-private-starter-template](https://github.com/embergershared/azd-private-starter-template),
 and write the deploy workflow this way:

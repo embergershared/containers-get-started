@@ -3,7 +3,7 @@
 #   main     -> the same, then push those images, deploy them without traffic (staging), and
 #               give them the traffic (production, where a person can be asked to approve)
 # The two deploy jobs are off until the repository variable CONTAINERS_DEPLOY_ENABLED is true.
-# Azure sign-in is OpenID Connect: no password is stored. docs/demos/10-cicd.md is the runbook.
+# Azure sign-in is OpenID Connect: no password is stored. docs/demos/Slide_15/10-cicd.md is the runbook.
 name: "containers-get-started: 2.Containers (build, scan, deploy)"
 
 on:

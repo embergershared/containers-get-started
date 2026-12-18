@@ -54,7 +54,7 @@ Each image gets two tags, the version and the 7-character commit hash.
 ### Run the sample app in containers
 
 PowerShell, from the repository root. Starts the API on `http://localhost:18473` and runs the
-worker once; `docker compose down` removes both.
+worker once; `docker compose down` removes both ([clean-up.md](clean-up.md) has the rest).
 
 ```powershell
 docker compose up --build
@@ -81,7 +81,7 @@ Invoke-RestMethod http://localhost:18473/
 ### Deploy to Azure
 
 Only the Azure demos (4, 6, 7, 8, 10 and 11) need this. It creates billable resources in one resource
-group of its own; remove them with `azd down`.
+group of its own; remove them with `azd down`, in the order [clean-up.md](clean-up.md) gives.
 
 Run in PowerShell (workstation), from the repository folder.
 

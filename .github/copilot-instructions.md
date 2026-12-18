@@ -330,3 +330,5 @@ touches, and say in the pull request what was run and what was seen.
 - Each demo is one issue (a phase of the *Demos* umbrella), one branch, one pull request.
 - Update the README, the demo map and this file in the same change when a demo, a setting or a
   convention changes.
+- A demo that leaves something behind (container, image, cloud resource, GitHub setting) adds it, and the
+  command that removes it, to `docs/clean-up.md` in the same change.
